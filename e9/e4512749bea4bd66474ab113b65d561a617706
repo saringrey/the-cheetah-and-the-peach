@@ -1,0 +1,485 @@
+public/hollow/rock.json
+  s_36acc4f333bb42::t_49bb2bc73b5bd1 1
+src/ui/Journal.tsx
+  s_36acc4f333bb42::t_5f0f42fc8d87af 1-290
+native-macos/Sources/CheetahAndPeachNative/AppDelegate.swift
+  s_36acc4f333bb42::t_15a21e78c78ec0 1-80
+src/systems/environment/nature.tsx
+  s_36acc4f333bb42::t_843ec13ccfcda9 1-2663
+src/utils/math.ts
+  s_36acc4f333bb42::t_3bbdc3adcce693 1-129
+src/systems/environment/Terrain.tsx
+  s_36acc4f333bb42::t_329e707d91958c 1-339
+src/ui/Boot.tsx
+  s_36acc4f333bb42::t_1ec18352c2bc13 1-36
+Hollow-source/score.js
+  s_36acc4f333bb42::t_d4dd975875e68e 1-65
+src/systems/environment/creatures.tsx
+  s_36acc4f333bb42::t_9699de1817ec08 1-1599
+art/sketch2.svg
+  s_36acc4f333bb42::t_662f3788293cd4 1
+src/hollow/powder.js
+  s_36acc4f333bb42::t_256a1257d94149 1-161
+src/tests/input.test.ts
+  s_36acc4f333bb42::t_dae3c17f7fecd7 1-124
+package.json
+  s_36acc4f333bb42::t_7b727b864e6791 1-38
+script/package_dmg.sh
+  s_36acc4f333bb42::t_04201fece950a7 1-42
+src/ui/Hud.tsx
+  s_36acc4f333bb42::t_408f713f8fdc98 1-624
+playwright.preview.config.ts
+  s_36acc4f333bb42::t_813eb615b62028 1-31
+tests/e2e/phase2.spec.ts
+  s_36acc4f333bb42::t_3bc73ef2e880e5 1-247
+src/content/characters.ts
+  s_36acc4f333bb42::t_baa2e888326210 1-208
+scripts/verify-project.sh
+  s_36acc4f333bb42::t_1ddd81b4da8056 1-55
+src/content/dialogue.ts
+  s_36acc4f333bb42::t_a397eea544d552 1-227
+src/hollow/trees.d.ts
+  s_36acc4f333bb42::t_fc168199283121 1-18
+src/store/runtime.ts
+  s_36acc4f333bb42::t_8486aef200fa30 1-251
+src/hollow/arrival-score.js
+  s_36acc4f333bb42::t_3bad6a9b32f441 1-102
+src/tests/narrativePolish.test.ts
+  s_36acc4f333bb42::t_45feb2024e121a 1-81
+src/hollow/forest.js
+  s_36acc4f333bb42::t_534e3fba9794b6 1-238
+src/utils/assets.ts
+  s_36acc4f333bb42::t_ed43d691505007 1-330
+src/tests/chapterAtmosphere.test.ts
+  s_36acc4f333bb42::t_d2c3c1b691ebb2 1-84
+src/ui/TitleMenu.tsx
+  s_36acc4f333bb42::t_b9e75c749b9955 1-491
+tests/e2e/chapter-audio.spec.ts
+  s_36acc4f333bb42::t_36b5416c28f8e2 1-40
+vite.config.ts
+  s_36acc4f333bb42::t_483eca765d56df 1-69
+src/tests/parkingLot.test.ts
+  s_36acc4f333bb42::t_049449540be3ad 1-82
+src/hollow/light.js
+  s_36acc4f333bb42::t_c3d443dc6c8fd7 1-452
+art/nightloop-logo.svg
+  s_36acc4f333bb42::t_4ec153c0f5a746 1
+src/systems/environment/Environment.tsx
+  s_36acc4f333bb42::t_a14bbfe08edc2d 1-1479
+src/app/App.tsx
+  s_36acc4f333bb42::t_a4851ad7a81338 1-99
+script/build_and_run.sh
+  s_36acc4f333bb42::t_be968049746020 1-220
+src/tests/thermalPerformance.test.ts
+  s_36acc4f333bb42::t_c4bf45876cb240 1-62
+scripts/import-tree-assets.mjs
+  s_36acc4f333bb42::t_44939ebd560245 1-125
+src/content/finalMessage.ts
+  s_36acc4f333bb42::t_dca3f650ba0f3a 1-95
+src/game/character/Rowan.tsx
+  s_36acc4f333bb42::t_0f2c02865f2697 1-1751
+src/content/memories.ts
+  s_36acc4f333bb42::t_120cc7fa64e880 1-83
+tests/e2e/narrative-polish.spec.ts
+  s_36acc4f333bb42::t_8fdd7d2c0f9a40 1-85
+src/tests/movementRecovery.test.ts
+  s_36acc4f333bb42::t_79920eda1e9d21 1-148
+src/content/gameContent.ts
+  s_36acc4f333bb42::t_b9f16b209c74ad 1-130
+src/styles/global.css
+  s_36acc4f333bb42::t_971c79a05a6504 1-4375
+src/tests/mementoPolish.test.ts
+  s_36acc4f333bb42::t_f3ecb8624c7edb 1-39
+tests/e2e/audit.spec.ts
+  s_36acc4f333bb42::t_802be137cd9abd 1-216
+src/systems/audio/audio.ts
+  s_36acc4f333bb42::t_6b49f74d460bf2 1-3320
+Hollow-source/package-lock.json
+  s_36acc4f333bb42::t_0868ad5b752f20 1-1900
+Hollow-source/intro.js
+  s_36acc4f333bb42::t_2cb537cc7cc9a2 1-79
+src/hollow/scans.d.ts
+  s_36acc4f333bb42::t_b7b8e5d420655c 1-22
+Hollow-source/build.mjs
+  s_36acc4f333bb42::t_2d806830889f23 1-33
+Hollow-source/README.md
+  s_36acc4f333bb42::t_ab65d6da9adcff 1-49
+src/ui/MenuConstellations.tsx
+  s_36acc4f333bb42::t_236493d628967d 1-103
+src/ui/signalDecayState.ts
+  s_36acc4f333bb42::t_c176dfc28d5f70 1-107
+src/systems/environment/MoonlitGrade.tsx
+  s_36acc4f333bb42::t_178773e9783572 1-389
+src/scenes/mountain/MountainScene.tsx
+  s_36acc4f333bb42::t_4606a40a0d7ed8 1-547
+src/scenes/parkingLot/ParkingLotScene.tsx
+  s_36acc4f333bb42::t_4ac2b4608fcc67 1-6240
+public/models/trees/quaternius/LICENSE.txt
+  s_36acc4f333bb42::t_a763072527ccc9 1-12
+src/types/index.ts
+  s_36acc4f333bb42::t_8bfb6f5fd00a71 1-93
+src/tests/sketchbook.test.ts
+  s_36acc4f333bb42::t_6cc7b8ce7ed028 1-70
+src/content/stormRoad.ts
+  s_36acc4f333bb42::t_02301ba2ea1b31 1-86
+src/hollow/robin.js
+  s_36acc4f333bb42::t_4d6a67eb80ef32 1-122
+src/hollow/player.js
+  s_36acc4f333bb42::t_a01ae3433d297d 1-112
+src/scenes/cabin/toast.ts
+  s_36acc4f333bb42::t_04d0cb2f118b0a 1-1042
+src/ui/EndingOverlay.tsx
+  s_36acc4f333bb42::t_f33ac713fe2281 1-266
+src/hollow/lamps.js
+  s_36acc4f333bb42::t_e317026d10ea29 1-53
+tests/production/production-preview.spec.ts
+  s_36acc4f333bb42::t_4fc3bf481eab28 1-99
+src/hollow/stage.js
+  s_36acc4f333bb42::t_c83c15009b7777 1-668
+src/game/character/CharacterController.tsx
+  s_36acc4f333bb42::t_91fac4afe54832 1-374
+src/hollow/snow.js
+  s_36acc4f333bb42::t_60e37e5d92da07 1-93
+package-lock.json
+  s_36acc4f333bb42::t_e1bba050106208 1-2805
+tests/e2e/probe-move.spec.ts
+  s_36acc4f333bb42::t_4930c689525f39 1-90
+src/systems/environment/palettes.ts
+  s_36acc4f333bb42::t_c599ce5dd1c050 1-499
+src/ui/Settings.tsx
+  s_36acc4f333bb42::t_7d2725031efd47 1-665
+.env.example
+  s_36acc4f333bb42::t_e4ddc9cdcffd71 1-3
+Hollow-source/package.json
+  s_36acc4f333bb42::t_bb776c3192e8fe 1-26
+playwright.config.ts
+  s_36acc4f333bb42::t_d67b67874bbe02 1-26
+src/scenes/cabin/CabinScene.tsx
+  s_36acc4f333bb42::t_72a4f98512fc59 1-573
+src/hollow/arrival-score.d.ts
+  s_36acc4f333bb42::t_cc8987c6bb70f5 1-4
+native-electron/README.md
+  s_36acc4f333bb42::t_75dd0db5ec6b48 1-56
+src/tests/crossingState.test.ts
+  s_36acc4f333bb42::t_39ff443357bf30 1-29
+Hollow-source/assets/rock.gltf
+  s_36acc4f333bb42::t_63848d66c98102 1-535
+src/tests/save.test.ts
+  s_36acc4f333bb42::t_b013f01d8d91dd 1-141
+src/scenes/transition/TransitionScene.tsx
+  s_36acc4f333bb42::t_9881a1cb109084 1-547
+public/sketchbook/manifest.json
+  s_36acc4f333bb42::t_70c95234e5a613 1-3
+public/hollow/stump.json
+  s_36acc4f333bb42::t_95dbdbb0cbebc8 1
+src/hollow/trees.js
+  s_36acc4f333bb42::t_afb8998ea6c27f 1-132
+src/hollow/storm.js
+  s_36acc4f333bb42::t_54c9ccc027b2d1 1-10
+public/hollow/fern.json
+  s_36acc4f333bb42::t_cede9978d276b7 1
+native-electron/package.json
+  s_36acc4f333bb42::t_f35804c3563a9a 1-7
+src/app/GameCanvas.tsx
+  s_36acc4f333bb42::t_37cb26bf91135d 1-991
+src/hollow/girl.js
+  s_36acc4f333bb42::t_66c42f9ec90672 1-587
+Hollow-source/THREE-LICENSE.txt
+  s_36acc4f333bb42::t_d6c96980559a35 1-21
+src/systems/performance/useQualityProfile.ts
+  s_36acc4f333bb42::t_64c64559f853c8 1-35
+src/systems/performance/frameBudget.ts
+  s_36acc4f333bb42::t_96ef72bbf42438 1-24
+src/hollow/storm-score.js
+  s_36acc4f333bb42::t_a98d52584b6947 1-141
+src/tests/stormRoad.test.ts
+  s_36acc4f333bb42::t_22bf160c6adbba 1-214
+.gitignore
+  s_36acc4f333bb42::t_d213f2b07cc265 1-32
+src/scenes/cottage/CottageScene.tsx
+  s_36acc4f333bb42::t_eaac52405a5d81 1-1057
+src/systems/physics/worldPhysics.ts
+  s_36acc4f333bb42::t_f07e787e7b5814 1-696
+src/tests/toastHolding.test.ts
+  s_36acc4f333bb42::t_25c6b9d2be98a7 1-172
+src/game/interactions/interactions.tsx
+  s_36acc4f333bb42::t_f7ccd6f9008021 1-177
+src/ui/useMenuNav.ts
+  s_36acc4f333bb42::t_e60d08ddc9c117 1-113
+src/tests/gait.test.ts
+  s_36acc4f333bb42::t_1903a12fca211e 1-96
+src/tests/frameBudget.test.ts
+  s_36acc4f333bb42::t_2c7bf6b8b6bfa2 1-21
+Hollow-source/light.js
+  s_36acc4f333bb42::t_618f660d6316eb 1-351
+.oxlintrc.json
+  s_36acc4f333bb42::t_d41968644d9b8a 1-8
+src/tests/biscuit.test.ts
+  s_36acc4f333bb42::t_eef834f945ec0b 1-44
+tests/e2e/after-rain.spec.ts
+  s_36acc4f333bb42::t_97b170db2898d0 1-379
+native-macos/README.md
+  s_36acc4f333bb42::t_aa71eecd6244e0 1-23
+native-electron/icon.svg
+  s_36acc4f333bb42::t_16c10e4d7144d5 1-44
+native-macos/Package.swift
+  s_36acc4f333bb42::t_bb36ac83129e85 1-27
+tests/e2e/movement.spec.ts
+  s_36acc4f333bb42::t_650094d5f1954f 1-211
+src/tests/environmentPopulation.test.ts
+  s_36acc4f333bb42::t_6e6d141d3f1967 1-63
+src/systems/particles/Particles.tsx
+  s_36acc4f333bb42::t_53b6e5d3178af1 1-624
+src/game/camera/director.ts
+  s_36acc4f333bb42::t_101d991d03ee6c 1-225
+src/content/signalDecay.ts
+  s_36acc4f333bb42::t_6b035b673db0cb 1-108
+public/icons.svg
+  s_36acc4f333bb42::t_6cc1d75e1b1dbd 1-24
+src/scenes/title/TitleScene.tsx
+  s_36acc4f333bb42::t_16f0b9971e3d48 1-278
+src/scenes/crossing/CrossingScene.tsx
+  s_36acc4f333bb42::t_e009d5636b51e1 1-606
+Hollow-source/export.mjs
+  s_36acc4f333bb42::t_26643120a14c00 1-100
+src/scenes/forest/ForestScene.tsx
+  s_36acc4f333bb42::t_0add085a77cf01 1-524
+Hollow-source/assets/stump.gltf
+  s_36acc4f333bb42::t_2b3add2e7d174b 1-144
+src/store/stageStore.ts
+  s_36acc4f333bb42::t_bc2f70b25bebd6 1-24
+src/ui/sketchbookState.ts
+  s_36acc4f333bb42::t_767eaadc1263d0 1-32
+Hollow-source/assets/fern.gltf
+  s_36acc4f333bb42::t_dd52b9c2b887d8 1-376
+src/content/sketchbook.ts
+  s_36acc4f333bb42::t_ab504b7355c9b8 1-141
+src/hollow/clearing.d.ts
+  s_36acc4f333bb42::t_2bb01c1615fb8c 1-3
+src/hollow/stage.d.ts
+  s_36acc4f333bb42::t_729a4029837199 1-25
+scripts/build-hollow-assets.mjs
+  s_36acc4f333bb42::t_89ded925b24f8c 1-73
+src/systems/physics/broadPhysics.ts
+  s_36acc4f333bb42::t_e79d4d47a16753 1-3005
+src/ui/PauseMenu.tsx
+  s_36acc4f333bb42::t_f8e4c4c2c866db 1-123
+src/tests/settings.test.ts
+  s_36acc4f333bb42::t_4c4700993e2a03 1-55
+src/styles/signalDecay.css
+  s_36acc4f333bb42::t_99eac613319fa0 1-210
+Hollow-source/export-girl.mjs
+  s_36acc4f333bb42::t_c4139a09467ec5 1-106
+src/main.tsx
+  s_36acc4f333bb42::t_556a96ee4cbf87 1-14
+tests/e2e/menu.spec.ts
+  s_36acc4f333bb42::t_06317651c84443 1-14
+Hollow-source/forest.js
+  s_36acc4f333bb42::t_7338fa54edcc75 1-222
+Hollow-source/shell.html
+  s_36acc4f333bb42::t_fb143a0968fd00 1-71
+public/favicon.svg
+  s_36acc4f333bb42::t_805b4e56f40f39 1
+src/scenes/town/ParkVegetation.tsx
+  s_36acc4f333bb42::t_87d14c123b0708 1-1921
+src/game/camera/FollowCamera.tsx
+  s_36acc4f333bb42::t_ef84df48a47d0e 1-341
+tests/e2e/girl-scale.spec.ts
+  s_36acc4f333bb42::t_24461f32d7e8fa 1-165
+Hollow-source/robin.js
+  s_36acc4f333bb42::t_fd5cc3496f11ea 1-114
+art/sketch3.svg
+  s_36acc4f333bb42::t_fcf5727714ef87 1
+src/game/save/save.ts
+  s_36acc4f333bb42::t_3d182c4a332cb6 1-188
+src/scenes/SceneKit.tsx
+  s_36acc4f333bb42::t_fbdfc68e178efd 1-437
+src/ui/SignalDecayHud.tsx
+  s_36acc4f333bb42::t_8e075d07a78560 1-163
+src/game/character/Girl.tsx
+  s_36acc4f333bb42::t_62186fa300406e 1-189
+src/ui/ErrorBoundary.tsx
+  s_36acc4f333bb42::t_4a72b01394001c 1-47
+native-macos/Sources/CheetahAndPeachNative/LocalWebServer.swift
+  s_36acc4f333bb42::t_886b3dfee304f3 1-233
+src/tests/moonlitGrade.test.ts
+  s_36acc4f333bb42::t_ba5d0b3e70fb50 1-57
+Hollow-source/player.test.js
+  s_36acc4f333bb42::t_e539a55d6f5319 1-112
+tests/e2e/parking-lot.spec.ts
+  s_36acc4f333bb42::t_b5504ec1ab8895 1-124
+Hollow-source/main.js
+  s_36acc4f333bb42::t_98608d8df5ca96 1-229
+src/scenes/town/TownScene.tsx
+  s_36acc4f333bb42::t_67396644322435 1-3539
+src/scenes/cabin/room.tsx
+  s_36acc4f333bb42::t_1e521efc3c71b2 1-2256
+src/game/input/frame.ts
+  s_36acc4f333bb42::t_0819694db6d685 1-71
+native-electron/main.cjs
+  s_36acc4f333bb42::t_a474f2ccbf7341 1-284
+src/ui/DebugPanel.tsx
+  s_36acc4f333bb42::t_39c97955c3d973 1-1297
+src/tests/alderParkAndAutumn.test.ts
+  s_36acc4f333bb42::t_0ef2072625163a 1-69
+src/game/input/input.ts
+  s_36acc4f333bb42::t_958b875347aa7b 1-377
+public/sketchbook/README.md
+  s_36acc4f333bb42::t_d5c0bc8e46bb9f 1-29
+src/ui/Emblem.tsx
+  s_36acc4f333bb42::t_2902966df6709a 1-41
+src/content/afterRain.ts
+  s_36acc4f333bb42::t_03d5550869e51e 1-166
+art/keepsake.svg
+  s_36acc4f333bb42::t_28fcea0ea86433 1-8
+src/scenes/signalDecay/SignalDecayScene.tsx
+  s_36acc4f333bb42::t_14256c747f32ef 1-3275
+src/scenes/cabin/layout.ts
+  s_36acc4f333bb42::t_3eb44ecffcc331 1-17
+src/hollow/cabin.js
+  s_36acc4f333bb42::t_36b96b93e3e8f6 1-677
+src/tests/worldPhysics.test.ts
+  s_36acc4f333bb42::t_e4505904e8996f 1-161
+src/store/gameStore.ts
+  s_36acc4f333bb42::t_cbbec63629271c 1-1323
+src/app/CabinStage.tsx
+  s_36acc4f333bb42::t_203247a42a73f6 1-111
+tsconfig.app.json
+  s_36acc4f333bb42::t_acb514d96fe1d6 1-28
+README.md
+  s_36acc4f333bb42::t_b26f6a3f412503 1-56
+Hollow-source/scans.js
+  s_36acc4f333bb42::t_17fcfd8fda50b6 1-12
+src/hollow/storm.d.ts
+  s_36acc4f333bb42::t_8afbc1d7653eb2 1-2
+Hollow-source/snow.js
+  s_36acc4f333bb42::t_32d55246043789 1-62
+Hollow-source/lamps.js
+  s_36acc4f333bb42::t_edaac390ff038c 1-53
+tests/e2e/cottage.ts
+  s_36acc4f333bb42::t_8d3d546501ad01 1-9
+src/ui/Compass.tsx
+  s_36acc4f333bb42::t_f6e841484b9d88 1-294
+native-macos/Sources/CheetahAndPeachNative/GameWindowController.swift
+  s_36acc4f333bb42::t_57bde706cffff4 1-254
+tests/e2e/probe-perf.spec.ts
+  s_36acc4f333bb42::t_b644bdff407d9a 1-59
+src/ui/AfterRainOverlays.tsx
+  s_36acc4f333bb42::t_9a348cf789c973 1-590
+tests/e2e/replay-ending.spec.ts
+  s_36acc4f333bb42::t_6d44469fa134aa 1-148
+src/game/world/collision.ts
+  s_36acc4f333bb42::t_345a62fe33d9d7 1-135
+src/hollow/sprites.js
+  s_36acc4f333bb42::t_dc4aa1cf9f9152 1-90
+src/scenes/stormRoad/StormRoadScene.tsx
+  s_36acc4f333bb42::t_567166a6785454 1-4705
+src/tests/afterRain.test.ts
+  s_36acc4f333bb42::t_f91578128f86a1 1-297
+tests/e2e/shots.spec.ts
+  s_36acc4f333bb42::t_29166a30ddb72f 1-139
+tsconfig.node.json
+  s_36acc4f333bb42::t_b35ff682c3d8a8 1-23
+src/content/whispers.ts
+  s_36acc4f333bb42::t_76529542daa283 1-79
+src/styles/cabin.css
+  s_36acc4f333bb42::t_18e1869bab2dcd 1-1378
+art/table-drawing.svg
+  s_36acc4f333bb42::t_adb83e8de2f182 1
+src/hollow/clearing.js
+  s_36acc4f333bb42::t_309e298d01b647 1-19
+src/ui/Sketchbook.tsx
+  s_36acc4f333bb42::t_323c44e096dfb1 1-281
+src/ui/Arrival.tsx
+  s_36acc4f333bb42::t_702dad65b86b65 1-271
+src/styles/afterRain.css
+  s_36acc4f333bb42::t_2244928c0f3520 1-421
+src/hollow/scans.js
+  s_36acc4f333bb42::t_29e0098e05e36f 1-12
+src/hollow/girl.d.ts
+  s_36acc4f333bb42::t_4a0b7e5aec247f 1-30
+Hollow-source/player.js
+  s_36acc4f333bb42::t_6fe64cc1a2223d 1-98
+src/tests/chapterTransition.test.ts
+  s_36acc4f333bb42::t_a938f63eb4c7b3 1-58
+src/hollow/score.js
+  s_36acc4f333bb42::t_3ab1998f314c34 1-65
+art/sketch1.svg
+  s_36acc4f333bb42::t_1e2dbc0b36e528 1
+vitest.config.ts
+  s_36acc4f333bb42::t_9914f884918208 1-8
+src/ui/Credits.tsx
+  s_36acc4f333bb42::t_8c13139cf0c9d5 1-57
+src/scenes/crossing/crossingState.ts
+  s_36acc4f333bb42::t_7db74fb9fef43c 1-28
+src/hollow/glitter.js
+  s_36acc4f333bb42::t_5df833c6f0c44c 1-110
+src/game/character/movementRecovery.ts
+  s_36acc4f333bb42::t_d904772c6740aa 1-43
+src/systems/environment/hollowAssets.ts
+  s_36acc4f333bb42::t_da77256a52e239 1-660
+tests/e2e/environment-polish.spec.ts
+  s_36acc4f333bb42::t_e67a717c875992 1-73
+src/ui/afterRainOverlayState.ts
+  s_36acc4f333bb42::t_dd5836e235fafe 1-53
+src/content/credits.ts
+  s_36acc4f333bb42::t_93598b328a4ca9 1-22
+tests/e2e/smoke.spec.ts
+  s_36acc4f333bb42::t_9489a11c81e7cf 1-153
+src/systems/performance/quality.ts
+  s_36acc4f333bb42::t_7d6654cdce0a81 1-156
+art/together-ending.svg
+  s_36acc4f333bb42::t_6f84e3b1c4abe5 1-10
+Hollow-source/girl.js
+  s_36acc4f333bb42::t_6fb48efbf9aac4 1-477
+src/systems/environment/props.tsx
+  s_36acc4f333bb42::t_4b50264a6caf9b 1-4479
+src/tests/progression.test.ts
+  s_36acc4f333bb42::t_9d90614a104792 1-75
+native-macos/Sources/CheetahAndPeachNative/NativeHealth.swift
+  s_36acc4f333bb42::t_ac27cc19602c0b 1-25
+src/scenes/afterRain/AfterRainScene.tsx
+  s_36acc4f333bb42::t_4ea46e71fb9283 1-2388
+tests/e2e/compass.spec.ts
+  s_36acc4f333bb42::t_5ef562e3290cf9 1-87
+src/tests/presentationPolish.test.ts
+  s_36acc4f333bb42::t_dfa469ff230c5d 1-42
+src/tests/cabinStage.test.ts
+  s_36acc4f333bb42::t_a5561f18a705f6 1-36
+art/menu-silhouette.svg
+  s_36acc4f333bb42::t_d8a8932b262175 1
+Hollow-source/trees.js
+  s_36acc4f333bb42::t_592641d35234e2 1-132
+src/content/constellations.ts
+  s_36acc4f333bb42::t_fb5c753ad37a87 1-93
+native-macos/Sources/CheetahAndPeachNative/CheetahAndPeachApp.swift
+  s_36acc4f333bb42::t_d78cb163c6686e 1-13
+script/make_icon.py
+  s_36acc4f333bb42::t_1db0ced08de136 1-29
+src/hollow/storm-score.d.ts
+  s_36acc4f333bb42::t_1dd10212b9dbad 1-2
+tests/e2e/sketchbook.spec.ts
+  s_36acc4f333bb42::t_ef08ba94275e70 1-159
+src/tests/gameStore.test.ts
+  s_36acc4f333bb42::t_978d36537aeebd 1-135
+index.html
+  s_36acc4f333bb42::t_9c005ed41d8fa3 1-14
+tsconfig.json
+  s_36acc4f333bb42::t_e212eb372e07dc 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9e4512749bea4bd66474ab113b65d561a617706",
+  "prompts": {},
+  "sessions": {
+    "s_36acc4f333bb42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8d872f6-fd85-45b8-bf0d-5b9dc13f48e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "grey <grey@sarin-2.local>"
+    }
+  }
+}
