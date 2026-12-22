@@ -1,0 +1,210 @@
+/* Signal Decay: phosphor-glass physics HUD (bottom-left). */
+.signal-hud {
+  position: absolute;
+  left: clamp(0.8rem, 2vw, 1.6rem);
+  bottom: clamp(0.8rem, 2.4vh, 1.6rem);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.45rem * var(--text-scale, 1));
+  max-width: min(calc(24rem * var(--text-scale, 1)), calc(100vw - 1.6rem));
+  padding: calc(0.55rem * var(--text-scale, 1)) calc(0.7rem * var(--text-scale, 1));
+  border-radius: 14px;
+  color: #d8f4f2;
+  font-size: calc(0.74rem * var(--text-scale, 1));
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(160, 255, 240, 0.045) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, rgba(8, 20, 28, 0.62), rgba(6, 12, 20, 0.5));
+  border: 1px solid rgba(140, 240, 230, 0.22);
+  box-shadow:
+    -1px 0 0 rgba(255, 90, 140, 0.18),
+    1px 0 0 rgba(80, 220, 255, 0.2),
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0 18px rgba(120, 240, 230, 0.06);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  animation: signalHudIn 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.signal-hud__readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  align-items: flex-end;
+}
+
+.signal-hud__stat {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  row-gap: 0.15rem;
+}
+
+.signal-hud__stat--decay {
+  flex: 1 1 6rem;
+  min-width: 5.5rem;
+}
+
+.signal-hud__label {
+  grid-column: 1;
+  opacity: 0.62;
+  text-transform: uppercase;
+  font-size: 0.82em;
+  letter-spacing: 0.1em;
+}
+
+.signal-hud__value {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.signal-hud__pips {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.signal-hud__pip {
+  width: 1.1rem;
+  height: 0.28rem;
+  border-radius: 2px;
+  background: rgba(150, 230, 225, 0.18);
+  transition: background 420ms ease, box-shadow 420ms ease;
+}
+
+.signal-hud__pip[data-on='true'] {
+  background: #7cf2e6;
+  box-shadow: 0 0 8px rgba(124, 242, 230, 0.7);
+}
+
+.signal-hud__bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(150, 230, 225, 0.14);
+}
+
+.signal-hud__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  /* cyan while decayed, peach-gold as it heals */
+  background: color-mix(in srgb, #ffc88a calc(var(--heal, 0) * 100%), #5fe6f2);
+  box-shadow: 0 0 6px color-mix(in srgb, #ffc88a calc(var(--heal, 0) * 100%), #5fe6f2);
+  transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1), background 600ms ease;
+}
+
+.signal-hud__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+
+.signal-hud__btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.9rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 9px;
+  border: 1px solid rgba(140, 240, 230, 0.24);
+  background: rgba(10, 26, 34, 0.55);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 120ms ease;
+}
+
+.signal-hud__btn:hover {
+  border-color: rgba(160, 255, 245, 0.55);
+  background: rgba(16, 44, 54, 0.7);
+}
+
+.signal-hud__btn:active {
+  transform: scale(0.97);
+}
+
+.signal-hud__btn:focus-visible {
+  outline: 2px solid #ffc88a;
+  outline-offset: 2px;
+}
+
+.signal-hud__btn[aria-pressed='true'] {
+  border-color: #ffc88a;
+  background: rgba(70, 50, 30, 0.55);
+  box-shadow: 0 0 12px rgba(255, 200, 138, 0.28);
+}
+
+.signal-hud__btn[data-ready='false'] {
+  opacity: 0.82;
+}
+
+.signal-hud__btn > * {
+  position: relative;
+}
+
+.signal-hud__fill {
+  position: absolute !important;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(95, 230, 242, 0.05), rgba(95, 230, 242, 0.26));
+  transition: transform 140ms linear;
+  pointer-events: none;
+}
+
+.signal-hud__btn kbd {
+  font: inherit;
+  font-size: 0.78em;
+  padding: 0 0.32rem;
+  border-radius: 4px;
+  border: 1px solid rgba(140, 240, 230, 0.3);
+  opacity: 0.75;
+}
+
+.signal-hud__count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+@keyframes signalHudIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .signal-hud {
+    bottom: clamp(5.5rem, 14vh, 7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-hud {
+    animation: none;
+  }
+  .signal-hud__bar-fill,
+  .signal-hud__fill,
+  .signal-hud__pip {
+    transition: none;
+  }
+}
+
+/* Title menu: the extra keepsake keeps the pane compact. */
+.pane__item--keepsake + .pane__item--keepsake {
+  margin-top: 0.1rem;
+}

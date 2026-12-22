@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- App icon: the peach silhouette from src/ui/Emblem.tsx wearing cheetah spots. -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2940"/>
+      <stop offset="1" stop-color="#0d0c13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.54" r="0.5">
+      <stop offset="0" stop-color="#f0a084" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#f0a084" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="peach" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fbcda9"/>
+      <stop offset="0.55" stop-color="#f0a084"/>
+      <stop offset="1" stop-color="#d97a5e"/>
+    </linearGradient>
+    <clipPath id="body">
+      <path d="M50 20c-13 0-24 10.5-24 25 0 16 11 30 24 30s24-14 24-30c0-14.5-11-25-24-25z"/>
+    </clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#night)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glow)"/>
+  <g transform="translate(-13 44) scale(10.5)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 20c4-6 11-8 15-7-1 5-5 10-11 11" fill="#8fa876" stroke="#8fa876" stroke-width="1.4"/>
+    <path d="M50 20c-13 0-24 10.5-24 25 0 16 11 30 24 30s24-14 24-30c0-14.5-11-25-24-25z" fill="url(#peach)"/>
+    <g clip-path="url(#body)" fill="#4a2a2a">
+      <ellipse cx="36" cy="33" rx="3.2" ry="2.4" transform="rotate(-35 36 33)"/>
+      <ellipse cx="31" cy="43" rx="2.4" ry="3.2" transform="rotate(12 31 43)"/>
+      <ellipse cx="40" cy="42" rx="2.6" ry="2.1" transform="rotate(20 40 42)"/>
+      <ellipse cx="35" cy="53" rx="3.1" ry="2.5" transform="rotate(30 35 53)"/>
+      <ellipse cx="44" cy="54" rx="2.2" ry="2.8" transform="rotate(-15 44 54)"/>
+      <ellipse cx="41" cy="64" rx="3" ry="2.2" transform="rotate(35 41 64)"/>
+      <ellipse cx="51" cy="66" rx="2.6" ry="2.1" transform="rotate(-8 51 66)"/>
+      <ellipse cx="57" cy="29" rx="2.9" ry="2.2" transform="rotate(25 57 29)"/>
+      <ellipse cx="66" cy="35" rx="2.3" ry="3" transform="rotate(-30 66 35)"/>
+      <ellipse cx="58" cy="40" rx="2.5" ry="3" transform="rotate(18 58 40)"/>
+      <ellipse cx="68" cy="46" rx="2.9" ry="2.3" transform="rotate(-20 68 46)"/>
+      <ellipse cx="55" cy="51" rx="2.9" ry="2.2" transform="rotate(-25 55 51)"/>
+      <ellipse cx="64" cy="56" rx="2.4" ry="3" transform="rotate(28 64 56)"/>
+      <ellipse cx="59" cy="63" rx="2" ry="1.7"/>
+    </g>
+    <path d="M50 20.8c-3.4 8-3.4 20 0 30" stroke="#b85c43" stroke-width="1.5" opacity="0.75"/>
+  </g>
+</svg>

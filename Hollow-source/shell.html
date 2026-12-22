@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Hollow • The North Trail</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10181a;color:#fff8e8;margin:0;overflow:hidden;user-select:none;font:13px system-ui,sans-serif}
+canvas{display:block;cursor:grab;touch-action:none} canvas:active{cursor:grabbing}
+#frame{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 36%,#03090d26 72%,#02050499 110%),linear-gradient(#07101438,transparent 18%,transparent 84%,#02060766)}
+#ui{transition:opacity .6s;text-shadow:0 1px 4px #000}
+.hide{opacity:0;pointer-events:none}
+#compass{position:fixed;top:max(25px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(310px,60vw);height:47px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 26%,black 74%,transparent);pointer-events:none}
+#ruler{position:absolute;top:11px;left:50%;will-change:transform}
+#ruler i{position:absolute;top:5px;background:#fffdea99;height:4px;width:1px;box-shadow:0 0 3px #0006}
+#ruler i.long{height:8px;top:3px}
+#ruler b{font:14px Georgia,serif;position:absolute;transform:translateX(-50%);color:#fffdeb;}
+#compass:after{content:'';position:absolute;left:calc(50% - 3px);top:1px;transform:rotate(45deg);background:#fed497;width:6px;height:6px;box-shadow:0 0 6px #ffb37380}
+#view,#sound{position:fixed;top:22px;right:24px;background:#0c111228;border:1px solid #fff6;border-radius:50%;width:38px;height:38px;color:inherit;display:grid;place-items:center;cursor:pointer}
+#view:hover,#sound:hover{background:#0007}
+#view{left:24px;right:auto} #view[aria-pressed=true] .eye,#view[aria-pressed=false] .person{display:none}
+#sound[aria-pressed=true] #slash,#sound[aria-pressed=false] #waves{display:none}
+#tips{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);display:flex;gap:26px;transition:opacity .6s;white-space:nowrap;pointer-events:none}
+#tips span{display:flex;gap:8px;align-items:center;letter-spacing:.03em}
+kbd{font:500 11px system-ui;letter-spacing:.07em;padding:4px 7px;border-radius:4px;background:#121b1f55;border:1px solid #fff8;box-shadow:0 1px 5px #0002}
+#loader{display:grid;place-content:center;text-align:center;position:fixed;inset:0;z-index:2;background:#0e1718;transition:opacity .8s;letter-spacing:.25em;text-transform:uppercase;font:12px Georgia;pointer-events:none}
+#stick{display:none;position:fixed;border:1px solid #fffa;border-radius:50%;width:100px;height:100px;pointer-events:none}
+#stick div{background:#fff8;border-radius:50%;margin:33px;height:32px}
+@media(max-width:600px){#view{left:12px}#sound{right:12px}#tips{gap:10px;font-size:11px}kbd{padding:3px}}
+@media(max-width:455px){#tips span:nth-child(5){display:none}}
+#cinema{position:fixed;inset:0;pointer-events:none;--matte:1;--title:0}
+#cinema::before,#cinema::after{content:"";position:absolute;left:0;right:0;height:calc(var(--matte)*clamp(36px,8.6vh,95px));background:#05090b}
+#cinema::before{top:0}#cinema::after{bottom:0}
+#name{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:max-content;text-align:center;opacity:var(--title);color:#fff9e7;font:normal clamp(29px,min(6.2vw,9vh),108px)/1 Georgia,'Times New Roman',serif;text-shadow:0 2px 20px #0a1d25d6,0 1px 4px #21333688;letter-spacing:.31em;padding-left:.31em}
+#name svg{display:block;margin:.26em auto 0;transform:translateX(-.155em);width:2.65em;filter:drop-shadow(0 1px 3px #0b1a1d)}
+#skip{position:fixed;right:2.9vw;bottom:max(0px,calc(clamp(36px,8.6vh,95px)/2 - 22px));color:#eee7d6;background:none;border:0;padding:0 8px;height:44px;font:12px system-ui;letter-spacing:.1em;cursor:pointer;pointer-events:auto;z-index:1;opacity:.86}
+#skip svg{margin-left:7px;vertical-align:middle}
+#skip:hover{opacity:1}
+.opening :is(#view,#compass,#tips){visibility:hidden}
+.opening #sound{z-index:1;left:2.9vw;top:auto;bottom:calc(clamp(36px,8.6vh,95px)/2 - 19px);border:0;background:none;color:#eee7d6}
+.opening canvas{cursor:default}
+@media(max-aspect-ratio:4/5){#name{font-size:10.6vw;top:33%}}
+</style>
+</head>
+<body class="opening">
+<div id="loader">Entering the hollow…</div>
+<div id="frame"></div>
+<div id="cinema">
+  <div id="name">HOLLOW
+    <svg viewBox="0 0 200 34" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+      <path d="M1 17h76m46 0h76" opacity=".78"/>
+      <path d="M74 17l4-2 4 2-4 2zM118 17l4-2 4 2-4 2z" fill="currentColor"/>
+      <g id="crystal"><path d="M100 1v32m-4-28 4 4 4-4m-8 24 4-4 4 4"/></g>
+      <use href="#crystal" transform="rotate(60 100 17)"/><use href="#crystal" transform="rotate(-60 100 17)"/>
+    </svg>
+  </div>
+  <button id="skip" title="Skip intro (Space)">Skip intro<svg viewBox="0 0 16 12" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 1 5 5-5 5m6-10 5 5-5 5"/></svg></button>
+</div>
+<div id="ui">
+ <div id="compass"><div id="ruler"></div></div>
+ <button id="view" title="Switch to first person (V)" aria-label="Switch to first person" aria-pressed="true">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="person"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="9" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></g><g class="eye"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.3"/></g></svg></button>
+ <button id="sound" title="Sound and music (M)" aria-label="Sound and music" aria-pressed="false">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path id="slash" d="m16 10 5 5m0-5-5 5"/><path id="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/></svg></button>
+ <div id="tips"><span><kbd>W A S D</kbd> Walk</span><span><kbd>Drag</kbd> Look</span><span><kbd>Shift</kbd> Run</span><span><kbd>V</kbd> View</span><span><kbd>H</kbd> Hide UI</span></div>
+</div>
+<div id="stick"><div></div></div>
+<script>/*GAME*/</script>
+</body></html>
