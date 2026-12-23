@@ -1,0 +1,171 @@
+.env.example
+  s_36acc4f333bb42::t_c5c454d64e5ba0 2
+PERSONALIZE.md
+  s_36acc4f333bb42::t_f9adc8b742b79b 1-289
+native-electron/README.md
+  s_36acc4f333bb42::t_ea3ec2aca31ff1 30-31
+native-macos/Sources/CheetahAndPeachNative/AppDelegate.swift
+  s_36acc4f333bb42::t_a15a82082fd1d7 7
+native-macos/Sources/CheetahAndPeachNative/GameWindowController.swift
+  s_36acc4f333bb42::t_b5fdbe4fcf047f 9
+native-macos/Sources/CheetahAndPeachNative/LocalWebServer.swift
+  s_36acc4f333bb42::t_95252bb3898932 28,30
+package-lock.json
+  s_36acc4f333bb42::t_4e9909a12acdab 2,8
+package.json
+  s_36acc4f333bb42::t_743eea02bbed51 2
+public/sketchbook/manifest.json
+  s_36acc4f333bb42::t_6d718e38444741 2-10
+script/build_and_run.sh
+  s_36acc4f333bb42::t_e250a69472f807 7
+src/assets/vite.svg
+  s_36acc4f333bb42::t_f83d6706bc3561 1
+src/content/afterRain.ts
+  s_36acc4f333bb42::t_5be2eb007de252 4-5,20,22,44-51,57-64,70-77,85,87,89-91,95,97,99-101,107,109-111,123-124,127-132,143-145,148-149,153,162-170,172,180-181
+src/content/characters.ts
+  s_36acc4f333bb42::t_51ab16ba112309 6-7,110,122,177,195,201
+src/content/credits.ts
+  s_36acc4f333bb42::t_480df341cd200f 11-53,57
+src/content/dialogue.ts
+  s_36acc4f333bb42::t_c27f3651b6c977 25,37,41,127,132-135,140,146,155,158,161-162,188
+src/content/finalMessage.ts
+  s_36acc4f333bb42::t_df787efc920449 2,17,19-30,32-35,38-39,42-43,46-49,52,66-71,77-79,85-86,88-89,96-97,99,101
+src/content/gameContent.ts
+  s_36acc4f333bb42::t_76ac1a42611dea 31-32,44,49-50,58,60-61,69-124,163
+src/content/memories.ts
+  s_36acc4f333bb42::t_badbbd6abb6d89 40-41
+src/content/signalDecay.ts
+  s_36acc4f333bb42::t_36be26f7c978c8 4-6,50-52,56,58,63-64,69,74-75,80,84-90,97,99-101
+src/content/sketchbook.ts
+  s_36acc4f333bb42::t_295405f94e2c96 33,36-37,41,44-45,49,52-53
+src/content/stormRoad.ts
+  s_36acc4f333bb42::t_e1f636366c7028 4-6,14-22,24-33,36-44,47-54,57-65,68-75,78-86,89-97,100-107,110-118,122,124-130,133,135-142,145,147-176,179-180
+src/content/whispers.ts
+  s_36acc4f333bb42::t_e4af8f34052de9 29-30,41-51,77
+src/game/character/CharacterController.tsx
+  s_36acc4f333bb42::t_6eb9575def9697 5,30-31,217,367-368
+src/game/character/Nick.tsx
+  s_36acc4f333bb42::t_e15d3b56c49260 13,21,24,27,40,71,167,288,291,323,351,361,375-377,383-389,394,398-400,402,405-408,415-421,429,431-434,436,438,440,442,445,447,449,451-452,460-462,464-465,467,469,472,474,485,488-489,494,499-500,503,505,571,633,792,1072,1077,1398,1403,1410,1416-1417,1423-1425,1433-1437,1439-1440,1442,1450-1454,1459,1483,1533,1689-1690,1699-1701,1730,1732,1735,1745,1747
+src/hollow/cabin.js
+  s_36acc4f333bb42::t_fd1304c60157c9 291
+src/scenes/SceneKit.tsx
+  s_36acc4f333bb42::t_298d6ef003b355 209
+src/scenes/afterRain/AfterRainScene.tsx
+  s_36acc4f333bb42::t_1e0f0f51b6af3d 28,51,100,106,116,707,711-712,722-723,773-774,787,1698-1700,1708-1712,1792,1825-1826,1829,1831-1832,1838,1840-1841,1843,2211-2212,2234,2245-2246,2249-2250,2267,2364,2372
+src/scenes/cabin/CabinScene.tsx
+  s_36acc4f333bb42::t_6dffd415b415ba 67,200,350,532
+src/scenes/cabin/room.tsx
+  s_36acc4f333bb42::t_7d717b2ef84a36 1946,1948-1949,1954-1957,1959-1960,1962,1967-1970,1972,1985-1986,2148
+src/scenes/cottage/CottageScene.tsx
+  s_36acc4f333bb42::t_c90c87c80e3cff 43,72,685,865,870,883,885-887,894-896,898-899,929,937
+src/scenes/crossing/CrossingScene.tsx
+  s_36acc4f333bb42::t_5adc725bdfe015 10,370-371
+src/scenes/forest/ForestScene.tsx
+  s_36acc4f333bb42::t_eaa65c6115b869 23,493-494
+src/scenes/mountain/MountainScene.tsx
+  s_36acc4f333bb42::t_ef6693d07d4293 10,420-421
+src/scenes/parkingLot/ParkingLotScene.tsx
+  s_36acc4f333bb42::t_7d089484259d92 43,215,269,285,298,305,765-766,768,770,1003,1398,1531,1904,2333,2921,2959,3019,3025,3078,3110,3236,3458,3949,4044,4180,4293,4607,4622,4635,4702,5545,6030-6031,6040-6041
+src/scenes/signalDecay/SignalDecayScene.tsx
+  s_36acc4f333bb42::t_b165ffa38a2e57 42,45-46,368,581,627,1051,1434-1436,1631,1643-1649,1652-1656,1659-1663,1686,2486,2488,2492,2495,2503,2518,2527,2529-2535,2831,2909,3158
+src/scenes/stormRoad/StormRoadScene.tsx
+  s_36acc4f333bb42::t_0cfd547b31b980 69,394-395,435,438-439,445,447-450,456,462,468,474,480,486,666,808,899-903,907,915,921,956-960,963,968,1016,1679,1715-1716,1721,1760,1770-1771,1780,1804,1835,1838,1841,1847,1892-1894,1897,1901,1935,1938,1941-1942,1945,1950,1959,1975,1980-1981,1986,1988-1989,2002,2012-2013,2015,2138,2273-2274,2276,2409,2427,2628,2738,2766,2786,2808,2855,2929,2947,2969-2971,3009,3090,3102-3104,3119,3188-3189,3215,3493,3583,3590,3621,3672,3757-3758,3815,3883,3977-3978,4013,4016-4017,4031,4037,4074,4077-4078,4096,4098,4131,4149,4246-4249,4255,4261,4263,4270,4276,4278,4284,4286,4293,4316,4320,4324,4328,4344,4367,4373,4375,4383,4388,4578,4580,4582-4583,4585,4587-4588,4590,4609,4639,4655,4665
+src/scenes/town/ParkVegetation.tsx
+  s_36acc4f333bb42::t_6f5e53c7ba4561 1067
+src/scenes/town/TownScene.tsx
+  s_36acc4f333bb42::t_02b47844e55351 43,73,78-79,82,91,107,276,436,700,789,800,825,828,897,925,929,931,936-938,940,971,1079,1089-1091,1320,1326,1431,1433,2009,2053,2104,2298,2304,2312,2659,2720,2748,2913,2947,2968,2977,2986,3015,3187,3283,3292,3411-3413,3421-3423,3425-3426
+src/scenes/transition/TransitionScene.tsx
+  s_36acc4f333bb42::t_28a9290c31121c 33,398,491-492
+src/store/gameStore.ts
+  s_36acc4f333bb42::t_ef4fe39d011083 16,104,609,1224,1239
+src/store/runtime.ts
+  s_36acc4f333bb42::t_75411759192073 82,87,89,123,125,130,140,201,223
+src/styles/cabin.css
+  s_36acc4f333bb42::t_e48c065dd80695 581,1315,1355
+src/styles/global.css
+  s_36acc4f333bb42::t_6e141569f5e115 447,1554,1801,1923,3105,3111-3112,3120,3126-3127,4292
+src/systems/audio/audio.ts
+  s_36acc4f333bb42::t_a540aa09556cba 12,256
+src/systems/environment/MoonlitGrade.tsx
+  s_36acc4f333bb42::t_c40174f4243d53 14,68-70,72,76,192-194,196,224,240,243,347,356,383
+src/systems/environment/creatures.tsx
+  s_36acc4f333bb42::t_f3688eb972daad 22,24-26,39,43,45,64,257,261,268-269,275,279,285,289-291,315,317,447,454,482,490,542-543,1515,1517,1526-1527,1538,1544,1577
+src/systems/environment/palettes.ts
+  s_36acc4f333bb42::t_2702d4a4d55dde 146,176-177,389
+src/systems/environment/props.tsx
+  s_36acc4f333bb42::t_1af21bfa97a2b2 2116,2186,2188,2288-2289,2370-2372,2434-2435,2441,2444,2455,2674,2684,2695,2715,2914-2915,2998-3013,3021,3119-3121,3142-3148,3150,3204,3293,3411,3416-3417,3432,3437-3438,3452
+src/tests/afterRain.test.ts
+  s_36acc4f333bb42::t_2177914cf7299b 100,130,183,191
+src/tests/durk.test.ts
+  s_36acc4f333bb42::t_97c0c602bb3c44 21,23-25,28-31,34,38,41
+src/tests/narrativePolish.test.ts
+  s_36acc4f333bb42::t_dac7ba040a431b 19
+src/tests/parkingLot.test.ts
+  s_36acc4f333bb42::t_a86710aabf1061 19-20,63
+src/tests/presentationPolish.test.ts
+  s_36acc4f333bb42::t_dda49bab564528 39
+src/tests/progression.test.ts
+  s_36acc4f333bb42::t_7be33f1295d706 28,30-32
+src/tests/sketchbook.test.ts
+  s_36acc4f333bb42::t_b8bef9def57245 9
+src/tests/stormRoad.test.ts
+  s_36acc4f333bb42::t_ca1a5ce871ff41 9,25,40,43,70-73,76,78-86,93,97,112,142-143,147-152,156,159,166,177-178,180-182,190,197-198,207-215
+src/tests/tyWarnerAndAutumn.test.ts
+  s_36acc4f333bb42::t_1537962f53638b 10,54,62
+src/tests/worldPhysics.test.ts
+  s_36acc4f333bb42::t_2182365a3d0d7b 110,115,121,127,135-137
+src/ui/AfterRainOverlays.tsx
+  s_36acc4f333bb42::t_569d053d5327bb 511-512
+src/ui/Arrival.tsx
+  s_36acc4f333bb42::t_b8185f416bdb62 250,259-260
+src/ui/Boot.tsx
+  s_36acc4f333bb42::t_0a6487e9181119 9
+src/ui/Compass.tsx
+  s_36acc4f333bb42::t_e499548982866d 15,17,41,56,86,104,153,225,239-241,265,275,277-279,281-283
+src/ui/DebugPanel.tsx
+  s_36acc4f333bb42::t_a653b94502944f 49-50,53,89,93,108,136,360,364,366,370,380,390-391,394,396,470-472,789-790,1138
+src/ui/EndingOverlay.tsx
+  s_36acc4f333bb42::t_798941dee4131d 11-13,103,122,209
+src/ui/Hud.tsx
+  s_36acc4f333bb42::t_b8cd7299a5c71d 42-49,52,186,262,475,601-602
+src/ui/Journal.tsx
+  s_36acc4f333bb42::t_545a030bdf41cd 30,39,244,246,249,257,260
+src/ui/TitleMenu.tsx
+  s_36acc4f333bb42::t_bf6a80754fdc76 443,448
+tests/e2e/after-rain.spec.ts
+  s_36acc4f333bb42::t_0d885cda79af78 17,25,72,248-250,256-258,359,362,368
+tests/e2e/compass.spec.ts
+  s_36acc4f333bb42::t_7b3e167c0ce66d 8,12,43,45,47,49,52,55
+tests/e2e/parking-lot.spec.ts
+  s_36acc4f333bb42::t_75e29f1fb1751d 28-199,238,257,261,278,284
+tests/e2e/phase2.spec.ts
+  s_36acc4f333bb42::t_dec5545d20ecef 157,189-194,203,206,209
+tests/e2e/shots.spec.ts
+  s_36acc4f333bb42::t_22e0c5d6fe9fa5 127
+tests/e2e/sketchbook.spec.ts
+  s_36acc4f333bb42::t_fa5352ea1b3c1e 44,55,67
+tests/e2e/smoke.spec.ts
+  s_36acc4f333bb42::t_598dfd501ffdb0 98-102,147
+tests/production/production-preview.spec.ts
+  s_36acc4f333bb42::t_c592f40ac2f156 4,8
+README.md
+  s_36acc4f333bb42::t_d8f6c726f5a7c0 3-6,12-13,18-19,23,26,30
+scripts/import-tree-assets.mjs
+  s_36acc4f333bb42::t_a46f27fb300b2d 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11cf6432c7d29853780dec0c7043f0310269a714",
+  "prompts": {},
+  "sessions": {
+    "s_36acc4f333bb42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8d872f6-fd85-45b8-bf0d-5b9dc13f48e4",
+        "model": "unknown"
+      },
+      "human_author": "grey <grey@sarin-2.local>"
+    }
+  }
+}
