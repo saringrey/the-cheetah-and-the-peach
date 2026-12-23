@@ -25,6 +25,178 @@ test('renderer does not boot through deprecated soft-shadow mode', async ({ page
   ).toEqual([])
 })
 
+test('APPROACH starts once at parking-lot spawn and does not restart at the car', async ({
+  page,
+}) => {
+  const approachResponses: number[] = []
+  page.on('response', (response) => {
+    if (new URL(response.url()).pathname === '/audio/music/approach.mp3') {
+      approachResponses.push(response.status())
+    }
+  })
+
+  await bootParkingLot(page)
+
+  const key = 'music:/audio/music/approach.mp3'
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          (audioKey) =>
+            (
+              window as unknown as {
+                __cpAudio?: {
+                  snapshot: () => {
+                    activeOptionalKeys: string[]
+                    optionalStartCounts: Record<string, number>
+                  }
+                }
+              }
+            ).__cpAudio?.snapshot().optionalStartCounts[audioKey] ?? 0,
+          key,
+        ),
+      { message: 'APPROACH should start before the player leaves the spawn point' },
+    )
+    .toBe(1)
+
+  const atSpawn = await page.evaluate((audioKey) => {
+    const win = window as unknown as {
+      __cpAudio?: {
+        snapshot: () => {
+          activeOptionalKeys: string[]
+          optionalStartCounts: Record<string, number>
+        }
+      }
+      __cpRuntime?: {
+        interactables: Map<string, { position: [number, number, number] }>
+        playerPos: { x: number; z: number; set: (x: number, y: number, z: number) => void }
+      }
+    }
+    const runtime = win.__cpRuntime
+    const target = runtime?.interactables.get('get-in')?.position
+    const snapshot = win.__cpAudio?.snapshot()
+    if (!runtime || !target || !snapshot) return null
+    const distance = Math.hypot(
+      target[0] - runtime.playerPos.x,
+      target[2] - runtime.playerPos.z,
+    )
+    runtime.playerPos.set(target[0], target[1], target[2])
+    return {
+      distance,
+      active: snapshot.activeOptionalKeys.includes(audioKey),
+    }
+  }, key)
+
+  expect(atSpawn?.distance, 'song must already play at the deliberate distant spawn').toBeGreaterThan(8)
+  expect(atSpawn?.active).toBe(true)
+  await page.waitForTimeout(600)
+
+  const afterOldTrigger = await page.evaluate(
+    (audioKey) =>
+      (
+        window as unknown as {
+          __cpAudio?: {
+            snapshot: () => {
+              activeOptionalKeys: string[]
+              optionalStartCounts: Record<string, number>
+            }
+          }
+        }
+      ).__cpAudio?.snapshot().optionalStartCounts[audioKey] ?? 0,
+    key,
+  )
+  expect(afterOldTrigger, 'the former near-car trigger must not restart APPROACH').toBe(1)
+  expect(approachResponses).toContain(200)
+
+  await page.evaluate(() => {
+    (
+      window as unknown as {
+        __cpStore?: { markEndingComplete: () => void }
+      }
+    ).__cpStore?.markEndingComplete()
+  })
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Return to title' }).click()
+  await expect(page.getByRole('button', { name: 'Replay Ending' })).toBeVisible()
+
+  const afterTitle = await page.evaluate(() => {
+    return (
+      window as unknown as {
+        __cpAudio?: {
+          snapshot: () => {
+            activeOptionalKeys: string[]
+          }
+        }
+      }
+    ).__cpAudio?.snapshot().activeOptionalKeys ?? []
+  })
+  expect(afterTitle, 'Return to title must stop personal audio immediately').not.toContain(key)
+
+  await page.getByRole('button', { name: 'Replay Ending' }).click()
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          (audioKey) =>
+            (
+              window as unknown as {
+                __cpAudio?: {
+                  snapshot: () => {
+                    optionalStartCounts: Record<string, number>
+                  }
+                }
+              }
+            ).__cpAudio?.snapshot().optionalStartCounts[audioKey] ?? 0,
+          key,
+        ),
+      { message: 'Replay Ending should start one fresh APPROACH source' },
+    )
+    .toBe(2)
+})
+
+test('Return to title invalidates a late APPROACH decode', async ({ page }) => {
+  const key = 'music:/audio/music/approach.mp3'
+  await page.route('**/audio/music/approach.mp3', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 4_000))
+    await route.continue()
+  })
+
+  await bootParkingLot(page)
+  const whileLoading = await page.evaluate(() => {
+    return (
+      window as unknown as {
+        __cpAudio?: {
+          snapshot: () => {
+            pendingOptionalKeys: string[]
+          }
+        }
+      }
+    ).__cpAudio?.snapshot().pendingOptionalKeys ?? []
+  })
+  expect(whileLoading).toContain(key)
+
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Return to title' }).click()
+  await page.waitForTimeout(3_500)
+
+  const afterDecode = await page.evaluate(() => {
+    return (
+      window as unknown as {
+        __cpAudio?: {
+          snapshot: () => {
+            activeOptionalKeys: string[]
+            pendingOptionalKeys: string[]
+            optionalStartCounts: Record<string, number>
+          }
+        }
+      }
+    ).__cpAudio?.snapshot()
+  })
+  expect(afterDecode?.activeOptionalKeys).not.toContain(key)
+  expect(afterDecode?.pendingOptionalKeys).not.toContain(key)
+  expect(afterDecode?.optionalStartCounts[key] ?? 0).toBe(0)
+})
+
 test('Get in target is on Cheetah driver side', async ({ page }) => {
   await bootParkingLot(page)
 
@@ -63,7 +235,7 @@ test('Get in target is on Cheetah driver side', async ({ page }) => {
   expect(approach!.facingDot, 'spawn must face directly toward the driver door').toBeGreaterThan(0.95)
 })
 
-test('closing message waits until player closes conversation', async ({ page }) => {
+test('birthday message waits until player closes conversation', async ({ page }) => {
   test.setTimeout(90_000)
   await bootParkingLot(page)
 
@@ -82,11 +254,11 @@ test('closing message waits until player closes conversation', async ({ page }) 
 
   await page.waitForTimeout(7_000)
   await expect(
-    page.getByText('Wren… that was a long way around. I keep thinking about how it started in a place this ordinary.'),
+    page.getByText('I’m sorry it took me so long.'),
     'Peach must leave room for the entry and opening silence',
   ).toBeHidden()
 
-  await expect(page.getByText('Wren… that was a long way around. I keep thinking about how it started in a place this ordinary.')).toBeVisible({
+  await expect(page.getByText('I’m sorry it took me so long.')).toBeVisible({
     timeout: 45_000,
   })
   const opening = await page.evaluate(() => {
@@ -103,13 +275,13 @@ test('closing message waits until player closes conversation', async ({ page }) 
   expect(opening.passes, 'at least one visible road crossing must precede the apology').toBeGreaterThan(
     passBaseline,
   )
-  expect(opening.first).toBe('Wren… that was a long way around. I keep thinking about how it started in a place this ordinary.')
+  expect(opening.first).toBe('I’m sorry it took me so long.')
   expect(opening.index).toBe(0)
   await page.screenshot({ path: 'shots/polish-interior-conversation.png' })
   await page.waitForTimeout(24_000)
 
   await expect(
-    page.getByText('I am glad you came back this way.'),
+    page.getByText('I am so glad it was you.'),
     'note must remain gated while conversation is still open',
   ).toBeHidden()
   const endingActive = await page.evaluate(

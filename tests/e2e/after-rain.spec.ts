@@ -14,7 +14,7 @@ import { UNSENT_DRAFTS, RADIO_MEMORIES, AFTER_RAIN_DIALOGUE } from '../../src/co
 const SHOTS = 'shots'
 
 const REQUIRED_IDS = [
-  'after-rain-coffee',
+  'after-rain-dunkin',
   'after-rain-draft-19',
   'after-rain-radio',
   'after-rain-swings',
@@ -22,7 +22,7 @@ const REQUIRED_IDS = [
   'after-rain-toast',
   'after-rain-frost-glass',
   'after-rain-draft-99',
-  'after-rain-rowan',
+  'after-rain-nick',
 ] as const
 
 const fatalErrors: string[] = []
@@ -69,7 +69,7 @@ async function waitForScene(page: Page) {
         __cpStore?: { save: { chapter: string }; phase: string }
       }
       return (
-        !!w.__cpRuntime?.interactables.has('after-rain-rowan') &&
+        !!w.__cpRuntime?.interactables.has('after-rain-nick') &&
         w.__cpStore?.save.chapter === 'afterRain' &&
         w.__cpStore?.phase === 'playing'
       )
@@ -245,17 +245,17 @@ test('a full night: drafts, radio, frosted glass, swing, then the dawn pier', as
   await clearDialogue(page)
   await page.waitForTimeout(1_500)
 
-  // Not ready yet: Rowan is waiting, the notes are still ashore.
-  await warpTo(page, 'after-rain-rowan')
-  await interact(page, 'after-rain-rowan')
+  // Not ready yet: Nick is waiting, the notes are still ashore.
+  await warpTo(page, 'after-rain-nick')
+  await interact(page, 'after-rain-nick')
   await expect.poll(() => dialogueNow(page), { timeout: 5_000 }).not.toBeNull()
   expect((await dialogueNow(page))![0].text).toBe(AFTER_RAIN_DIALOGUE['afterRain.pierNotYet'][0].text)
   await clearDialogue(page)
   expect(await chapterNow(page)).toBe('afterRain')
 
-  // The two coffee cups.
-  await warpTo(page, 'after-rain-coffee')
-  await interact(page, 'after-rain-coffee')
+  // The two Dunkin cups.
+  await warpTo(page, 'after-rain-dunkin')
+  await interact(page, 'after-rain-dunkin')
   await expect.poll(() => dialogueNow(page), { timeout: 5_000 }).not.toBeNull()
   await clearDialogue(page)
 
@@ -356,16 +356,16 @@ test('a full night: drafts, radio, frosted glass, swing, then the dawn pier', as
   await shot(page, '07-paper-boats-adrift')
 
   // The dawn pier.
-  await warpTo(page, 'after-rain-rowan')
+  await warpTo(page, 'after-rain-nick')
   await page.waitForTimeout(800)
   await shot(page, '08-pier-before-reunion')
-  await interact(page, 'after-rain-rowan')
+  await interact(page, 'after-rain-nick')
   await expect.poll(() => dialogueNow(page), { timeout: 10_000 }).not.toBeNull()
   expect((await dialogueNow(page))![0].text).toBe(AFTER_RAIN_DIALOGUE['afterRain.reunion'][0].text)
   await page.waitForTimeout(5_000)
   await shot(page, '09-dawn-pier-reunion')
 
-  // Read it all with E; the chapter should hand off to the PEARL lot.
+  // Read it all with E; the chapter should hand off to the JEWEL lot.
   const deadline = Date.now() + 60_000
   while (Date.now() < deadline && (await chapterNow(page)) === 'afterRain') {
     if (await dialogueNow(page)) await page.keyboard.press('KeyE')

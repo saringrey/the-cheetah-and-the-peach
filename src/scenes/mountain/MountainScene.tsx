@@ -7,7 +7,7 @@ import { SupercellStorm } from '../../systems/environment/Environment'
 import { TreeField, GrassField, FlowerField, RockField, RockTrail, BushField, LogField, MistRibbons, type TreeSpec } from '../../systems/environment/nature'
 import { StoneMarker, WindChimes, Lantern, Bench, Fence } from '../../systems/environment/props'
 import { Particles } from '../../systems/particles/Particles'
-import { Birds, PettableDog, COMET_NAME, Watcher } from '../../systems/environment/creatures'
+import { Birds, PettableDog, APOLLO_NAME, Watcher } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES, mixPalette, type Palette } from '../../systems/environment/palettes'
 import { mulberry32, fbm, distToPath, clamp01 } from '../../utils/math'
@@ -417,8 +417,8 @@ export function MountainScene() {
 
       {/* resting bench at overlook two, looking back over everywhere she has been */}
       <Bench position={[OVERLOOK_2[0] + 2, th(OVERLOOK_2) + 0.05, OVERLOOK_2[1]]} rotation={-2.2} />
-      <PettableDog id="biscuit-mountain" dialogueId="dog.biscuit" dialogueAgainId="dog.biscuit.again" position={[OVERLOOK_2[0] + 3.1, th(OVERLOOK_2) + 0.06, OVERLOOK_2[1] - 0.8]} rotation={-2.1} behavior="sleep" seed={53} />
-      <PettableDog id="comet-mountain" name={COMET_NAME} coat="comet" registerToCompass={false} dialogueId="dog.comet" dialogueAgainId="dog.comet.again" position={[OVERLOOK_1[0] + 2.4, th(OVERLOOK_1) + 0.06, OVERLOOK_1[1] + 1.6]} rotation={1.2} behavior="sleep" seed={54} />
+      <PettableDog id="durk-mountain" dialogueId="dog.durk" dialogueAgainId="dog.durk.again" position={[OVERLOOK_2[0] + 3.1, th(OVERLOOK_2) + 0.06, OVERLOOK_2[1] - 0.8]} rotation={-2.1} behavior="sleep" seed={53} />
+      <PettableDog id="apollo-mountain" name={APOLLO_NAME} coat="apollo" registerToCompass={false} dialogueId="dog.apollo" dialogueAgainId="dog.apollo.again" position={[OVERLOOK_1[0] + 2.4, th(OVERLOOK_1) + 0.06, OVERLOOK_1[1] + 1.6]} rotation={1.2} behavior="sleep" seed={54} />
       <Interactable
         id="rest"
         verb="sit"

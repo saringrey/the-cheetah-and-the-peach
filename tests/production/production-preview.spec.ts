@@ -1,10 +1,11 @@
 import { expect, test, type APIRequestContext } from '@playwright/test'
 
 const RELEASE_ASSETS = [
+  { path: '/audio/music/approach.mp3', type: /^audio\/mpeg(?:;|$)/i },
   { path: '/sketchbook/sketch1.png', type: /^image\/png(?:;|$)/i },
   { path: '/sketchbook/sketch2.png', type: /^image\/png(?:;|$)/i },
   { path: '/sketchbook/sketch3.png', type: /^image\/png(?:;|$)/i },
-  { path: '/memories/keepsake.png', type: /^image\/png(?:;|$)/i },
+  { path: '/memories/cheetahpic.png', type: /^image\/png(?:;|$)/i },
 ] as const
 const MAX_JAVASCRIPT_CHUNK_BYTES = 500_000
 

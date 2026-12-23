@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { PALETTES } from '../systems/environment/palettes'
 import {
   CHAPTER_TITLES,
-  HARBOR_PARK_INTERSTITIAL,
+  LIBERTY_PARK_INTERSTITIAL,
   SWEET_LOADING_MESSAGES,
   nextSweetLoadingMessage,
 } from '../content/gameContent'
@@ -22,7 +22,7 @@ import { STORM_BOUNDS, STORM_ROAD, stormHeight } from '../scenes/stormRoad/Storm
 const readSource = (path: string) =>
   readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
 
-describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
+describe('Level 3 — The Storm Road (Lombard, in the rain)', () => {
   it('defines PALETTES.stormRoad within moonlit grade and narrative exposure bounds', () => {
     const p = PALETTES.stormRoad
     expect(p).toBeDefined()
@@ -37,10 +37,10 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
     expect(p.vignette).toBeLessThanOrEqual(0.9)
   })
 
-  it('weaves all story anchors across STORM_ROAD_DIALOGUE and STORM_ENDING_GROUPS', () => {
+  it('weaves all personal anchors across STORM_ROAD_DIALOGUE and STORM_ENDING_GROUPS', () => {
     const requiredKeys = [
       'storm.start',
-      'storm.elmsworthSign',
+      'storm.lombardSign',
       'storm.footprints',
       'storm.lunchBench',
       'storm.bridge',
@@ -67,31 +67,34 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
       .toLowerCase()
 
     const anchors = [
-      'exactly as you are',
-      'only a few steps behind',
-      'wren',
+      'just how you are',
+      'imperfections',
+      'always right behind you',
+      'mari',
       'peach',
       'cheetah',
-      'elmsworth',
+      'lombard',
       'walking around',
-      'lunch by the pond',
-      'fairmoor',
-      'pearl',
-      'alder',
-      'harbor park',
-      'fernley',
-      'asking for a sign',
+      'kiss at lunch',
+      'westmont',
+      'jewel',
+      'ty warner',
+      'liberty park',
+      'glen ellyn',
+      'divine intervention',
+      'numb',
+      'messaging other people',
     ]
     for (const anchor of anchors) {
       expect(allProse).toContain(anchor)
     }
   })
 
-  it('wires StormRoadScene with Rowan avatar, stormRoad ambience, thermal light budget, and all 6 beats', () => {
+  it('wires StormRoadScene with Nick avatar, stormRoad ambience, thermal light budget, and all 6 beats', () => {
     const scene = readSource('../scenes/stormRoad/StormRoadScene.tsx')
 
     expect(scene).toContain('chapter="stormRoad"')
-    expect(scene).toContain('avatar="rowan"')
+    expect(scene).toContain('avatar="nick"')
     expect(scene).toContain('ambience="stormRoad"')
     expect(scene).toContain('music="stormRoad"')
     expect(scene).toContain('STORM_WHISPERS')
@@ -106,7 +109,7 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
 
     for (const key of [
       'storm.start',
-      'storm.elmsworthSign',
+      'storm.lombardSign',
       'storm.footprints',
       'storm.lunchBench',
       'storm.bridge',
@@ -136,31 +139,31 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
     expect(stormHeight(0, -96)).toBeGreaterThan(2.0)
   })
 
-  it('builds Rowan with the Nightloop back logo, beard, and live digital-decay shader', () => {
-    const rowan = readSource('../game/character/Rowan.tsx')
+  it('builds Nick with the Supertask back logo, beard, and live digital-decay shader', () => {
+    const nick = readSource('../game/character/Nick.tsx')
     const characters = readSource('../content/characters.ts')
     const stormScene = readSource('../scenes/stormRoad/StormRoadScene.tsx')
 
-    expect(rowan).toContain('/textures/nightloop-logo.png')
-    expect(rowan).toContain('createNightloopDigitalDecayMaterial')
-    expect(rowan).toContain('runtime.stormDecay')
-    expect(rowan).toContain('uDecay')
-    expect(rowan).toContain('buildRowanBeard')
-    expect(rowan).toContain('vec3( 0.30, 0.32, 0.36 )')
+    expect(nick).toContain('/textures/supertask-logo.jpg')
+    expect(nick).toContain('createSupertaskDigitalDecayMaterial')
+    expect(nick).toContain('runtime.stormDecay')
+    expect(nick).toContain('uDecay')
+    expect(nick).toContain('buildNickBeard')
+    expect(nick).toContain('vec3( 0.30, 0.32, 0.36 )')
     expect(characters).toMatch(/facialHair:\s*true/)
     expect(stormScene).toContain('<spotLight')
     expect(stormScene).toContain('count={4200}')
-    expect(stormScene).toContain('DistantAlderHill')
+    expect(stormScene).toContain('DistantTyWarnerHill')
   })
 
-  it('transitions from Alder Park (TownScene) into stormRoad', () => {
+  it('transitions from Ty Warner Park (TownScene) into stormRoad', () => {
     const town = readSource('../scenes/town/TownScene.tsx')
 
     expect(town).toContain("transitionToChapter('stormRoad'")
     expect(town.includes('<Bridge')).toBe(false)
   })
 
-  it('sets Harbor Park title card, memoryFlashback wiring, and sweet loading cards from Wren & Rowan', () => {
+  it('sets Liberty Park title card, memoryFlashback wiring, and sweet loading cards from Mari & Nick', () => {
     const stormScene = readSource('../scenes/stormRoad/StormRoadScene.tsx')
     const runtimeSrc = readSource('../store/runtime.ts')
     const gradeSrc = readSource('../systems/environment/MoonlitGrade.tsx')
@@ -171,12 +174,12 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
     const endingOverlaySrc = readSource('../ui/EndingOverlay.tsx')
 
     expect(CHAPTER_TITLES.stormRoad).toEqual({
-      title: 'HARBOR PARK.',
-      subtitle: 'TOTAL DARKNESS.',
+      title: 'LIBERTY PARK.',
+      subtitle: 'TOTAL FUCKING DARKNESS.',
     })
-    expect(HARBOR_PARK_INTERSTITIAL).toBe('HARBOR PARK. TOTAL DARKNESS.')
-    expect(stormScene).toContain('HARBOR PARK.')
-    expect(stormScene).toContain('TOTAL DARKNESS')
+    expect(LIBERTY_PARK_INTERSTITIAL).toBe('LIBERTY PARK. TOTAL FUCKING DARKNESS.')
+    expect(stormScene).toContain('LIBERTY PARK.')
+    expect(stormScene).toContain('TOTAL FUCKING DARKNESS')
     expect(stormScene).toContain('memoryFlashback')
     expect(runtimeSrc).toContain('memoryFlashback')
     expect(gradeSrc).toContain('memoryFlashback')
@@ -184,15 +187,15 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
     expect(hudSrc).toContain('dialogue__text--shimmer')
     expect(hudSrc).toContain('missionProgressText')
     expect(hudSrc).toContain('interstitial--darkness')
-    expect(hudSrc).toContain('HARBOR PARK. TOTAL DARKNESS')
+    expect(hudSrc).toContain('LIBERTY PARK. TOTAL FUCKING DARKNESS')
     expect(hudSrc).not.toContain('sweet-load__reply')
     expect(hudSrc).not.toContain('sweet-load__from')
     expect(bootSrc).toContain('sweet-load--shimmer')
     expect(bootSrc).not.toContain('sweet-load__reply')
     expect(bootSrc).not.toContain('sweet-load__from')
     expect(bootSrc).not.toContain('preparing the snow')
-    expect(gameStoreSrc).toContain('HARBOR_PARK_INTERSTITIAL')
-    expect(endingOverlaySrc).toContain('HARBOR PARK. TOTAL DARKNESS.')
+    expect(gameStoreSrc).toContain('LIBERTY_PARK_INTERSTITIAL')
+    expect(endingOverlaySrc).toContain('LIBERTY PARK. TOTAL FUCKING DARKNESS.')
 
     expect(SWEET_LOADING_MESSAGES.length).toBeGreaterThanOrEqual(14)
     for (const msg of SWEET_LOADING_MESSAGES) {
@@ -201,11 +204,15 @@ describe('Level 3 — The Storm Road (Elmsworth, in the rain)', () => {
     }
 
     const serialized = JSON.stringify(SWEET_LOADING_MESSAGES)
-    expect(serialized).toContain('tell me how it works again')
-    expect(serialized).toContain('you make this place feel like magic.')
-    expect(serialized).toContain('follow the porch light')
-    expect(serialized).toContain('only a few steps behind, cheetah.')
-    expect(serialized).toContain('lunch by the pond?')
+    expect(serialized).toContain(
+      'oh my, angel angel angel. you take care of me and i will always take care of you',
+    )
+    expect(serialized).toContain('your brain is so fascinating')
+    expect(serialized).toContain('you are so fucking magical.')
+    expect(serialized).toContain('my little light')
+    expect(serialized).toContain('just how you are. imperfections and all.')
+    expect(serialized).toContain('always right behind you, cheetah.')
+    expect(serialized).toContain('kiss at lunch?')
 
     const cycle = SWEET_LOADING_MESSAGES.map(() => nextSweetLoadingMessage())
     expect(new Set(cycle).size).toBe(SWEET_LOADING_MESSAGES.length)

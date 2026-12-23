@@ -16,7 +16,7 @@ describe('narrative and emotional polish invariants', () => {
 
     expect(start - end).toBeGreaterThanOrEqual(280)
     expect(transition).toContain("{ mode: 'dissolve' }")
-    expect(transition).toContain('text="PEARL"')
+    expect(transition).toContain('text="JEWEL"')
   })
 
   it('keeps expensive instanced vegetation materials stable while the sky blends', () => {

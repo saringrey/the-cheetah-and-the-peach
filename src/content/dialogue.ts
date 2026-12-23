@@ -22,7 +22,7 @@ export type DialogueId = keyof typeof DIALOGUE
 export const DIALOGUE = {
   // ── Cabin & Bedroom ---------------------------------------------------------
   'cabin.fire': [
-    { speaker: null, text: 'Warm, finally.' },
+    { speaker: null, text: 'I love the way this feels' },
   ],
   'cabin.door': [
     { speaker: null, text: 'Solid timber latched tight against the snow outside.' },
@@ -34,11 +34,11 @@ export const DIALOGUE = {
     { speaker: null, text: 'A worn hardcover from the shelf. One of his dog-eared corners is still folded inside.' },
   ],
   'cabin.tableDrawing': [
-    { speaker: null, text: '"Tomorrow might be a softer day."' },
+    { speaker: null, text: '"Maybe tomorrow will be kinder to me."' },
     { speaker: null, text: 'She leaves the drawing under the candle glow where she can see it.' },
   ],
   'cabin.stockings': [
-    { speaker: null, text: 'Two stockings pinned beneath the fireplace — one for Wren, and one for Rowan.' },
+    { speaker: null, text: 'Two stockings pinned beneath the fireplace — one for Maggi, and one for Nick.' },
   ],
   'cabin.tree': [
     { speaker: null, text: 'Warm lights in the corner, with presents tucked underneath.' },
@@ -124,26 +124,26 @@ export const DIALOGUE = {
     { speaker: 'Man by the bridge', text: 'Keep going. Something remembers you.' },
   ],
 
-  'town.cat': [{ speaker: null, text: 'Fig leans into her hand and starts up like a small engine.' }],
+  'town.cat': [{ speaker: null, text: 'June leans into her hand and starts up like a small engine.' }],
   'town.cat.again': [{ speaker: null, text: 'She has decided this is her spot now. Fair enough.' }],
 
   // ── The dogs -------------------------------------------------------------
   // Both share these, because both are just a dog who is pleased to see her.
-  'dog.biscuit': [{ speaker: null, text: 'Biscuit thumps his tail twice and leans his whole weight into her leg.' }],
-  'dog.biscuit.again': [{ speaker: null, text: 'He would let her do this all night.' }],
-  'dog.comet': [{ speaker: null, text: 'Comet is entirely white and entirely delighted about it.' }],
-  'dog.comet.again': [{ speaker: null, text: 'He barks once, quietly, as if checking she is still there.' }],
+  'dog.durk': [{ speaker: null, text: 'Durk thumps his tail twice and leans his whole weight into her leg.' }],
+  'dog.durk.again': [{ speaker: null, text: 'He would let her do this all night.' }],
+  'dog.apollo': [{ speaker: null, text: 'Apollo is entirely white and entirely delighted about it.' }],
+  'dog.apollo.again': [{ speaker: null, text: 'He barks once, quietly, as if checking she is still there.' }],
   'town.ducks': [{ speaker: null, text: 'Four of them, in a line, entirely certain of where they are going.' }],
   'town.bell': [{ speaker: null, text: 'The note hangs in the air longer than it should.' }],
   'town.bench': [{ speaker: null, text: 'Warm stone. She stays a moment.' }],
   'town.parkSign': [
-    { speaker: null, text: 'Alder Park. Everything right where she remembers it.' },
+    { speaker: null, text: 'Ty Warner Park. Everything right where she remembers it.' },
   ],
   'town.volleyball': [
     { speaker: null, text: 'Two sand volleyball courts on the left — nets pulled tight over pale warm sand.' },
   ],
   'town.clockTower': [
-    { speaker: null, text: 'The old four-sided clock at the center walk. Planted one autumn, long ago.' },
+    { speaker: null, text: 'The old four-sided clock at the center walk. Dedicated July 4, 2000.' },
   ],
   'town.swings': [
     { speaker: null, text: 'The chains still sing the same note when you lean back.' },
@@ -152,14 +152,14 @@ export const DIALOGUE = {
     { speaker: null, text: 'She sits beneath the blue roof and lets the quiet settle around her.' },
   ],
   'town.gazeboAfter': [
-    { speaker: 'Wren', text: 'oh... I must have dozed off.' },
+    { speaker: 'Maggi', text: 'oh... I thought I was in the past.' },
   ],
   'town.hillHalfway': [
-    { speaker: 'Wren', text: 'I remember when we used to race up this... ' },
+    { speaker: 'Maggi', text: 'I remember when me and *him* would do this... ' },
   ],
   'town.hillReunion': [
-    { speaker: 'Rowan', text: 'Still... only a few steps behind.' },
-    { speaker: 'Wren', text: 'You were already up here.' },
+    { speaker: 'Nick', text: 'Still... always right behind you.' },
+    { speaker: 'Maggi', text: 'You were already up here.' },
   ],
   'town.hillBench': [
     { speaker: null, text: 'From the top of the big hill you can see the whole park — the pond, the gazebo, the pavilion, the courts, all the way back to the main gate.' },
@@ -185,7 +185,7 @@ export const DIALOGUE = {
     { speaker: null, text: 'The tennis and pickleball courts, quiet except for leaves skittering across the service line.' },
   ],
 
-  // ── Storm Road (Level 3 — Rowan / Peach) -------------------------------------
+  // ── Storm Road (Level 3 — Nick / Peach) -------------------------------------
   ...STORM_ROAD_DIALOGUE,
 
   // ── The Quiet Hours (4:12 a.m., after the storm) ---------------------------

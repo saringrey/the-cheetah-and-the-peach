@@ -1,5 +1,5 @@
 /**
- * THE FINAL MESSAGE — the closing words of the game.
+ * THE FINAL MESSAGE — the most important file in the project.
  *
  * The message is shown in `groups`. Each group fades in on its own, holds, then the
  * next one follows. Empty strings inside a group render as a blank line.
@@ -14,36 +14,42 @@ export interface MessageGroup {
 }
 
 export const FINAL_MESSAGE: MessageGroup[] = [
-  { lines: ['Every road in this story was leading here.'], hold: 5.5 },
+  { lines: ['Every road we have been on... was leading here.'], hold: 5.5 },
   {
-    lines: [
-      'Before the forest and the river,',
-      'before the storm and the long climb,',
-      'there was an ordinary evening',
-      'and two people with nowhere else to be.',
-    ],
-    hold: 7.5,
+   lines: [
+     'Before the memories,',
+     'before the adventures, before the hurt',
+     'before the happy and before the sad.',
+     'I would not have it any other way.',
+     'Before I knew what our story would become,',
+     'there was this place. Our world inside your car.',
+     'our little safe space, for two little kids to be shy,',
+     'to be nervous. to desire. to love. to try again.',
+     'every second with you.',
+   ],
+   hold: 7.5,
   },
-  { lines: ['A parking lot.', 'A white car.', 'And a conversation neither of them wanted to end.'], hold: 6.5 },
-  { lines: ['Some journeys go a long way out', 'just to find the way back.'], hold: 6.5 },
-  { lines: ['The Cheetah gave them a direction.', 'The Peach gave them a reason to slow down.'], hold: 6 },
+  { lines: ['An ordinary parking lot.', 'Your car.', 'And the moment I met you.'], hold: 6.5 },
+  { lines: ['I would take every road again for the rest of my life', 'if it still brought me back to you somday.'], hold: 6.5 },
+  { lines: ['Happy Birthday, Poupee'], hold: 4.5 },
+  { lines: ['I love you endlessly. Just how you are. '], hold: 6 },
 ]
 
-/** Shown after the message, over the two of them beside the car. */
-export const FINAL_LINE = 'The beginning was waiting for them all along.'
+/** Shown after the message, over the two of them sitting in the car. */
+export const FINAL_LINE = 'The beginning was waiting for us all along. I love you, Cheetah'
 
 /**
- * Optional media. Drop the files in and set the paths — the game checks whether each
- * file exists and silently skips anything missing. Nothing breaks if they are all null.
+ * Optional personal media. Drop the files in and set the paths — the game checks whether
+ * each file exists and silently skips anything missing. Nothing breaks if they are all null.
  */
 export const FINAL_MEDIA = {
-  /** Small keepsake picture, shared with the forest memory. */
-  photograph: '/memories/keepsake.png' as string | null,
-  photographAlt: 'An illustrated keepsake card of a small cheetah sitting beside a peach.',
-  /** The picture shown at the end of the PEARL scene. */
+  /** e.g. '/memories/us.jpg' — shown as a small photograph after the message. */
+  photograph: '/memories/cheetahpic.png' as string | null,
+  photographAlt: 'Cheetah as a child, smiling in a cheetah-print outfit.',
+  /** Romantic couple photograph shown at the end of the JEWEL scene. */
   togetherPhotograph: '/memories/together-ending.png' as string | null,
   togetherPhotographAlt:
-    'An illustration of Rowan and Wren standing together at dusk beside a white sedan.',
+    'Nick and Mari standing close together at dusk beside their white 2019 Toyota Corolla.',
   /** e.g. '/audio/voice/message.mp3' — plays once the message begins. */
   voiceRecording: null as string | null,
   /** e.g. '/audio/music/our-song.mp3' — replaces the generated ending music. */
@@ -57,39 +63,40 @@ export const FINAL_MEDIA = {
  * display name from characters.ts above it.
  */
 export const PEACHY_GREETING = [
-  'Wren… that was a long way around. I keep thinking about how it started in a place this ordinary.',
-  'The storm was hard. When trust gets broken, even a road you know stops looking familiar.',
-  'But this is the one spot on the map I could always find. So I came here, and I hoped you would too.',
-  'I do not need it to be perfect. I want to do the work: show up, listen, and say things while they are still small.',
-  'And I would like to grow with you, exactly as you are, at whatever speed the two of us can manage.',
-  'So. The heater works, the radio mostly works, and we have nowhere to be. Stay a while?',
+  'Mari… I know relationships aren’t supposed to be easy. Ours has been messy, and heavy, and hard as hell.',
+  'I know trust gets broken, and once it cracks it feels like the whole world tilts out from under us.',
+  'But sitting right here beside you, in the same quiet little space where I first found you… I don’t want to run from the hard parts.',
+  'What matters to me isn’t being perfect. It’s choosing to show up for you, to do the real work with you, even when it aches.',
+  'It’s looking at you—just how you are, every scar and every spark—and deciding, over and over, that I want to grow with you.',
+  'Not beside you from a distance. With you. My little light… take my hand, and let’s build something stronger together.',
 ]
 
 /**
  * THE NOTE he hands her.
  *
- * Rendered as a folded piece of paper that opens on screen. Each string is its
- * own line, and an empty string is a blank line. FINAL_MESSAGE follows after it.
+ * Rendered as a folded piece of paper that opens on screen. Edit these lines
+ * freely — each string is its own line, and an empty string is a blank line.
+ * The birthday message in FINAL_MESSAGE follows after it.
  */
 export const THE_NOTE = {
   /** Small heading at the top of the paper. Set to null for none. */
   heading: null as string | null,
   lines: [
-    'I wrote three drafts of this',
-    'and folded the first two into boats.',
+    'I typed this out at least one hundred times',
+    'none of them were ever right.',
     '',
-    'here is the plain version:',
-    'I am glad you came back this way.',
+    'here is the plain version of it all',
+    'I am so glad it was you. It will always be you. ',
   ],
   /** How long the note stays open before the message begins. Seconds. */
   hold: 11,
 }
 
 /**
- * Optional track played once, quietly, on arrival at the parking lot.
- * null uses the game's own generated score.
+ * Plays once, quietly, as she arrives at the parking-lot spawn.
+ * Set to null to fall back to the generated score.
  */
-export const APPROACH_SONG: string | null = null
+export const APPROACH_SONG: string | null = '/audio/music/approach.mp3'
 
-/** How long the two of them sit in silence before the first line appears. Seconds. */
+/** How long the two of you sit in silence before the first line appears. Seconds. */
 export const SILENCE_BEFORE_MESSAGE = 7

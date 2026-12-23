@@ -6,7 +6,7 @@ import WebKit
 @MainActor
 final class GameWindowController: NSWindowController, NSWindowDelegate, WKNavigationDelegate {
     private let logger = Logger(
-        subsystem: "com.saringrey.cheetahandpeach",
+        subsystem: "com.grey.cheetahandpeach",
         category: "window"
     )
     private let webView: WKWebView

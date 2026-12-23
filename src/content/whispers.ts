@@ -26,8 +26,8 @@ export const WATCHER_MURMURS: string[] = [
   '…look at her, walking about.',
   '…she thinks nobody notices.',
   '…it will not last.',
-  '…always wandering off.',
-  '…no idea where she is going.',
+  '…same as her mother.',
+  '…she brought it on herself.',
   '…do not encourage her.',
 ]
 
@@ -38,17 +38,17 @@ export const WATCHER_MURMURS: string[] = [
  * sentences is a speech.
  */
 export const LOVE_WHISPERS: Record<string, string> = {
-  cabin: 'still... only a few steps behind',
-  cottage: 'still... only a few steps behind',
-  town: 'Take the long path. I will keep up.',
-  stormRoad: '…still only a few steps behind, Wren, even when the rain cuts the line.',
-  afterRain: 'Three drafts, and none of them were ready. Come as you are.',
-  signalDecay: 'Four hundred and eighty-six hours, and I would compile it all again.',
-  forest: 'The quiet parts are good too.',
-  crossing: 'Nothing you are carrying is too much for this raft. Take your time.',
-  mountain: 'However steep it feels, I am right beside you.',
-  transition: 'Every turn we kept walking through still leads back here.',
-  parkingLot: 'Still here. A few steps behind, the whole time.',
+  cabin: 'still... always right behind you <3',
+  cottage: 'still... always right behind you <3',
+  town: 'Even when the middle of life feels strained and uncertain, you are not walking through it alone.',
+  stormRoad: '…still always right behind you, Mari, even when the rain cuts the line.',
+  afterRain: 'I typed this out a hundred times, love. Just come as you are.',
+  signalDecay: 'Four hundred and eighty-six hours, love, and I would compile it all again.',
+  forest: 'I miss you in the quiet stretches between hard days, for no reason at all.',
+  crossing: 'Nothing you are carrying makes you too much. Take your time.',
+  mountain: 'However uneven the climb feels right now, I am steady beside you.',
+  transition: 'Every uncertain turn we have kept walking through still leads back to us.',
+  parkingLot: 'Still here. Right behind you, the whole time.',
 }
 
 /** Seconds a whisper stays on screen. Long enough to read twice. */
@@ -74,6 +74,6 @@ export const DESCENT_REASSURANCES: string[] = [
   'I know it is taking a while. Stay with me.',
   'You are further than you think. Keep going.',
   'Not much longer now. I promise.',
-  'Almost there. I can nearly see you.',
+  'You are almost there, love. I can nearly see you.',
   'Just a little longer. I am at the end of this road.',
 ]

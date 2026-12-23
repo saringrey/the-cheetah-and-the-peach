@@ -247,7 +247,7 @@ export function Arrival() {
       <div className="arrival__cue" data-shown={cueShown} aria-hidden={!cueShown} role="status">
         <IcicleFringe variant="prompt" />
         <WinterPanelMotes count={3} />
-        <span className="arrival__cue-text">only a few steps behind</span>
+        <span className="arrival__cue-text">always right behind you</span>
       </div>
       <div className="arrival__vignette" aria-hidden="true" />
       <p className="arrival__opening" data-shown={openingShown} aria-hidden={!openingShown} role="status">
@@ -256,8 +256,8 @@ export function Arrival() {
       <div className="arrival__speech" data-shown={speechShown} aria-hidden={!speechShown} role="status">
         <IcicleFringe variant="prompt" />
         <WinterPanelMotes count={3} />
-        <span className="arrival__speaker">Wren</span>
-        <p className="arrival__line">it is so quiet out here</p>
+        <span className="arrival__speaker">Maggi</span>
+        <p className="arrival__line">i feel so alone</p>
       </div>
       <p className="arrival__hint" data-shown={hintShown} aria-hidden={!hintShown} role="status">
         Hold <kbd>W</kbd> to keep walking

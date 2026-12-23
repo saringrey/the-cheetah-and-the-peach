@@ -36,7 +36,7 @@ describe('final presentation polish', () => {
     expect(props).toContain('lit = false')
     expect(props).toContain('emissiveIntensity: lit ? 0.38 : 0')
     expect(props).not.toMatch(/export const ParkSign[\s\S]*?distance=\{5\.5\}/)
-    expect(town).toMatch(/text="Alder Park"\s+lit/)
+    expect(town).toMatch(/text="Ty Warner Park"\s+lit/)
     expect(town).not.toMatch(/text="Lantern Town"\s+lit/)
   })
 })

@@ -1943,33 +1943,33 @@ function FireplaceStones({ rockMat }: { rockMat: THREE.Material }) {
   return <mesh geometry={stoneGeo} material={rockMat} castShadow receiveShadow />
 }
 
-/** Two stockings pinned underneath the fireplace mantel labeled Wren & Rowan. */
+/** Two stockings pinned underneath the fireplace mantel labeled Maggi & Nick. */
 function Stockings() {
-  const wrenTag = useMemo(() => makeStockingTagTexture('Wren', '#9e2b2b'), [])
-  const rowanTag = useMemo(() => makeStockingTagTexture('Rowan', '#2c5848'), [])
+  const maggiTag = useMemo(() => makeStockingTagTexture('Maggi', '#9e2b2b'), [])
+  const nickTag = useMemo(() => makeStockingTagTexture('Nick', '#2c5848'), [])
   const swayRefs = useRef<(THREE.Group | null)[]>([])
 
   const mats = useMemo(
     () => ({
-      wrenBody: storybook({ color: '#9c2c2c', roughness: 0.96, rim: 0.16 }),
-      wrenTrim: storybook({ color: '#f0e3cb', roughness: 0.95, rim: 0.14 }),
-      rowanBody: storybook({ color: '#2e5747', roughness: 0.96, rim: 0.16 }),
-      rowanTrim: storybook({ color: '#e8dbc2', roughness: 0.95, rim: 0.14 }),
+      maggiBody: storybook({ color: '#9c2c2c', roughness: 0.96, rim: 0.16 }),
+      maggiTrim: storybook({ color: '#f0e3cb', roughness: 0.95, rim: 0.14 }),
+      nickBody: storybook({ color: '#2e5747', roughness: 0.96, rim: 0.16 }),
+      nickTrim: storybook({ color: '#e8dbc2', roughness: 0.95, rim: 0.14 }),
       brass: storybook({ color: '#caa04f', roughness: 0.32, metalness: 0.58, rim: 0.3 }),
-      wrenLabel: new THREE.MeshStandardMaterial({ color: '#ffffff', map: wrenTag ?? undefined, roughness: 0.85 }),
-      rowanLabel: new THREE.MeshStandardMaterial({ color: '#ffffff', map: rowanTag ?? undefined, roughness: 0.85 }),
+      maggiLabel: new THREE.MeshStandardMaterial({ color: '#ffffff', map: maggiTag ?? undefined, roughness: 0.85 }),
+      nickLabel: new THREE.MeshStandardMaterial({ color: '#ffffff', map: nickTag ?? undefined, roughness: 0.85 }),
     }),
-    [wrenTag, rowanTag],
+    [maggiTag, nickTag],
   )
 
   useLayoutEffect(
     () => () => {
-      wrenTag?.dispose()
-      rowanTag?.dispose()
-      mats.wrenLabel.dispose()
-      mats.rowanLabel.dispose()
+      maggiTag?.dispose()
+      nickTag?.dispose()
+      mats.maggiLabel.dispose()
+      mats.nickLabel.dispose()
     },
-    [wrenTag, rowanTag, mats],
+    [maggiTag, nickTag, mats],
   )
 
   useFrame(({ clock }) => {
@@ -1982,8 +1982,8 @@ function Stockings() {
   })
 
   const items = [
-    { x: -0.7, body: mats.wrenBody, trim: mats.wrenTrim, label: mats.wrenLabel },
-    { x: 0.7, body: mats.rowanBody, trim: mats.rowanTrim, label: mats.rowanLabel },
+    { x: -0.7, body: mats.maggiBody, trim: mats.maggiTrim, label: mats.maggiLabel },
+    { x: 0.7, body: mats.nickBody, trim: mats.nickTrim, label: mats.nickLabel },
   ]
 
   return (
@@ -2145,7 +2145,7 @@ export function CabinRoom({ open, bookPickedUp }: { open: React.MutableRefObject
       <Wall side="east">
         <Logs length={ROOM.z * 2} openings={NONE} seed={3} barkMat={mats.barkMat} />
         <Pieces of={BOOKCASE} />
-        {/* Interactive book sitting on the waist-height shelf until Wren picks it up */}
+        {/* Interactive book sitting on the waist-height shelf until Maggi picks it up */}
         {!bookPickedUp ? (
           <group position={[BOOKSHELF.z + 0.02, 1.15, 0.25]} rotation={[0, 0, -0.14]}>
             <mesh geometry={geo.box()} material={mats.bookCover} scale={[0.042, 0.24, 0.18]} castShadow />

@@ -30,7 +30,7 @@ import {
   TelegraphPole,
 } from '../../systems/environment/props'
 import { Particles } from '../../systems/particles/Particles'
-import { Birds, Butterflies, PettableDog, COMET_NAME, Watcher } from '../../systems/environment/creatures'
+import { Birds, Butterflies, PettableDog, APOLLO_NAME, Watcher } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES, mixPalette, type Palette } from '../../systems/environment/palettes'
 import { mulberry32, fbm, distToPath, clamp01, smoothstep } from '../../utils/math'
@@ -395,7 +395,7 @@ export function TransitionScene() {
       <group position={[7, transitionHeight(7, -160) + 4.7, -156.8]}>
         <GlowSign
           position={[0, 0, 0]}
-          text="PEARL"
+          text="JEWEL"
           color="#ed1731"
           coreColor="#ff4052"
           width={5.4}
@@ -488,8 +488,8 @@ export function TransitionScene() {
       <TreeField trees={treeGroups.birches} palette={startPalette} style="round" trunkColor="#c8c2ad" canopyA="#65735b" canopyB="#4f604a" collideRadius={0.42} sway={0.07} />
       <TreeField trees={treeGroups.roadside} palette={endPalette} style="roadside" trunkColor="#55504a" canopyA="#465548" canopyB="#354239" sway={0.036} />
 
-      <PettableDog id="biscuit-transition" dialogueId="dog.biscuit" dialogueAgainId="dog.biscuit.again" position={[8.5, transitionHeight(8.5, 46), 46]} behavior="fireflies" roamRadius={1.15} seed={67} groundHeight={transitionHeight} />
-      <PettableDog id="comet-transition" name={COMET_NAME} coat="comet" registerToCompass={false} dialogueId="dog.comet" dialogueAgainId="dog.comet.again" position={[-11.8, transitionHeight(-11.8, -70), -70]} behavior="sleep" rotation={0.8} seed={68} />
+      <PettableDog id="durk-transition" dialogueId="dog.durk" dialogueAgainId="dog.durk.again" position={[8.5, transitionHeight(8.5, 46), 46]} behavior="fireflies" roamRadius={1.15} seed={67} groundHeight={transitionHeight} />
+      <PettableDog id="apollo-transition" name={APOLLO_NAME} coat="apollo" registerToCompass={false} dialogueId="dog.apollo" dialogueAgainId="dog.apollo.again" position={[-11.8, transitionHeight(-11.8, -70), -70]} behavior="sleep" rotation={0.8} seed={68} />
       <GrassField count={1250} center={[0, 63]} size={[66, 166]} height={transitionHeight} accept={acceptWildGrowth} colorA={startPalette.foliageA} colorB={startPalette.foliageB} seed={153} bladeHeight={0.48} />
       <GrassField count={650} center={[0, -84]} size={[66, 128]} height={transitionHeight} accept={acceptRoadsideGrowth} colorA={endPalette.foliageA} colorB={endPalette.foliageB} seed={154} bladeHeight={0.38} sway={0.1} />
       {/* magical flowers only on the fantasy half; plain verge on the real half */}

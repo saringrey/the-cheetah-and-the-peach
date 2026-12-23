@@ -7,7 +7,7 @@ import { Clouds } from '../../systems/environment/Environment'
 import { TreeField, GrassField, Water, Reeds, BushField, FernField, LogField, MushroomField, RockField, MistRibbons, type TreeSpec } from '../../systems/environment/nature'
 import { Lantern, PeachObject, Clutter } from '../../systems/environment/props'
 import { Particles } from '../../systems/particles/Particles'
-import { Birds, FireflyMoths, PettableDog, COMET_NAME, Watcher } from '../../systems/environment/creatures'
+import { Birds, FireflyMoths, PettableDog, APOLLO_NAME, Watcher } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES } from '../../systems/environment/palettes'
 import { mulberry32, fbm, pointOnPath, clamp01, smoothstep } from '../../utils/math'
@@ -367,8 +367,8 @@ export function CrossingScene() {
         ))}
         <Lantern position={[2.8, 0.42, 0.6]} height={1.4} realLight intensity={3} />
       </group>
-      <PettableDog id="biscuit-crossing" dialogueId="dog.biscuit" dialogueAgainId="dog.biscuit.again" position={[-25.9, WATER_LEVEL + 0.45, 2.5]} rotation={-1.1} behavior="sleep" seed={41} />
-      <PettableDog id="comet-crossing" name={COMET_NAME} coat="comet" registerToCompass={false} dialogueId="dog.comet" dialogueAgainId="dog.comet.again" position={[-32.4, crossingHeight(-32.4, 2.2), 2.2]} behavior="fireflies" roamRadius={1.3} seed={42} groundHeight={crossingHeight} />
+      <PettableDog id="durk-crossing" dialogueId="dog.durk" dialogueAgainId="dog.durk.again" position={[-25.9, WATER_LEVEL + 0.45, 2.5]} rotation={-1.1} behavior="sleep" seed={41} />
+      <PettableDog id="apollo-crossing" name={APOLLO_NAME} coat="apollo" registerToCompass={false} dialogueId="dog.apollo" dialogueAgainId="dog.apollo.again" position={[-32.4, crossingHeight(-32.4, 2.2), 2.2]} behavior="fireflies" roamRadius={1.3} seed={42} groundHeight={crossingHeight} />
       {/* east jetty */}
       <group position={[41.5, WATER_LEVEL, -1]}>
         <mesh geometry={geo.softBox(0.04)} material={storybook({ color: '#7d5f42', roughness: 0.94, rim: 0.24 })} position={[-1.2, 0.35, 0]} scale={[3.6, 0.16, 1.6]} receiveShadow castShadow />

@@ -46,11 +46,11 @@ interface Landmark {
 
 const CHAPTER_LABELS: Partial<Record<ChapterId, string>> = {
   cabin: '1 · The Cabin',
-  town: '2 · Alder Park',
-  stormRoad: '★ 3 · Play as Rowan (Harbor Park)',
+  town: '2 · Ty Warner Park',
+  stormRoad: '★ 3 · Play as Nick (Liberty Park)',
   signalDecay: '★ 3.5 · Signal Decay (physics)',
   afterRain: '★ 4 · The Quiet Hours',
-  parkingLot: '★ PEARL Final Level (2030)',
+  parkingLot: '★ JEWEL Final Level (2030)',
   cottage: 'Archive · The Morning',
   forest: 'Archive · Memory Forest',
   crossing: 'Archive · Quiet Water',
@@ -86,11 +86,11 @@ const CHAPTER_LANDMARKS: Partial<Record<ChapterId, Landmark[]>> = {
     { label: 'Big Hill Summit Bench', x: -88.2, z: -84.2, facing: -2.35 },
   ],
   stormRoad: [
-    { label: 'Harbor Park Spawn', x: 0, z: 88, facing: Math.PI },
+    { label: 'Liberty Park Spawn', x: 0, z: 88, facing: Math.PI },
     { label: 'West Cul-de-Sac', x: -48.0, z: 74.8, facing: 0 },
     { label: 'Wet Lunch Bench', x: -34.6, z: 40.2, facing: 2.75 },
     { label: 'Bus Shelter Phone', x: 18.5, z: 22.8, facing: Math.PI },
-    { label: 'Alley Map', x: 32.5, z: -32.4, facing: 0 },
+    { label: 'Alley Bottle', x: 32.5, z: -32.4, facing: 0 },
     { label: 'Wayside Cross', x: 13.0, z: -32.4, facing: 0 },
     { label: 'Creek Footbridge', x: 0.8, z: -3.0, facing: Math.PI },
     { label: 'Rainy Overlook', x: 0, z: -96, facing: Math.PI },
@@ -105,7 +105,7 @@ const CHAPTER_LANDMARKS: Partial<Record<ChapterId, Landmark[]>> = {
   ],
   afterRain: [
     { label: 'Spawn Commuter Bench', x: 18, z: 42, facing: -2.45 },
-    { label: 'Coffee Cups Bench', x: 14.5, z: 36.5 },
+    { label: 'Dunkin Cups Bench', x: 14.5, z: 36.5 },
     { label: 'Radio Stone Wall', x: 27.5, z: 10 },
     { label: 'Willow Swings', x: 20, z: -24 },
     { label: 'Frosted Conservatory', x: -22, z: -20 },
@@ -133,7 +133,7 @@ const CHAPTER_LANDMARKS: Partial<Record<ChapterId, Landmark[]>> = {
   transition: [
     { label: 'Ridge Start', x: 0, z: 144.0, facing: Math.PI },
     { label: 'Mid Road', x: -9.0, z: 14.0, facing: Math.PI },
-    { label: 'Pearl Sign', x: 7.0, z: -144.0, facing: Math.PI },
+    { label: 'Jewel Sign', x: 7.0, z: -144.0, facing: Math.PI },
   ],
   parkingLot: [
     { label: 'Arrival Spawn', x: 0.9, z: 3.6, facing: Math.PI - 0.28 },
@@ -357,17 +357,17 @@ export function DebugPanel() {
         </button>
         <button
           type="button"
-          className="debug-dock__pill debug-dock__pill--rowan"
+          className="debug-dock__pill debug-dock__pill--nick"
           data-testid="debug-dock-storm-road"
           data-active={chapter === 'stormRoad' && phase === 'playing'}
           onClick={() => jump('stormRoad')}
-          title="Jump straight to Level 3 (Harbor Park) as playable Rowan"
+          title="Jump straight to Level 3 (Liberty Park) as playable Nick"
         >
-          ▶ 3 · Rowan (Harbor Park)
+          ▶ 3 · Nick (Liberty Park)
         </button>
         <button
           type="button"
-          className="debug-dock__pill debug-dock__pill--rowan"
+          className="debug-dock__pill debug-dock__pill--nick"
           data-testid="debug-dock-signal-decay"
           data-active={chapter === 'signalDecay' && phase === 'playing'}
           onClick={() => jump('signalDecay')}
@@ -377,7 +377,7 @@ export function DebugPanel() {
         </button>
         <button
           type="button"
-          className="debug-dock__pill debug-dock__pill--rowan"
+          className="debug-dock__pill debug-dock__pill--nick"
           data-testid="debug-dock-after-rain"
           data-active={chapter === 'afterRain' && phase === 'playing'}
           onClick={() => jump('afterRain')}
@@ -387,13 +387,13 @@ export function DebugPanel() {
         </button>
         <button
           type="button"
-          className="debug-dock__pill debug-dock__pill--pearl"
-          data-testid="debug-dock-pearl"
+          className="debug-dock__pill debug-dock__pill--jewel"
+          data-testid="debug-dock-jewel"
           data-active={chapter === 'parkingLot' && phase === 'playing'}
           onClick={() => jump('parkingLot')}
-          title="Jump to remade 2030 PEARL Final Level"
+          title="Jump to remade 2030 JEWEL Final Level"
         >
-          ▶ PEARL (2030)
+          ▶ JEWEL (2030)
         </button>
         <button
           type="button"
@@ -467,9 +467,9 @@ export function DebugPanel() {
     warpTo(tx, tz, Math.atan2(obj.x - tx, obj.z - tz))
   }
 
-  const teleportToBiscuit = () => {
-    const dPos = runtime.biscuitPosition
-    if (!dPos) return showNotice('Biscuit not present in scene')
+  const teleportToDurk = () => {
+    const dPos = runtime.durkPosition
+    if (!dPos) return showNotice('Durk not present in scene')
     const tx = dPos.x + 1.6
     const tz = dPos.z + 1.6
     warpTo(tx, tz, Math.atan2(dPos.x - tx, dPos.z - tz))
@@ -786,8 +786,8 @@ export function DebugPanel() {
                 >
                   → Objective
                 </button>
-                <button type="button" disabled={!runtime.biscuitPosition} onClick={teleportToBiscuit}>
-                  → Biscuit
+                <button type="button" disabled={!runtime.durkPosition} onClick={teleportToDurk}>
+                  → Durk
                 </button>
                 <button
                   type="button"
@@ -1135,7 +1135,7 @@ export function DebugPanel() {
                   onClick={() =>
                     useGame
                       .getState()
-                      .showWhisper('still... only a few steps behind', 'love')
+                      .showWhisper('still... always right behind you <3', 'love')
                   }
                 >
                   Test Whisper

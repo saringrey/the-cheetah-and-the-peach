@@ -107,24 +107,24 @@ describe('2030 world physics and always-visible dev dock', () => {
     expect(foliagePhysicsUniforms.uPhysPlayerTrail.value.x).toBeCloseTo(40)
   })
 
-  it('keeps the top-left dev dock visible in all builds with direct Rowan & PEARL jumps and Harbor Park landmarks', () => {
+  it('keeps the top-left dev dock visible in all builds with direct Nick & JEWEL jumps and Liberty Park landmarks', () => {
     const debugPanel = readSource('../ui/DebugPanel.tsx')
 
     expect(debugPanel).toContain('data-testid="debug-dock"')
     expect(debugPanel).toContain('data-testid="debug-dock-storm-road"')
-    expect(debugPanel).toContain('data-testid="debug-dock-pearl"')
+    expect(debugPanel).toContain('data-testid="debug-dock-jewel"')
     expect(debugPanel).toContain("'stormRoad'")
     expect(debugPanel).toContain("jump('stormRoad')")
     expect(debugPanel).toContain("jump('parkingLot')")
     expect(debugPanel).toContain('SW Pond Shore')
     expect(debugPanel).not.toContain('SW Pond Bridge')
-    expect(debugPanel).toContain('Harbor Park Spawn')
+    expect(debugPanel).toContain('Liberty Park Spawn')
     expect(debugPanel).toContain('West Cul-de-Sac')
     expect(debugPanel).toContain('Bus Shelter Phone')
     expect(debugPanel).not.toMatch(/if \(!ENABLED\) return null/)
   })
 
-  it('wires motion blur, weariness grade, 100-year PEARL ruin shrine, no bridge, Super White sedan, and brokenMusicBox', () => {
+  it('wires motion blur, numbness grade, 100-year JEWEL ruin shrine, no bridge, Super White Corolla, and brokenMusicBox', () => {
     const grade = readSource('../systems/environment/MoonlitGrade.tsx')
     const parking = readSource('../scenes/parkingLot/ParkingLotScene.tsx')
     const town = readSource('../scenes/town/TownScene.tsx')
@@ -132,9 +132,9 @@ describe('2030 world physics and always-visible dev dock', () => {
     const audio = readSource('../systems/audio/audio.ts')
 
     expect(grade).toContain('uMotionVec')
-    expect(grade).toContain('uWeariness')
-    expect(parking).toContain('AbandonedPearlRuin100Yr')
-    expect(parking).toContain('WitheredPearlSign')
+    expect(grade).toContain('uNumbness')
+    expect(parking).toContain('AbandonedJewelRuin100Yr')
+    expect(parking).toContain('WitheredJewelSign')
     expect(parking).toContain('SacredCarFlowerShrine')
     expect(parking).toContain('CAR_SINK_Y')
     expect(parking).toContain('brokenMusicBox')

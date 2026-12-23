@@ -27,7 +27,7 @@ const JOURNEY_CHAPTERS = [
     id: 'town',
     index: 1,
     numeral: '2',
-    name: 'Alder Park',
+    name: 'Ty Warner Park',
     hereText: 'She is here.',
     doneText: 'Behind her now.',
   },
@@ -36,7 +36,7 @@ const JOURNEY_CHAPTERS = [
     index: 2,
     numeral: '3',
     name: 'The Storm Road',
-    hereText: 'Walking alone in the rain — Elmsworth.',
+    hereText: 'Walking alone in the rain — Lombard.',
     doneText: 'The rainy overlook, in the rain.',
   },
 ] as const
@@ -241,12 +241,12 @@ export function Journal() {
                   isStormRoad ? (
                     <>
                       <h3 className="journal__heading">The Rainy Overlook</h3>
-                      <div className="journal__meta">Elmsworth, in the rain</div>
+                      <div className="journal__meta">Lombard, in the rain</div>
                       <p className="entry__text" style={{ fontSize: '1.05rem' }}>
-                        Even after the road split in the rain, he liked her exactly as she is.
+                        Even after the road split in the rain, I loved you just how you are — imperfections and all.
                       </p>
                       <p className="entry__text" style={{ marginTop: '1.2rem' }}>
-                        The Peach turned around here. The Cheetah had left a light on.
+                        Still your Peach. Always right behind you, Mari.
                       </p>
                     </>
                   ) : (
@@ -254,10 +254,10 @@ export function Journal() {
                       <h3 className="journal__heading">The beginning</h3>
                       <div className="journal__meta">The last page</div>
                       <p className="entry__text" style={{ fontSize: '1.05rem' }}>
-                        An ordinary parking lot. A car. And a conversation nobody wanted to end.
+                        An ordinary parking lot. A car. And the moment I met you.
                       </p>
                       <p className="entry__text" style={{ marginTop: '1.2rem' }}>
-                        The beginning was waiting for them all along.
+                        The beginning was waiting for us all along.
                       </p>
                     </>
                   )

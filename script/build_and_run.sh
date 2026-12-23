@@ -4,7 +4,7 @@ set -euo pipefail
 MODE="${1:-run}"
 APP_DISPLAY_NAME="The Cheetah & The Peach"
 PROCESS_NAME="CheetahAndPeachNative"
-BUNDLE_ID="com.saringrey.cheetahandpeach"
+BUNDLE_ID="com.grey.cheetahandpeach"
 MIN_SYSTEM_VERSION="14.0"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -12,9 +12,9 @@ import { frameInput } from '../game/input/frame'
  * third of the way across the view. A round dial makes you translate.
  *
  * Two markers ride it. **Home** is wherever the chapter wants her next: the lit
- * windows, the lantern, the way on. **Biscuit** appears when the dog is in the
+ * windows, the lantern, the way on. **Durk** appears when the dog is in the
  * region at all, so he can be found without wandering. Home is always shown;
- * Biscuit only while the star is lit, so the strip stays quiet by default.
+ * Durk only while the star is lit, so the strip stays quiet by default.
  *
  * ## Why this samples instead of subscribing
  *
@@ -38,7 +38,7 @@ interface Mark {
 
 interface Reading {
   home: Mark | null
-  biscuit: Mark | null
+  durk: Mark | null
   /** The scene's own words for what Home looks like right now. */
   homeNote: string | null
   /** Seconds left on the summoned guide, 0 when the star is not lit. */
@@ -53,7 +53,7 @@ interface Reading {
 
 const IDLE: Reading = {
   home: null,
-  biscuit: null,
+  durk: null,
   homeNote: null,
   lit: 0,
   glitch: 0,
@@ -83,7 +83,7 @@ function markFor(x: number, z: number): Mark {
 
 function read(now: number): Reading {
   const objective = runtime.objective
-  const biscuit = runtime.biscuitPosition
+  const durk = runtime.durkPosition
   const glitch = Math.max(0, Math.min(1, runtime.compassGlitch))
   let jitterDeg = 0
   let signalLost = false
@@ -101,7 +101,7 @@ function read(now: number): Reading {
 
   return {
     home: objective ? markFor(objective.x, objective.z) : null,
-    biscuit: biscuit ? markFor(biscuit.x, biscuit.z) : null,
+    durk: durk ? markFor(durk.x, durk.z) : null,
     homeNote: runtime.objectiveLabel,
     lit: runtime.questGuideSeconds,
     glitch,
@@ -150,7 +150,7 @@ function Marker({
   pinned: boolean
   sideClass: string
   tierClass?: string
-  kind: 'home' | 'biscuit'
+  kind: 'home' | 'durk'
   label: string
   /** Shown under the label while the star is lit. */
   note?: string | null
@@ -222,7 +222,7 @@ export function Compass() {
   }, [active])
 
   // Nowhere to point: she is busy with something right in front of her.
-  if (!active || (!reading.home && !reading.biscuit)) return null
+  if (!active || (!reading.home && !reading.durk)) return null
 
   const lit = reading.lit > 0
   const glitching = reading.glitch > 0.02
@@ -236,9 +236,9 @@ export function Compass() {
         glitching ? reading.home.bearing + reading.jitterDeg : reading.home.bearing,
       )
     : null
-  const biscuitPos = lit && reading.biscuit ? computePosition(reading.biscuit.bearing) : null
-  const colliding = Boolean(homePos && biscuitPos && Math.abs(homePos.left - biscuitPos.left) < 0.28)
-  const biscuitOnLeft = homePos && biscuitPos ? biscuitPos.left <= homePos.left : true
+  const durkPos = lit && reading.durk ? computePosition(reading.durk.bearing) : null
+  const colliding = Boolean(homePos && durkPos && Math.abs(homePos.left - durkPos.left) < 0.28)
+  const durkOnLeft = homePos && durkPos ? durkPos.left <= homePos.left : true
 
   return (
     <div
@@ -262,7 +262,7 @@ export function Compass() {
           <Marker
             left={homePos.left}
             pinned={homePos.pinned}
-            sideClass={sideClassFor(homePos.left, colliding ? (biscuitOnLeft ? 'left' : 'right') : undefined)}
+            sideClass={sideClassFor(homePos.left, colliding ? (durkOnLeft ? 'left' : 'right') : undefined)}
             tierClass={colliding ? ' is-tier-bottom' : ''}
             kind="home"
             label="Home"
@@ -272,15 +272,15 @@ export function Compass() {
             metres={reading.home.metres}
           />
         ) : null}
-        {lit && reading.biscuit && biscuitPos ? (
+        {lit && reading.durk && durkPos ? (
           <Marker
-            left={biscuitPos.left}
-            pinned={biscuitPos.pinned}
-            sideClass={sideClassFor(biscuitPos.left, colliding ? (biscuitOnLeft ? 'right' : 'left') : undefined)}
+            left={durkPos.left}
+            pinned={durkPos.pinned}
+            sideClass={sideClassFor(durkPos.left, colliding ? (durkOnLeft ? 'right' : 'left') : undefined)}
             tierClass={colliding ? ' is-tier-top' : ''}
-            kind="biscuit"
-            label="Biscuit"
-            metres={reading.biscuit.metres}
+            kind="durk"
+            label="Durk"
+            metres={reading.durk.metres}
           />
         ) : null}
       </div>

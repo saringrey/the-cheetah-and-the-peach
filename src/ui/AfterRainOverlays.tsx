@@ -508,8 +508,8 @@ function FrostGlassModal({ onComplete }: { onComplete: () => void }) {
             <path d={HEART_PATH} />
           </svg>
           <div className="ar-frost__script" aria-hidden={revealed ? undefined : 'true'}>
-            <p className="ar-frost__script-a">we were here</p>
-            <p className="ar-frost__script-b">lunch by the pond? · follow the porch light</p>
+            <p className="ar-frost__script-a">forever, i love</p>
+            <p className="ar-frost__script-b">kiss at lunch? · my little light</p>
           </div>
 
           <canvas

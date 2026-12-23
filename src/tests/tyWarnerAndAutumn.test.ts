@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 const readSource = (path: string) =>
   readFileSync(fileURLToPath(new URL(path, import.meta.url)), 'utf8')
 
-describe('snowy Christmas menu, autumn morning cabin, and Alder Park', () => {
+describe('snowy Christmas menu, autumn morning cabin, and Ty Warner Park', () => {
   it('renders animated winterized text, foreground snow, and Christmas decorations on the main menu', () => {
     const menu = readSource('../ui/TitleMenu.tsx')
     const css = readSource('../styles/cabin.css')
@@ -51,7 +51,7 @@ describe('snowy Christmas menu, autumn morning cabin, and Alder Park', () => {
     expect(cottage).toContain('useGame.getState().transitionToChapter(\'town\')')
   })
 
-  it('builds Alder Park with Main Gate spawn, Big Hill centerpiece, and all accurate park areas', () => {
+  it('builds Ty Warner Park with Main Gate spawn, Big Hill centerpiece, and all accurate park areas', () => {
     const town = readSource('../scenes/town/TownScene.tsx')
 
     expect(town).toContain('const MAIN_GATE: [number, number] = [-110.0, 12.5]')
@@ -59,7 +59,7 @@ describe('snowy Christmas menu, autumn morning cabin, and Alder Park', () => {
     expect(town).toContain('const HILL = { x: -90, z: -86, radius: 34, height: 18.5 }')
     expect(town).toContain('function MainGateEntrance()')
     expect(town).toContain('function SandVolleyballCourts()')
-    expect(town).toContain('function LongPavilion()')
+    expect(town).toContain('function JamesMLongPavilion()')
     expect(town).toContain('function OctagonalGazebo()')
     expect(town).toContain('function PlaygroundAndSprayPark(')
     expect(town).toContain('function PondFishingPier()')

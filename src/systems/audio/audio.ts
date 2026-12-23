@@ -9,7 +9,7 @@ import type { Settings } from '../../types'
  * deliberately quiet and sparse rather than a wall of synth tones.
  *
  * Dropping a real file into `public/audio/...` overrides the generated version
- * for that slot — see `FILE_SLOTS`. Missing files are not an
+ * for that slot — see `FILE_SLOTS` and PERSONALIZE.md. Missing files are not an
  * error; the generator simply keeps playing.
  */
 
@@ -253,7 +253,7 @@ export const THEMES: Record<Exclude<MusicId, 'none'>, MusicTheme> = {
     padGain: 0.085, motifGain: 0.065, bassGain: 0.05, padType: 'triangle', motifType: 'triangle', detune: 7,
     cutoff: 2700, texture: 'pluck', textureGain: 0.034, carry: 'cottage', carryGain: 0.022,
   },
-  // Elmsworth in the rain: muted minor pads and wet patter carrying an echo of the park.
+  // Lombard in the rain: muted minor pads and wet patter carrying an echo of the park.
   stormRoad: {
     root: 48, chords: [[0, 3, 7, 10], [-4, 0, 3, 7], [-5, 0, 2, 7], [-2, 3, 7, 10]],
     chordTime: 10.5, motif: STORM_MOTIF, beat: 0.84, motifEvery: 2,

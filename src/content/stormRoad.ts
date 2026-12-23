@@ -1,9 +1,9 @@
 /**
  * THE STORM ROAD — Level 3 content, dialogue, cut-off whispers, and closing card.
  *
- * Played as Rowan (Peach), walking alone through a night storm between two
- * small towns after an argument with Wren (Cheetah). Seven landmarks along the
- * road each give one memory back.
+ * Played as Nick (Peach) stumbling alone in the pitch-dark rain between Lombard
+ * and Glen Ellyn at his absolute rock bottom after a brutal fight with Mari
+ * (Cheetah). Raw, jarring, upsetting, and completely honest.
  */
 
 import type { DialogueLine } from './dialogue'
@@ -11,76 +11,170 @@ import type { MessageGroup } from './finalMessage'
 
 export const STORM_ROAD_DIALOGUE = {
   'storm.start': [
-    { speaker: null, text: 'Halfway between Elmsworth and Fernley, and every streetlight is out.' },
-    { speaker: 'Rowan', text: 'I said I was only a few steps behind. Then I let the road split.', shimmer: true },
+    {
+      speaker: null,
+      text: 'Pitch dark between Lombard and Glen Ellyn. My throat hurts from crying.',
+    },
+    {
+      speaker: 'Nick',
+      text: "I told Mari I'm always right behind you. Now I can't breathe.",
+      shimmer: true,
+    },
   ],
-  'storm.elmsworthSign': [
-    { speaker: null, text: 'Harbor Park, at Mill and Harbor. The rain is filling every gutter.' },
-    { speaker: 'Rowan', text: 'From the Pearl lot in Fairmoor, around Alder, and all the way out here.', shimmer: true },
+  'storm.lombardSign': [
+    {
+      speaker: null,
+      text: 'Liberty Park. Parkway & Liberty. Rain drowning every street.',
+    },
+    {
+      speaker: 'Nick',
+      text: 'Westmont JEWEL lot. Walking around Ty Warner till my legs went numb.',
+      shimmer: true,
+    },
   ],
   'storm.culdesac': [
-    { speaker: null, text: 'One porch bulb flickers over wet siding and a crooked mailbox.' },
-    { speaker: 'Rowan', text: 'We used to walk past here on warm nights, guessing who lived inside.', shimmer: true },
+    {
+      speaker: null,
+      text: 'One dead porch bulb shaking over rain-wet siding and a crooked mailbox.',
+    },
+    {
+      speaker: 'Nick',
+      text: 'We walked past here laughing on warm nights. Now nothing answers back.',
+      shimmer: true,
+    },
   ],
   'storm.footprints': [
-    { speaker: null, text: 'Cold blue bus-shelter light. A cracked phone lies face-up in a puddle.' },
-    { speaker: 'Rowan', text: 'No signal. I wrote the message anyway, and it never left.' },
+    {
+      speaker: null,
+      text: 'Cold blue bus-shelter light. A cracked phone face-up in the puddle.',
+    },
+    {
+      speaker: 'Nick',
+      text: "I wasn't messaging other people. My hands were shaking begging for help.",
+    },
   ],
   'storm.lunchBench': [
-    { speaker: null, text: 'A wet scrap of paper by the bench: "lunch by the pond?" The ink is running.', shimmer: true },
-    { speaker: 'Rowan', text: 'We split one sandwich and stayed until the ducks gave up on us.' },
+    {
+      speaker: null,
+      text: 'Wet scrap beside the bench: "kiss at lunch?" Still smeared in ink.',
+      shimmer: true,
+    },
+    {
+      speaker: 'Nick',
+      text: 'Back then one quiet second at lunch felt like the whole world.',
+    },
   ],
   'storm.alley': [
-    { speaker: null, text: 'A dead flashlight and a folded map on a crate, beside a dark sedan.' },
-    { speaker: 'Rowan', text: 'The batteries quit an hour ago. I kept walking as if I could see.' },
+    {
+      speaker: null,
+      text: 'Crumpled foil in the alley mud beside a cold, dark sedan.',
+    },
+    {
+      speaker: 'Nick',
+      text: 'Just trying to numb the pain for five minutes. Nothing stopped hurting.',
+    },
   ],
   'storm.bridge': [
-    { speaker: null, text: 'Black creek water under broken planks. The lamps on Alder Hill fade into fog.' },
-    { speaker: 'Rowan', text: 'I thought I saw the Cheetah on the far bank. Then the lightning passed.', shimmer: true },
+    {
+      speaker: null,
+      text: "Black creek water under broken planks. Ty Warner's summit glow dying in fog.",
+    },
+    {
+      speaker: 'Nick',
+      text: 'Thought I saw my Cheetah across the creek. Lightning killed it cold.',
+      shimmer: true,
+    },
   ],
   'storm.blockedTurnoff': [
-    { speaker: 'Rowan', text: 'I stood here asking for a sign. All I got was more weather.' },
-    { speaker: 'Rowan', text: 'So here is mine. I liked you exactly as you are, Wren.', shimmer: true },
+    {
+      speaker: 'Nick',
+      text: "Fell in the mud right here. Divine intervention didn't even reassure me.",
+    },
+    {
+      speaker: 'Nick',
+      text: 'I loved you just how you are, Mari. Imperfections and all.',
+      shimmer: true,
+    },
   ],
   'storm.taillights': [
-    { speaker: null, text: 'Two red taillights slide away down the Fernley road.' },
-    { speaker: 'Rowan', text: 'I called out, but the rain was louder.' },
+    {
+      speaker: null,
+      text: 'Two red taillights bleeding across wet weeds down the Glen Ellyn road.',
+    },
+    {
+      speaker: 'Nick',
+      text: 'Tried to yell her name. They only drifted farther into the dark.',
+    },
   ],
   'storm.overlook': [
-    { speaker: null, text: 'A cold stone rail at the edge. Harbor Park lies dark below the rain.' },
-    { speaker: 'Rowan', text: 'One Peach, one Cheetah, one long way around. I am turning back.', shimmer: true },
+    {
+      speaker: null,
+      text: 'Cold stone rail at the edge. Liberty Park black below the rain.',
+    },
+    {
+      speaker: 'Nick',
+      text: 'Still your Peach. Still my Cheetah. Even here at rock bottom.',
+      shimmer: true,
+    },
   ],
 } satisfies Record<string, DialogueLine[]>
 
-/** Golden 1-second memory-glitch whisper fragments from Wren & Rowan's warm memories. */
+/** Golden 1-second memory-glitch whisper fragments from Mari & Nick's warm memories. */
 export const STORM_FLASHBACK_WHISPERS: string[] = [
-  'follow the porch light',
-  'stay a little longer...',
-  'lunch by the pond?',
-  'only a few steps behind',
-  'tell me how it works again',
-  'you make this place feel like magic.',
-  'exactly as you are.',
+  'my little light',
+  'oh my, angel angel angel...',
+  'kiss at lunch?',
+  'always right behind you',
+  'your brain is so fascinating',
+  'you are so fucking magical.',
+  'just how you are.',
 ]
 
-/** Short cut-off echoes heard through the rain on Rowan's Elmsworth/Fernley walk. */
+/** Short cut-off jarring echoes heard through the rain on Nick's Lombard/Glen Ellyn walk. */
 export const STORM_WHISPERS: string[] = [
-  '…that is not what I meant…',
-  '…is anyone out there…',
-  '…how did we get so far apart…',
-  '…keep walking… just keep walking…',
-  '…Fairmoor… the Pearl parking lot…',
-  '…walking around Harbor Park…',
-  '…lunch by the pond…',
-  '…Wren… exactly as you are…',
+  '…you think I’m messaging someone else…',
+  '…please, God, just give me a sign…',
+  '…how do I help her when I’m breaking too…',
+  '…just numb it… make it stop…',
+  '…Westmont… the JEWEL parking lot…',
+  '…walking around Liberty Park…',
+  '…kiss at lunch…',
+  '…Mari… just how you are…',
 ]
 
-/** Closing stanzas for Rowan's Dark Overlook ending card. */
+/** Closing stanzas for Nick's Dark Overlook ending card. */
 export const STORM_ENDING_GROUPS: MessageGroup[] = [
-  { lines: ['A parking lot in Fairmoor.', 'Alder. Walking around Harbor Park.'], hold: 4.4 },
-  { lines: ['"Lunch by the pond?" on a scrap of paper.', 'Cheetah and Peach, before the weather turned.'], hold: 4.2 },
-  { lines: ['Elmsworth to Fernley in the dark.', 'Every landmark had kept something for us.', 'I only had to walk far enough to find it.'], hold: 4.8 },
-  { lines: ['No sign ever came.', 'I know the way back now, and I like you exactly as you are.', 'Wren, I am only a few steps behind you.'], hold: 5.0 },
+  {
+    lines: [
+      'Westmont JEWEL parking lot.',
+      'Ty Warner. Walking around Liberty Park.',
+    ],
+    hold: 4.4,
+  },
+  {
+    lines: [
+      '"Kiss at lunch?" bashful and sweet.',
+      'Cheetah and Peach before the floor gave out.',
+    ],
+    hold: 4.2,
+  },
+  {
+    lines: [
+      'Lombard and Glen Ellyn in the dark.',
+      'Crying for help — not messaging other people.',
+      'Doing anything just to go numb.',
+    ],
+    hold: 4.8,
+  },
+  {
+    lines: [
+      'Divine intervention never answered back.',
+      'I loved you just how you are — imperfections and all.',
+      'Mari, I am always right behind you.',
+    ],
+    hold: 5.0,
+  },
 ]
 
-export const STORM_ENDING_FINAL_LINE = 'The Peach turns around. The Cheetah left a light on.'
+export const STORM_ENDING_FINAL_LINE =
+  'Still your Peach. Always my Cheetah.'

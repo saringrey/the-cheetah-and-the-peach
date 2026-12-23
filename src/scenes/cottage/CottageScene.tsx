@@ -40,7 +40,7 @@ import {
   useColliders,
 } from '../../systems/environment/props'
 import { Particles } from '../../systems/particles/Particles'
-import { Birds, Butterflies, FireflyMoths, PettableDog, COMET_NAME } from '../../systems/environment/creatures'
+import { Birds, Butterflies, FireflyMoths, PettableDog, APOLLO_NAME } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES } from '../../systems/environment/palettes'
 import { stampGroundAO, useHollowBundle } from '../../systems/environment/hollowAssets'
@@ -69,7 +69,7 @@ const AUTUMN_CANOPY = [
 /** How long she has the autumn clearing to herself before the distant figure appears on the trail. */
 const SILHOUETTE_DELAY_MS = 22_000
 
-/** Main autumn trail from the cabin porch steps east across the creek footbridge toward Alder Park. */
+/** Main autumn trail from the cabin porch steps east across the creek footbridge toward Ty Warner Park. */
 const PATH: [number, number][] = [
   [0, 4.4],
   [3.6, 8.2],
@@ -682,7 +682,7 @@ export function CottageScene() {
 
   useObjective(
     left ? [49, 0, 7] : [0, 0, 6.2],
-    left ? 'the autumn trail to Alder Park' : 'the open cabin door',
+    left ? 'the autumn trail to Ty Warner Park' : 'the open cabin door',
   )
 
   // Opening cinematic: golden morning sunbeams inside the log cabin, looking toward the open autumn doorway.
@@ -862,12 +862,12 @@ export function CottageScene() {
         onInteract={talk('cottage.clearingBench')}
       />
 
-      {/* Trailhead fingerpost pointing around the cabin woods and onward to Alder Park */}
+      {/* Trailhead fingerpost pointing around the cabin woods and onward to Ty Warner Park */}
       <Signpost
         position={[10, cottageHeight(10, 11.2), 11.2]}
         rotation={-0.25}
         arms={[
-          { text: 'Alder Park', angle: 0.15, height: 2.08 },
+          { text: 'Ty Warner Park', angle: 0.15, height: 2.08 },
           { text: 'Cabin Clearing', angle: 3.1, height: 1.72 },
         ]}
       />
@@ -880,23 +880,23 @@ export function CottageScene() {
         onInteract={talk('cottage.sign')}
       />
 
-      {/* Biscuit basking by the sunny porch steps, Comet chasing falling autumn leaves across the yard */}
+      {/* Durk basking by the sunny porch steps, Apollo chasing falling autumn leaves across the yard */}
       <PettableDog
-        id="biscuit-cottage"
-        dialogueId="dog.biscuit"
-        dialogueAgainId="dog.biscuit.again"
+        id="durk-cottage"
+        dialogueId="dog.durk"
+        dialogueAgainId="dog.durk.again"
         position={[2.35, cottageHeight(2.35, 5.45), 5.45]}
         rotation={-0.75}
         behavior="sleep"
         seed={11}
       />
       <PettableDog
-        id="comet-cottage"
-        name={COMET_NAME}
-        coat="comet"
+        id="apollo-cottage"
+        name={APOLLO_NAME}
+        coat="apollo"
         registerToCompass={false}
-        dialogueId="dog.comet"
-        dialogueAgainId="dog.comet.again"
+        dialogueId="dog.apollo"
+        dialogueAgainId="dog.apollo.again"
         position={[-4.2, cottageHeight(-4.2, 8.6), 8.6]}
         behavior="fireflies"
         roamRadius={2.4}
@@ -926,7 +926,7 @@ export function CottageScene() {
               setTimeout(revealFigure, SILHOUETTE_DELAY_MS)
               setTimeout(() => {
                 useGame.getState().startDialogue([
-                  { speaker: null, text: 'Someone was standing just past the trees.' },
+                  { speaker: null, text: 'I was nothing when I met you.' },
                 ])
               }, SILHOUETTE_DELAY_MS + 3200)
               setTimeout(() => setFigure(0), SILHOUETTE_DELAY_MS + 11000)
@@ -934,7 +934,7 @@ export function CottageScene() {
         }}
       />
 
-      {/* East trailhead exit → Alder Park (first mission!). */}
+      {/* East trailhead exit → Ty Warner Park (first mission!). */}
       <Trigger
         position={[49.5, 0, 7]}
         radius={3.6}

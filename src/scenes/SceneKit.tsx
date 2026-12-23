@@ -206,7 +206,7 @@ export interface SceneKitProps {
   /** Set false in scenes that place the character themselves (e.g. the raft). */
   withCharacter?: boolean
   /** Playable character avatar (defaults to 'girl'). */
-  avatar?: 'girl' | 'rowan'
+  avatar?: 'girl' | 'nick'
   /** Show the gentle guide lights after this many idle seconds. 0 disables them. */
   guideAfter?: number
   guideColor?: string

@@ -5,11 +5,11 @@ import { toCottage } from './cottage'
  * The compass strip and the paper star.
  *
  * Covers the things that silently stop working: the strip not rendering at all,
- * the Home marker losing its bearing source, and Biscuit never being registered by
+ * the Home marker losing its bearing source, and Durk never being registered by
  * the region (which would make the star useless as a way of finding him).
  */
 
-test('the compass strip shows Home, and the star reveals Biscuit', async ({ page }) => {
+test('the compass strip shows Home, and the star reveals Durk', async ({ page }) => {
   test.setTimeout(180_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
@@ -40,19 +40,19 @@ test('the compass strip shows Home, and the star reveals Biscuit', async ({ page
   await expect(home.locator('.compass-strip__label')).toContainText('Home')
   await expect(home.locator('.compass-strip__distance')).toContainText('m')
 
-  // Unlit by default: Biscuit stays out of it until she asks.
+  // Unlit by default: Durk stays out of it until she asks.
   await expect(page.locator('.compass-strip--lit')).toHaveCount(0)
-  await expect(page.locator('.compass-strip__mark--biscuit')).toHaveCount(0)
+  await expect(page.locator('.compass-strip__mark--durk')).toHaveCount(0)
 
-  // The cottage has a Biscuit, so the region must have registered him.
+  // The cottage has a Durk, so the region must have registered him.
   expect(
-    await page.evaluate(() => !!(window as unknown as { __cpRuntime?: any }).__cpRuntime.biscuitPosition),
+    await page.evaluate(() => !!(window as unknown as { __cpRuntime?: any }).__cpRuntime.durkPosition),
   ).toBe(true)
 
-  // Q lights the star, which arms the guide and reveals Biscuit on the strip.
+  // Q lights the star, which arms the guide and reveals Durk on the strip.
   await page.keyboard.press('KeyQ')
   await expect(page.locator('.compass-strip--lit')).toHaveCount(1)
-  await expect(page.locator('.compass-strip__mark--biscuit')).toBeVisible()
+  await expect(page.locator('.compass-strip__mark--durk')).toBeVisible()
   expect(
     await page.evaluate(() => (window as unknown as { __cpRuntime?: any }).__cpRuntime.questGuideSeconds),
   ).toBeGreaterThan(0)

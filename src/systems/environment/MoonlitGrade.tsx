@@ -11,7 +11,7 @@ const fragmentShader = /* glsl */ `
   uniform float uContrast;
   uniform vec2 uMotionVec;
   uniform float uMotionRadial;
-  uniform float uWeariness;
+  uniform float uNumbness;
   uniform vec2 uSunScreen;
   uniform float uGodRayWeight;
   uniform vec3 uGodRayColor;
@@ -65,15 +65,15 @@ const fragmentShader = /* glsl */ `
       source += vec3(0.16, 0.14, 0.12) * tearBand * memGlitch * 0.24;
     }
 
-    // Subtle double-vision ghosting along peripheral edges when weary.
-    float weary = clamp(uWeariness, 0.0, 1.0);
-    if (weary > 0.01) {
+    // Subtle tear-blur / chemical dissociation ghosting along peripheral edges when numb.
+    float numb = clamp(uNumbness, 0.0, 1.0);
+    if (numb > 0.01) {
       float edgeDist = smoothstep(0.18, 0.78, length(uv - 0.5));
-      float ghostShift = weary * (0.0022 + 0.0042 * edgeDist) * (0.65 + 0.35 * sin(time * 1.4));
+      float ghostShift = numb * (0.0022 + 0.0042 * edgeDist) * (0.65 + 0.35 * sin(time * 1.4));
       vec2 radialDir = normalize(uv - 0.5 + vec2(0.0001));
       vec3 ghostA = max(texture2D(inputBuffer, clamp(sampleUv + radialDir * ghostShift, vec2(0.001), vec2(0.999))).rgb, vec3(0.0));
       vec3 ghostB = max(texture2D(inputBuffer, clamp(sampleUv - radialDir * ghostShift * 0.8, vec2(0.001), vec2(0.999))).rgb, vec3(0.0));
-      source = mix(source, (source + ghostA + ghostB) / 3.0, weary * (0.28 + 0.36 * edgeDist));
+      source = mix(source, (source + ghostA + ghostB) / 3.0, numb * (0.28 + 0.36 * edgeDist));
     }
 
     // Distinguish sunlit golden-hour chapters and memory flashbacks from deep moonlit chapters.
@@ -189,11 +189,11 @@ const fragmentShader = /* glsl */ `
     float vib = mix(0.18, 0.25, dayWarmth) * (1.0 - smoothstep(0.0, 0.46, chroma)) * (1.0 - lovePure * 0.7);
     graded = clamp(mix(vec3(postLuma), graded, 1.0 + vib), 0.0, 1.0);
 
-    // Apply subtle sickly cold weariness desaturation at the vignette ring when active.
-    if (weary > 0.01 && flash < 0.25 && love < 0.15) {
-      float lumW = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+    // Apply subtle sickly cold numbness desaturation at the vignette ring when active.
+    if (numb > 0.01 && flash < 0.25 && love < 0.15) {
+      float lumN = dot(graded, vec3(0.2126, 0.7152, 0.0722));
       float outerMask = smoothstep(0.28, 0.82, length(uv - 0.5));
-      graded = mix(graded, vec3(lumW * 0.86, lumW * 0.92, lumW * 1.04), weary * outerMask * 0.45 * (1.0 - flash * 4.0));
+      graded = mix(graded, vec3(lumN * 0.86, lumN * 0.92, lumN * 1.04), numb * outerMask * 0.45 * (1.0 - flash * 4.0));
     }
 
     // Fine, luma-weighted film grain. Night fog is a field of near-flat dark
@@ -221,7 +221,7 @@ class MoonlitGradeEffect extends Effect {
         ['uContrast', new THREE.Uniform(0.2)],
         ['uMotionVec', new THREE.Uniform(new THREE.Vector2(0, 0))],
         ['uMotionRadial', new THREE.Uniform(0)],
-        ['uWeariness', new THREE.Uniform(0)],
+        ['uNumbness', new THREE.Uniform(0)],
         ['uSunScreen', new THREE.Uniform(new THREE.Vector2(0.5, 0.5))],
         ['uGodRayWeight', new THREE.Uniform(0)],
         ['uGodRayColor', new THREE.Uniform(new THREE.Color('#ffd39b'))],
@@ -237,10 +237,10 @@ class MoonlitGradeEffect extends Effect {
     this.uniforms.get('uContrast')!.value = contrast
   }
 
-  setOptics(vx: number, vy: number, radial: number, weariness: number) {
+  setOptics(vx: number, vy: number, radial: number, numbness: number) {
     ;(this.uniforms.get('uMotionVec')!.value as THREE.Vector2).set(vx, vy)
     this.uniforms.get('uMotionRadial')!.value = radial
-    this.uniforms.get('uWeariness')!.value = weariness
+    this.uniforms.get('uNumbness')!.value = numbness
   }
 
   setAtmosphere(
@@ -344,7 +344,7 @@ export function MoonlitGrade({ brightness, contrast }: MoonlitGradeProps) {
       smoothVec.current.set(0, 0)
       smoothRadial.current = 0
       seeded.current = true
-      effect.setOptics(0, 0, 0, reduce ? 0 : runtime.weariness)
+      effect.setOptics(0, 0, 0, reduce ? 0 : runtime.numbness)
       return
     }
 
@@ -353,7 +353,7 @@ export function MoonlitGrade({ brightness, contrast }: MoonlitGradeProps) {
       smoothRadial.current = 0
       prevPos.current.copy(camera.position)
       prevFwd.current.copy(curFwd.current)
-      effect.setOptics(0, 0, 0, reduce ? 0 : runtime.weariness)
+      effect.setOptics(0, 0, 0, reduce ? 0 : runtime.numbness)
       return
     }
 
@@ -380,7 +380,7 @@ export function MoonlitGrade({ brightness, contrast }: MoonlitGradeProps) {
 
     prevPos.current.copy(camera.position)
     prevFwd.current.copy(curFwd.current)
-    effect.setOptics(smoothVec.current.x, smoothVec.current.y, smoothRadial.current, runtime.weariness)
+    effect.setOptics(smoothVec.current.x, smoothVec.current.y, smoothRadial.current, runtime.numbness)
   })
 
   useEffect(() => () => effect.dispose(), [effect])

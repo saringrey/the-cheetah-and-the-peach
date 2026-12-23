@@ -18,27 +18,27 @@ const BIOME_SCENES = [
   '../scenes/parkingLot/ParkingLotScene.tsx',
 ]
 
-describe('Biscuit environmental storytelling', () => {
+describe('Durk environmental storytelling', () => {
   it('defines a quiet named dog with sleeping and firefly-chasing behaviors', () => {
-    expect(CREATURES).toContain("export const BISCUIT_NAME = 'Biscuit'")
-    expect(CREATURES).toContain("export type BiscuitBehavior = 'sleep' | 'fireflies'")
-    expect(CREATURES).toContain('export const Biscuit')
+    expect(CREATURES).toContain("export const DURK_NAME = 'Durk'")
+    expect(CREATURES).toContain("export type DurkBehavior = 'sleep' | 'fireflies'")
+    expect(CREATURES).toContain('export const Durk')
   })
 
-  it('places Biscuit once in every environmental biome', () => {
-    // Scenes place Biscuit through the PettableDog wrapper (id="biscuit-<scene>"),
-    // which renders <Biscuit> and adds the pet interaction. Comet, his white-coat
-    // companion, uses id="comet-<scene>" and is matched separately.
+  it('places Durk once in every environmental biome', () => {
+    // Scenes place Durk through the PettableDog wrapper (id="durk-<scene>"),
+    // which renders <Durk> and adds the pet interaction. Apollo, his white-coat
+    // companion, uses id="apollo-<scene>" and is matched separately.
     for (const path of BIOME_SCENES) {
       const source = readSource(path)
-      expect(source.match(/id="biscuit-/g), path).toHaveLength(1)
+      expect(source.match(/id="durk-/g), path).toHaveLength(1)
     }
   })
 
-  it('never registers Biscuit as an interactable or HUD prompt', () => {
+  it('never registers Durk as an interactable or HUD prompt', () => {
     for (const path of BIOME_SCENES) {
       const source = readSource(path)
-      expect(source).not.toMatch(/Interactable[^>]+(?:Biscuit|biscuit)/)
+      expect(source).not.toMatch(/Interactable[^>]+(?:Durk|durk)/)
     }
   })
 })

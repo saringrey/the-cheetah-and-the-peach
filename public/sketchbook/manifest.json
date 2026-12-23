@@ -1,3 +1,11 @@
 {
-  "pages": []
+  "pages": [
+    {
+      "id": "forever-i-love",
+      "file": "forever.png",
+      "alt": "A child's ballpoint drawing of two stick figures holding hands, with the words FOREVER I LOVE printed above them.",
+      "title": "Forever, I love",
+      "caption": "Kept exactly as it was drawn."
+    }
+  ]
 }

@@ -37,8 +37,8 @@ export const MEMORIES: Memory[] = [
     title: 'A photograph',
     message: 'I did not know an ordinary day could become a beginning.',
     shape: 'photo',
-    photo: '/memories/keepsake.png',
-    photoAlt: 'An illustrated keepsake card of a small cheetah sitting beside a peach.',
+    photo: '/memories/cheetahpic.png',
+    photoAlt: 'Cheetah as a child, smiling in a cheetah-print outfit.',
     chapter: 'forest',
   },
   {

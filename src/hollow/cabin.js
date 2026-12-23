@@ -288,7 +288,7 @@ export function cabin(scene, { tex, bark, shadow }, base) {
   })
   const [wx, half, low, high] = window0
   const wy = (low + high) / 2
-  const couple = coupleAtTheWindow(`${base}../memories/menu-silhouette.png`)
+  const couple = coupleAtTheWindow(`${base}../memories/menu1.png`)
   // On the way home there is nobody in yet.
   const empty = coupleAtTheWindow(null)
   const window1 = pane(new T.PlaneGeometry(half * 2, high - low), wx, wy, front - 0.02, couple)

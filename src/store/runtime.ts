@@ -79,14 +79,14 @@ class Runtime {
    */
   objectiveLabel: string | null = null
   /**
-   * Where Biscuit is, if this region has him.
+   * Where Durk is, if this region has him.
    *
    * He has no marker, prompt, collider or gameplay effect by design — he is just
    * a dog who happens to be there. But "happens to be there" made him
    * findable only by luck, so the compass strip can point at him while the paper
-   * star is lit. Set by the `Biscuit` component on mount, cleared on unmount.
+   * star is lit. Set by the `Durk` component on mount, cleared on unmount.
    */
-  biscuitPosition: THREE.Vector3 | null = null
+  durkPosition: THREE.Vector3 | null = null
   /**
    * Seconds remaining on a summoned guide.
    *
@@ -120,14 +120,14 @@ class Runtime {
   /** Visible road crossings, useful for timing authored beats and debug probes. */
   trafficPasses = 0
 
-  /** Storm Road emotional decay, weariness wave, gusts, compass interference, and ending state. */
+  /** Storm Road emotional decay, numbness wave, gusts, compass interference, and ending state. */
   stormDecay = 0
-  weariness = 0
+  numbness = 0
   headwind = 0
   compassGlitch = 0
   stormEndingActive = false
 
-  /** Harbor Park memory flashback & glitch post-processing intensities (0..1). */
+  /** Liberty Park memory flashback & glitch post-processing intensities (0..1). */
   memoryFlashback = 0
   memoryGlitch = 0
   /** Compact mission progress label shown in HUD during exploration chapters. */
@@ -137,7 +137,7 @@ class Runtime {
   keySunDir = new THREE.Vector3(0.4, 0.35, -0.6)
   keySunColor = new THREE.Color('#ffd39b')
   godRayStrength = 0.22
-  /** PEARL ending transfiguration intensity (0..1): expands radiant warm white light of love. */
+  /** JEWEL ending transfiguration intensity (0..1): expands radiant warm white light of love. */
   whiteLoveLight = 0
 
   /** Developer runtime overrides (preserved across chapter resets). */
@@ -198,7 +198,7 @@ class Runtime {
     this.objectiveLabel = null
     this.trafficPasses = 0
     this.stormDecay = 0
-    this.weariness = 0
+    this.numbness = 0
     this.headwind = 0
     this.compassGlitch = 0
     this.stormEndingActive = false
@@ -220,7 +220,7 @@ class Runtime {
     this.camDistance = 6.2
     this.camDistanceTarget = 6.2
     this.camLookHeight = 1.0
-    this.biscuitPosition = null
+    this.durkPosition = null
     this.questGuideSeconds = 0
     this.resetChapter()
     this.colliders = []

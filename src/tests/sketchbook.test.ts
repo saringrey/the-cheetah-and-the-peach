@@ -6,7 +6,7 @@ import {
 } from '../content/sketchbook'
 
 describe('raft sketchbook content', () => {
-  it('ships the three sketches in their intended order', () => {
+  it('ships the three personal sketches in their intended order', () => {
     expect(DEFAULT_SKETCHBOOK_PAGES).toHaveLength(3)
     expect(DEFAULT_SKETCHBOOK_PAGES.map((page) => page.src)).toEqual([
       '/sketchbook/sketch1.png',

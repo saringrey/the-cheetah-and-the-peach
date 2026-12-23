@@ -41,7 +41,7 @@ test('raft sketchbook opens accessibly while the crossing keeps moving', async (
 
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
-  await expect(dialog).toHaveAccessibleName('Mountain study')
+  await expect(dialog).toHaveAccessibleName('Graphite study')
   await expect(page.getByRole('button', { name: 'Close sketchbook' })).toBeFocused()
   await expect(dialog.locator('img')).toHaveAttribute('src', '/sketchbook/sketch1.png')
   await expect
@@ -52,7 +52,7 @@ test('raft sketchbook opens accessibly while the crossing keeps moving', async (
     () => (window as unknown as { __cpRuntime: { playerPos: { x: number } } }).__cpRuntime.playerPos.x,
   )
   await page.getByRole('button', { name: 'Next page' }).click()
-  await expect(page.getByRole('heading', { name: 'Garden mantis' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Maggi Mantis' })).toBeVisible()
   await expect(dialog.locator('img')).toHaveAttribute('src', '/sketchbook/sketch2.png')
   await expect
     .poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
@@ -64,7 +64,7 @@ test('raft sketchbook opens accessibly while the crossing keeps moving', async (
   expect(afterX).toBeGreaterThan(beforeX + 0.05)
 
   await page.getByRole('button', { name: 'Next page' }).click()
-  await expect(page.getByRole('heading', { name: 'Two mugs' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Side by side' })).toBeVisible()
   await expect(dialog.locator('img')).toHaveAttribute('src', '/sketchbook/sketch3.png')
   await expect
     .poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))

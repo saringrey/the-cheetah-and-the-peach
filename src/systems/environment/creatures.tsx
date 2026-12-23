@@ -19,11 +19,11 @@ import { useQualityProfile } from '../performance/useQualityProfile'
  * them are idle-animated only — nothing here has AI, pathfinding or state.
  */
 
-/* ── Biscuit ────────────────────────────────────────────────────────────────── */
+/* ── Durk ────────────────────────────────────────────────────────────────── */
 
-export const BISCUIT_NAME = 'Biscuit'
-export const COMET_NAME = 'Comet'
-export type BiscuitBehavior = 'sleep' | 'fireflies'
+export const DURK_NAME = 'Durk'
+export const APOLLO_NAME = 'Apollo'
+export type DurkBehavior = 'sleep' | 'fireflies'
 
 /**
  * Seconds a greeted dog stays excited.
@@ -36,13 +36,13 @@ const DOG_GREET_SECONDS = 4.5
 /**
  * Both dogs share one rig and one set of materials.
  *
- * Comet is not a second dog component — he is Biscuit's geometry with a white
+ * Apollo is not a second dog component — he is Durk's geometry with a white
  * coat, which is why `coat` exists. Two near-identical 40-mesh components would
  * be two shader programs and two material sets for a difference nobody can name.
  */
-export type DogCoat = 'biscuit' | 'comet'
+export type DogCoat = 'durk' | 'apollo'
 
-const biscuitMats = {
+const durkMats = {
   brown: storybook({
     color: '#6b422b',
     roughness: 0.94,
@@ -61,7 +61,7 @@ const biscuitMats = {
   collar: storybook({ color: '#6b272c', roughness: 0.72, metalness: 0.08, rim: 0.25 }),
   tag: storybook({ color: '#d8b263', roughness: 0.26, metalness: 0.78, rim: 0.55, rimColor: '#fff2cc' }),
   firefly: glow('#ffd27a', 0.8, false),
-  // Comet: white all over, warm rather than blue, so he reads as a dog in
+  // Apollo: white all over, warm rather than blue, so he reads as a dog in
   // moonlight and not as a ghost.
   white: storybook({
     color: '#e8e2d8',
@@ -254,41 +254,41 @@ function getSculptedDogGeometries() {
 }
 
 /**
- * Biscuit is background life, never an objective. Sleeping placements barely
+ * Durk is background life, never an objective. Sleeping placements barely
  * breathe; firefly placements trace a small lazy loop around their anchor.
  * Geometry/materials come from shared caches and all motion mutates refs.
  */
-export const Biscuit = memo(function Biscuit({
+export const Durk = memo(function Durk({
   position,
   rotation = 0,
   behavior = 'sleep',
   roamRadius = 1.25,
   seed = 0,
   groundHeight,
-  coat = 'biscuit',
-  name = BISCUIT_NAME,
+  coat = 'durk',
+  name = DURK_NAME,
   greeting = 0,
   registerToCompass = true,
 }: {
   position: [number, number, number]
   rotation?: number
-  behavior?: BiscuitBehavior
+  behavior?: DurkBehavior
   roamRadius?: number
   seed?: number
   groundHeight?: (x: number, z: number) => number
-  /** Which dog this is. Comet is the same rig in a white coat. */
+  /** Which dog this is. Apollo is the same rig in a white coat. */
   coat?: DogCoat
   /** His name, used by the interaction prompt. */
   name?: string
   /** Rises to 1 when she greets him and decays back down. */
   greeting?: number
-  /** Set false on the second dog so the compass keeps pointing at Biscuit. */
+  /** Set false on the second dog so the compass keeps pointing at Durk. */
   registerToCompass?: boolean
 }) {
   const reduceMotion = useGame((s) => s.settings.reduceMotion)
-  const isComet = coat === 'comet'
-  const fur = isComet ? biscuitMats.white : biscuitMats.brown
-  const furDark = isComet ? biscuitMats.whiteShade : biscuitMats.black
+  const isApollo = coat === 'apollo'
+  const fur = isApollo ? durkMats.white : durkMats.brown
+  const furDark = isApollo ? durkMats.whiteShade : durkMats.black
   const greet = useRef(0)
   const root = useRef<THREE.Group>(null)
   const body = useRef<THREE.Group>(null)
@@ -312,9 +312,9 @@ export const Biscuit = memo(function Biscuit({
    */
   useLayoutEffect(() => {
     if (!registerToCompass) return
-    runtime.biscuitPosition = new THREE.Vector3(...position)
+    runtime.durkPosition = new THREE.Vector3(...position)
     return () => {
-      runtime.biscuitPosition = null
+      runtime.durkPosition = null
     }
   }, [position[0], position[1], position[2], registerToCompass])
 
@@ -444,14 +444,14 @@ export const Biscuit = memo(function Biscuit({
             {/* Collar & glint ID tag at the neck base */}
             <mesh
               geometry={geo.torus(14)}
-              material={biscuitMats.collar}
+              material={durkMats.collar}
               position={[0, 0.08, 0.38]}
               rotation={[Math.PI * 0.36, 0, 0]}
               scale={[0.145, 0.155, 0.38]}
             />
             <mesh
               geometry={geo.sphere(8)}
-              material={biscuitMats.tag}
+              material={durkMats.tag}
               position={[0, -0.04, 0.46]}
               scale={[0.024, 0.028, 0.008]}
             />
@@ -479,7 +479,7 @@ export const Biscuit = memo(function Biscuit({
               <mesh
                 key={x}
                 geometry={geo.sphere(8)}
-                material={biscuitMats.eye}
+                material={durkMats.eye}
                 position={[x, 0.032, 0.135]}
                 scale={[0.024, 0.026, 0.02]}
               />
@@ -487,7 +487,7 @@ export const Biscuit = memo(function Biscuit({
             {/* Wet leather nose tip */}
             <mesh
               geometry={geo.sphere(8)}
-              material={biscuitMats.eye}
+              material={durkMats.eye}
               position={[0, -0.025, 0.308]}
               scale={[0.038, 0.028, 0.025]}
             />
@@ -539,8 +539,8 @@ export const Biscuit = memo(function Biscuit({
 
       {behavior === 'fireflies' ? (
         <group ref={fireflies} position={[0, 0.72, 0.8]}>
-          <mesh geometry={geo.sphere(6)} material={biscuitMats.firefly} scale={0.045} />
-          <mesh geometry={geo.sphere(6)} material={biscuitMats.firefly} position={[0.22, 0.16, -0.12]} scale={0.028} />
+          <mesh geometry={geo.sphere(6)} material={durkMats.firefly} scale={0.045} />
+          <mesh geometry={geo.sphere(6)} material={durkMats.firefly} position={[0.22, 0.16, -0.12]} scale={0.028} />
         </group>
       ) : null}
     </group>
@@ -1512,9 +1512,9 @@ function nextMurmur(): string {
 /* ── A dog you can say hello to ──────────────────────────────────────────── */
 
 /**
- * `Biscuit` plus the one thing he was always missing: a way to say hello.
+ * `Durk` plus the one thing he was always missing: a way to say hello.
  *
- * Kept as a wrapper rather than folded into `Biscuit` so the plain background dog
+ * Kept as a wrapper rather than folded into `Durk` so the plain background dog
  * still exists for places where an interaction prompt would be intrusive — and
  * so this owns the greeting state, which is React state and therefore has no
  * business inside a component that runs a frame loop for the whole rig.
@@ -1523,8 +1523,8 @@ function nextMurmur(): string {
  */
 export const PettableDog = memo(function PettableDog({
   id,
-  name = BISCUIT_NAME,
-  coat = 'biscuit',
+  name = DURK_NAME,
+  coat = 'durk',
   position,
   rotation = 0,
   behavior = 'sleep',
@@ -1535,13 +1535,13 @@ export const PettableDog = memo(function PettableDog({
   dialogueId,
   dialogueAgainId,
 }: {
-  /** Unique interaction id, e.g. `biscuit-town`. */
+  /** Unique interaction id, e.g. `durk-town`. */
   id: string
   name?: string
   coat?: DogCoat
   position: [number, number, number]
   rotation?: number
-  behavior?: BiscuitBehavior
+  behavior?: DurkBehavior
   roamRadius?: number
   seed?: number
   groundHeight?: (x: number, z: number) => number
@@ -1574,7 +1574,7 @@ export const PettableDog = memo(function PettableDog({
 
   return (
     <>
-      <Biscuit
+      <Durk
         position={position}
         rotation={rotation}
         behavior={behavior}

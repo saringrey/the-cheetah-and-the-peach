@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test'
-import { FINAL_LINE, FINAL_MESSAGE, PEACHY_GREETING } from '../../src/content/finalMessage'
 import { toCottage } from './cottage'
 
 /**
@@ -155,7 +154,7 @@ test('captures of the new content', async ({ page }) => {
   await page.waitForTimeout(5_000)
   await page.screenshot({ path: 'shots/p2-01-silhouette.png' })
 
-  // Alder Park.
+  // Ty Warner Park.
   await page.keyboard.press('Shift+Backquote')
   await page.getByTestId('debug-jump-town').click()
   await page.waitForTimeout(7_000)
@@ -187,7 +186,12 @@ test('the ending plays for real: she walks to the car and gets in', async ({ pag
   // Get in. Cheetah drives; Peach appears passenger-side only in the cabin.
   await page.keyboard.press('KeyE')
 
-  const conversation = PEACHY_GREETING
+  const conversation = [
+    'I’m sorry it took me so long.',
+    'I remember how easy it was to stay.',
+    'We kept talking while the whole road moved past us.',
+    'Nothing extraordinary was happening.',
+  ]
   await expect(page.getByText(conversation[0], { exact: true })).toBeVisible({ timeout: 45_000 })
   await page.screenshot({ path: 'shots/p2-05-peachy-speaks.png' })
   for (let i = 0; i < conversation.length; i++) {
@@ -196,13 +200,13 @@ test('the ending plays for real: she walks to the car and gets in', async ({ pag
   }
 
   // Note begins only after dialogue closes and the next visible traffic pass.
-  await expect(page.getByText('I am glad you came back this way.')).toBeVisible({ timeout: 40_000 })
+  await expect(page.getByText('I am so glad it was you.')).toBeVisible({ timeout: 40_000 })
   await page.screenshot({ path: 'shots/p2-06-the-note.png' })
 
-  await expect(page.getByText(FINAL_MESSAGE[0].lines[0])).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText('Every road was leading here.')).toBeVisible({ timeout: 60_000 })
   await page.screenshot({ path: 'shots/p2-07-message.png' })
 
-  await expect(page.getByText(FINAL_LINE)).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText('I love you.')).toBeVisible({ timeout: 60_000 })
 
   // The written overlay yields to the quiet windshield callback. The same two
   // mugs from the river bench are now on the dashboard while a car passes.

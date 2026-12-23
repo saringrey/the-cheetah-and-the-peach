@@ -10,7 +10,7 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const sourceRoot =
   process.env.TREE_ASSET_SOURCE ??
-  path.join(projectRoot, 'tree-source')
+  'Textured Stylized Trees - May 2020'
 const outputRoot = path.join(projectRoot, 'public', 'models', 'trees', 'quaternius')
 
 const models = [

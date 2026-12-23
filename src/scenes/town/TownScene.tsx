@@ -40,7 +40,7 @@ import {
   Cat,
   Ducks,
   PettableDog,
-  COMET_NAME,
+  APOLLO_NAME,
 } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES } from '../../systems/environment/palettes'
@@ -70,16 +70,16 @@ const PARK_AUTUMN_CANOPY = [
 ]
 
 /* ════════════════════════════════════════════════════════════════════════════
- * ALDER PARK — FAIRMOOR, IL LAYOUT (0.68x COMPACT GOLDEN-HOUR SCALE)
+ * TY WARNER PARK — WESTMONT, IL LAYOUT (0.68x COMPACT GOLDEN-HOUR SCALE)
  *
  * Orientation: 1 unit = 1 meter | North = -Z, South = +Z, West = -X, East = +X
  *
  * - Spawn (`MAIN_GATE`): [-110.0, 12.5], facing East (`Math.PI / 2`) off Burr Oak Dr
- *   looking straight through the Metal "Alder Park" Archway (`x = -103.5, z = 12.5`):
- *   * RIGHT (+Z): Long Timber LongPavilion (`[-86.0, 29.0]`)
+ *   looking straight through the Metal "Ty Warner Park" Archway (`x = -103.5, z = 12.5`):
+ *   * RIGHT (+Z): Long Timber James M. Long Pavilion (`[-86.0, 29.0]`)
  *     with double stacked-limestone fireplace chimney & glulam timber arches
  *   * LEFT (-Z): Two Sand Volleyball Courts (`[-84.0, -5.0]`) on pale sand
- * - Center Promenade East: Sand Play Zone (`[-55.5, 0.5]`), Alder Spray Park
+ * - Center Promenade East: Sand Play Zone (`[-55.5, 0.5]`), Ty Warner Spray Park
  *   (`[-30.0, -2.2]`), Blue-Roofed White-Post Spray Shelter (`[-35.5, -27.2]`),
  *   Destination Playground & Functional Swings (`[-34.5, -39.5]` / `[-30.5, -33.0]`),
  *   and the 4-Sided Vintage Green & Gold Clock Tower (`[-14.9, -24.3]`)
@@ -88,7 +88,7 @@ const PARK_AUTUMN_CANOPY = [
  * - Long Northern Paved Trail (compact perimeter loop + inner trails):
  *   loops past Tennis/Pickleball (`[60.0, -102.5]`), Fountain Plaza (`[13.3, -71.1]`),
  *   NE & NW Ponds, and winds up the Big Hill / Sled Hill (`[-90, -86]`) where
- *   Rowan is seated overlooking the park
+ *   Nick is seated overlooking the park
  * ════════════════════════════════════════════════════════════════════════════ */
 
 const MAIN_GATE: [number, number] = [-110.0, 12.5]
@@ -104,7 +104,7 @@ const CLOCK_POS: [number, number] = [-14.9, -24.3]
 const GAZEBO_POS: [number, number] = [41.8, -44.5]
 const FOUNTAIN_POS: [number, number] = [13.3, -71.1]
 
-/** Compact paved perimeter trail circling Alder Park (`PARK_SCALE = 0.68`). */
+/** Compact paved perimeter trail circling Ty Warner Park (`PARK_SCALE = 0.68`). */
 const LOOP_TRAIL: [number, number][] = [
   [-103.5, 12.5],
   [-106.7, 36.4],
@@ -273,7 +273,7 @@ const HILL_BENCH: [number, number] = [-90.0, -86.0]
 /** Bench faces SE overlooking the winding path, evergreen pines, Blue Gazebos, Spray Park, and East ballfields. */
 const HILL_BENCH_ROT = Math.atan2(-14 - HILL_BENCH[0], -31 - HILL_BENCH[1])
 
-/** Waypoints guiding Wren ALONG the actual paved trails rather than cutting across grass. */
+/** Waypoints guiding Maggi ALONG the actual paved trails rather than cutting across grass. */
 const WAYPOINTS_TO_GAZEBO: [number, number][] = [
   [-98.6, 12.2],
   [-70.5, 10.2],
@@ -433,7 +433,7 @@ function hardscapeClearance(x: number, z: number) {
   d = Math.min(d, signedBoxDist(x, z, PAVILION_POS[0], PAVILION_POS[1], 14.0, 5.35))
   // Two Sand Volleyball Courts on Left
   d = Math.min(d, signedBoxDist(x, z, VOLLEYBALL_POS[0], VOLLEYBALL_POS[1], 11.8, 10.3))
-  // Sand Play & Alder Spray Park & Spray Shelter & Playground
+  // Sand Play & Ty Warner Spray Park & Spray Shelter & Playground
   d = Math.min(d, signedBoxDist(x, z, SAND_PLAY_POS[0], SAND_PLAY_POS[1], 7.8, 9.8))
   d = Math.min(d, Math.hypot(x - SPRAY_PARK_POS[0], z - SPRAY_PARK_POS[1]) - 8.6)
   d = Math.min(d, Math.hypot(x - SPRAY_SHELTER_POS[0], z - SPRAY_SHELTER_POS[1]) - 4.0)
@@ -697,7 +697,7 @@ function ParkTrailNetwork() {
   )
 }
 
-/* ── Procedural Canvas Textures for Alder Park Landmarks ──────────────── */
+/* ── Procedural Canvas Textures for Ty Warner Park Landmarks ──────────────── */
 
 function makeLimestoneTexture(repeatX = 2, repeatY = 2) {
   const c = document.createElement('canvas')
@@ -786,7 +786,7 @@ function makeGateBannerTexture(title: string, subtitle: string | null) {
   } else {
     ctx.fillStyle = '#f5f7f5'
     ctx.font =
-      title === 'Alder Park'
+      title === 'Ty Warner Park'
         ? '700 92px ui-sans-serif, system-ui, -apple-system, sans-serif'
         : '700 78px ui-sans-serif, system-ui, -apple-system, sans-serif'
     ctx.fillText(title, c.width / 2, c.height / 2 + 2, c.width - 96)
@@ -797,7 +797,7 @@ function makeGateBannerTexture(title: string, subtitle: string | null) {
   return tex
 }
 
-function makeGateHeartTexture() {
+function makeTyHeartTexture() {
   const c = document.createElement('canvas')
   c.width = 256
   c.height = 256
@@ -822,10 +822,10 @@ function makeGateHeartTexture() {
   ctx.stroke()
 
   ctx.fillStyle = '#ffffff'
-  ctx.font = '900 76px ui-rounded, "Trebuchet MS", system-ui, sans-serif'
+  ctx.font = '900 104px ui-rounded, "Trebuchet MS", system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText('AP', 0, -8)
+  ctx.fillText('ty', 0, -4)
   ctx.restore()
 
   const tex = new THREE.CanvasTexture(c)
@@ -894,7 +894,7 @@ function makeClockFaceTexture() {
 
   ctx.fillStyle = '#38362e'
   ctx.font = '600 18px ui-serif, Georgia, serif'
-  ctx.fillText('FAIRMOOR', cx, cy - 56)
+  ctx.fillText('WESTMONT', cx, cy - 56)
   ctx.font = '600 14px ui-serif, Georgia, serif'
   ctx.fillText('PARK DISTRICT', cx, cy - 36)
 
@@ -922,22 +922,22 @@ function makeClockPlaqueTexture() {
   ctx.textAlign = 'center'
   ctx.fillStyle = '#edd29c'
   ctx.font = '700 42px ui-serif, Georgia, serif'
-  ctx.fillText('Alder Park', 256, 76)
+  ctx.fillText('Ty Warner Park', 256, 76)
 
   ctx.fillStyle = '#dfd0af'
   ctx.font = '600 22px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('Fairmoor Park District', 256, 118)
+  ctx.fillText('Westmont Park District', 256, 118)
   ctx.font = '600 20px ui-sans-serif, system-ui, sans-serif'
-  ctx.fillText('Planted one autumn, long ago', 256, 152)
+  ctx.fillText('Dedicated July 4, 2000', 256, 152)
 
   ctx.fillStyle = 'rgba(220,200,164,0.72)'
   ctx.font = '500 15px ui-sans-serif, system-ui, sans-serif'
   ctx.fillText('Board of Commissioners', 256, 204)
-  ctx.fillText('O. Marsh · T. Birch · L. Fielding', 256, 228)
-  ctx.fillText('P. Hollis · E. Thorne', 256, 250)
-  ctx.fillText('Head Gardener: M. Ashby', 256, 294)
+  ctx.fillText('Robert Bernas · James Long · Diane Main', 256, 228)
+  ctx.fillText('Sandra Smith · Frank Bellerive', 256, 250)
+  ctx.fillText('Executive Director: Ronald Gunter', 256, 294)
   ctx.fillStyle = '#edd29c'
-  ctx.fillText('With thanks to everyone who planted a tree', 256, 356)
+  ctx.fillText('Special thanks to Ty Warner for his generosity', 256, 356)
 
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
@@ -968,7 +968,7 @@ function makeParkMapBoardTexture() {
   ctx.fill()
   ctx.fillStyle = '#fff9ee'
   ctx.font = '700 22px ui-sans-serif, sans-serif'
-  ctx.fillText('ALDER PARK', 160, 32)
+  ctx.fillText('TY WARNER PARK', 160, 32)
   ctx.font = '600 15px ui-sans-serif, sans-serif'
   ctx.fillText('SLED HILL', 88, 116)
   ctx.fillText('VOLLEYBALL', 102, 162)
@@ -1076,7 +1076,7 @@ function BigHillKite() {
   )
 }
 
-/* ── Landmark 1: Metal Alder Park Entrance Archway (West Burr Oak Gate) ─ */
+/* ── Landmark 1: Metal Ty Warner Park Entrance Archway (West Burr Oak Gate) ─ */
 
 function MainGateEntrance() {
   const gx = GATE_ARCH_X
@@ -1086,9 +1086,9 @@ function MainGateEntrance() {
   const limestoneTex = useMemo(() => makeLimestoneTexture(2, 2), [])
   const brickTex = useMemo(() => makeBrickPaverTexture(3, 6), [])
   const brickPlazaTex = useMemo(() => makeBrickPaverTexture(8, 3.5), [])
-  const titleBannerTex = useMemo(() => makeGateBannerTexture('Alder Park', null), [])
-  const districtBannerTex = useMemo(() => makeGateBannerTexture('FAIRMOOR PARK DISTRICT', null), [])
-  const heartTex = useMemo(() => makeGateHeartTexture(), [])
+  const titleBannerTex = useMemo(() => makeGateBannerTexture('Ty Warner Park', null), [])
+  const districtBannerTex = useMemo(() => makeGateBannerTexture('WESTMONT PARK DISTRICT', null), [])
+  const heartTex = useMemo(() => makeTyHeartTexture(), [])
   const mapTex = useMemo(() => makeParkMapBoardTexture(), [])
 
   const mats = useMemo(
@@ -1317,13 +1317,13 @@ function MainGateEntrance() {
         </group>
       ))}
 
-      {/* Double-sided "Alder Park" & "FAIRMOOR PARK DISTRICT" lettering */}
+      {/* Double-sided "Ty Warner Park" & "WESTMONT PARK DISTRICT" lettering */}
       <mesh geometry={geo.plane()} material={mats.titleBanner} position={[0, 3.74, -0.15]} rotation={[0, Math.PI, 0]} scale={[6.3, 0.52, 1]} />
       <mesh geometry={geo.plane()} material={mats.titleBanner} position={[0, 3.74, 0.15]} scale={[6.3, 0.52, 1]} />
       <mesh geometry={geo.plane()} material={mats.districtBanner} position={[0, 3.26, -0.12]} rotation={[0, Math.PI, 0]} scale={[5.6, 0.22, 1]} />
       <mesh geometry={geo.plane()} material={mats.districtBanner} position={[0, 3.26, 0.12]} scale={[5.6, 0.22, 1]} />
 
-      {/* Bright red "AP" heart emblem centered inside the arched steel truss */}
+      {/* Bright red "ty" heart emblem centered inside the arched steel truss */}
       <mesh geometry={geo.plane()} material={mats.heart} position={[0, 4.54, -0.08]} rotation={[0, Math.PI, 0]} scale={[0.98, 0.94, 1]} />
       <mesh geometry={geo.plane()} material={mats.heart} position={[0, 4.54, 0.08]} scale={[0.98, 0.94, 1]} />
 
@@ -1428,9 +1428,9 @@ function SandVolleyballCourts() {
   )
 }
 
-/* ── Landmark 3: Long Timber Pavilion (Immediate Right of Gate Spawn) */
+/* ── Landmark 3: James M. Long Timber Pavilion (Immediate Right of Gate Spawn) */
 
-function LongPavilion() {
+function JamesMLongPavilion() {
   const cx = PAVILION_POS[0]
   const cz = PAVILION_POS[1]
   const y = useMemo(() => baseTownHeight(cx, cz), [cx, cz])
@@ -2006,7 +2006,7 @@ function FunctionalSwingSet({
       </group>
 
       <Interactable
-        id="alder-swings"
+        id="ty-swings"
         verb="sit"
         label="the swings"
         position={[SWING_POS[0], 0, SWING_POS[1]]}
@@ -2050,7 +2050,7 @@ function PlaygroundAndSprayPark({
       p([PLAYGROUND_POS[0] - 2.0 * pg, py + 0.68, PLAYGROUND_POS[1] + 1.7 * pg], [0.88, 0.1, 1.65], '#6c8b74', [-0.62, 0, 0]),
       // Swing set top crossbar (human-scale for functional swing IK)
       p([sx, py + 2.62, sz], [3.5, 0.13, 0.13], '#1f5a94'),
-      // Famous Alder Park Zip-Line Run
+      // Famous Ty Warner Park Zip-Line Run
       p([PLAYGROUND_POS[0] + 1.2, py + 2.65, PLAYGROUND_POS[1] - 4.8], [7.6, 0.07, 0.07], '#68737d'),
     ]
 
@@ -2101,7 +2101,7 @@ function PlaygroundAndSprayPark({
 
   return (
     <group>
-      {/* Circular Alder Spray Park pad */}
+      {/* Circular Ty Warner Spray Park pad */}
       <mesh geometry={geo.cylinder(28)} material={ringMat} position={[SPRAY_PARK_POS[0], sy + 0.03, SPRAY_PARK_POS[1]]} scale={[17.0, 0.06, 17.0]} receiveShadow />
       <mesh geometry={geo.cylinder(28)} material={padMat} position={[SPRAY_PARK_POS[0], sy + 0.045, SPRAY_PARK_POS[1]]} scale={[14.2, 0.06, 14.2]} receiveShadow />
       {/* Sand Play Area */}
@@ -2295,13 +2295,13 @@ function HilltopStoryController({
     delete document.documentElement.dataset.nervous
 
     // Brief hold on the golden vista -> emotional break (warmth cools, whisper fades,
-    // Rowan disappears) -> quiet dissolve into Level 3 ("The Storm Road").
+    // Nick disappears) -> quiet dissolve into Level 3 ("The Storm Road").
     breakTimersRef.current.push(
       setTimeout(() => {
         onReunionBreak()
         audio.setMusicIntensity(0.24)
         audio.distantThunder(0.84)
-        useGame.getState().showWhisper('…only a few steps—', 'murmur')
+        useGame.getState().showWhisper('…always right behind—', 'murmur')
       }, 1250),
       setTimeout(() => {
         useGame.getState().setNarration('And then the warmth went quiet.')
@@ -2309,7 +2309,7 @@ function HilltopStoryController({
       setTimeout(() => {
         useGame
           .getState()
-          .transitionToChapter('stormRoad', 'HARBOR PARK. TOTAL DARKNESS.')
+          .transitionToChapter('stormRoad', 'LIBERTY PARK. TOTAL FUCKING DARKNESS.')
       }, 4300),
     )
   }, [reunionStarted, dialogue, onReunionBreak])
@@ -2656,7 +2656,7 @@ export function TownScene() {
 
     timersRef.current.push(
       setTimeout(() => {
-        useGame.getState().showWhisper('still... only a few steps behind', 'love')
+        useGame.getState().showWhisper('still... always right behind you <3', 'love')
         setGazeboGhost(true)
       }, 2000),
       setTimeout(() => {
@@ -2717,7 +2717,7 @@ export function TownScene() {
     setReunionBroken(true)
   }, [])
 
-  const rowanBenchPos = useMemo<[number, number, number]>(() => {
+  const nickBenchPos = useMemo<[number, number, number]>(() => {
     const bx = HILL_BENCH[0]
     const bz = HILL_BENCH[1]
     const by = baseTownHeight(bx, bz)
@@ -2745,7 +2745,7 @@ export function TownScene() {
       // Keep Sled Hill southeast slope & summit sightlines open above the pine cluster
       if (x > HILL.x - 10 && x < HILL.x + 36 && z > HILL.z - 10 && z < HILL.z + 36) continue
       if (Math.hypot(x - HILL.x, z - HILL.z) < 14.0) continue
-      // Keep a clear SW Pond Shore-to-Big-Hill Vista Corridor toward Alder Hill
+      // Keep a clear SW Pond Shore-to-Big-Hill Vista Corridor toward Ty Warner Hill
       if (distToSegmentSq(x, z, -51.0, 53.25, HILL.x, HILL.z) < 16 * 16) continue
       // Keep Spawn -> Main Gate -> Left Volleyball Courts & Right Long Pavilion sightlines crisp
       if (x > -118 && x < -72 && z > -16 && z < 38) continue
@@ -2910,7 +2910,7 @@ export function TownScene() {
       />
       <ParkTrailNetwork />
 
-      {/* ═══ 1. WEST GATE ARCHWAY SPAWN (FACING EAST INTO ALDER PARK) ═ */}
+      {/* ═══ 1. WEST GATE ARCHWAY SPAWN (FACING EAST INTO TY WARNER PARK) ═ */}
       <MainGateEntrance />
       <GrassField
         count={120}
@@ -2944,7 +2944,7 @@ export function TownScene() {
       <Interactable
         id="park-sign"
         verb="inspect"
-        label="the Alder Park entrance sign"
+        label="the Ty Warner Park entrance sign"
         position={[GATE_ARCH_X - 1.2, 0, MAIN_GATE[1]]}
         radius={3.8}
         onInteract={() => talk('town.parkSign')}
@@ -2965,7 +2965,7 @@ export function TownScene() {
         position={[GATE_ARCH_X + 2.6, baseTownHeight(GATE_ARCH_X + 2.6, MAIN_GATE[1] - 5.6), MAIN_GATE[1] - 5.6]}
         rotation={Math.PI / 2 - 0.35}
         scale={0.9}
-        text="Alder Park"
+        text="Ty Warner Park"
         lit
       />
       <Planter position={[GATE_ARCH_X + 7.2, baseTownHeight(GATE_ARCH_X + 7.2, MAIN_GATE[1] - 3.2), MAIN_GATE[1] - 3.2]} rotation={0.2} bloom="#e66b2e" />
@@ -2974,7 +2974,7 @@ export function TownScene() {
       {/* ═══ 2. LEFT OF SPAWN: TWO SAND VOLLEYBALL COURTS ════════════════════ */}
       <SandVolleyballCourts />
       <Interactable
-        id="alder-volleyball"
+        id="ty-volleyball"
         verb="inspect"
         label="the sand volleyball courts"
         position={[VOLLEYBALL_POS[0], 0, VOLLEYBALL_POS[1] + 7.2]}
@@ -2983,7 +2983,7 @@ export function TownScene() {
       />
 
       {/* ═══ 3. RIGHT OF SPAWN: LONG JAMES M. LONG TIMBER PAVILION ═══════════ */}
-      <LongPavilion />
+      <JamesMLongPavilion />
       <StringLights
         from={[PAVILION_POS[0] - 8.5 * 0.86, PAVILION_POS[1] - 5.8 * 0.76]}
         to={[PAVILION_POS[0] + 9.5 * 0.86, PAVILION_POS[1] - 5.8 * 0.76]}
@@ -3012,7 +3012,7 @@ export function TownScene() {
       <Interactable
         id="town-cat"
         verb="pet"
-        label="Fig"
+        label="June"
         position={[PAVILION_POS[0] + 12.2 * 0.86, 0, PAVILION_POS[1] - 6.0]}
         radius={2.2}
         onInteract={() => {
@@ -3184,7 +3184,7 @@ export function TownScene() {
         onInteract={() => talk('town.courts')}
       />
 
-      {/* ═══ 9. BIG HILL / SLED HILL, NW & NE PONDS, HALFWAY TRIGGER & ROWAN ─ */}
+      {/* ═══ 9. BIG HILL / SLED HILL, NW & NE PONDS, HALFWAY TRIGGER & NICK ─ */}
       <Water
         width={22}
         depth={26}
@@ -3280,7 +3280,7 @@ export function TownScene() {
       {!reunionBroken ? (
         <SeatedPerson
           showLegs
-          position={rowanBenchPos}
+          position={nickBenchPos}
           rotation={HILL_BENCH_ROT}
           turnToward={reunionStarted ? 1 : 0}
           warmth={reunionStarted ? 1 : 0}
@@ -3289,7 +3289,7 @@ export function TownScene() {
       <Interactable
         id="hill-bench"
         verb="sit"
-        label="sit beside Rowan"
+        label="sit beside Nick"
         position={[HILL_BENCH[0], 0, HILL_BENCH[1]]}
         radius={3.8}
         enabled={() => !reunionStarted}
@@ -3408,9 +3408,9 @@ export function TownScene() {
       <PeachObject position={[CLOCK_POS[0], baseTownHeight(CLOCK_POS[0], CLOCK_POS[1]) + 5.75, CLOCK_POS[1]]} scale={0.35} emissive={gazeboDone} float />
 
       <PettableDog
-        id="biscuit-town"
-        dialogueId="dog.biscuit"
-        dialogueAgainId="dog.biscuit.again"
+        id="durk-town"
+        dialogueId="dog.durk"
+        dialogueAgainId="dog.durk.again"
         position={[-93.2, baseTownHeight(-93.2, 7.6), 7.6]}
         behavior="fireflies"
         roamRadius={2.0}
@@ -3418,12 +3418,12 @@ export function TownScene() {
         groundHeight={baseTownHeight}
       />
       <PettableDog
-        id="comet-town"
-        name={COMET_NAME}
-        coat="comet"
+        id="apollo-town"
+        name={APOLLO_NAME}
+        coat="apollo"
         registerToCompass={false}
-        dialogueId="dog.comet"
-        dialogueAgainId="dog.comet.again"
+        dialogueId="dog.apollo"
+        dialogueAgainId="dog.apollo.again"
         position={[-79.0, baseTownHeight(-79.0, 18.0), 18.0]}
         behavior="fireflies"
         roamRadius={2.4}

@@ -2113,7 +2113,7 @@ export const ShoppingCart = memo(function ShoppingCart({
           <mesh geometry={geo.box()} material={mats.chrome} position={[0.295, 0.68, z]} scale={[0.018, 0.36, 0.018]} />
         </group>
       ))}
-      {/* Signature PEARL red push handle & child seat gate */}
+      {/* Signature JEWEL red push handle & child seat gate */}
       <mesh geometry={geo.cylinder(8)} material={mats.handle} position={[0, 0.94, -0.48]} rotation={[0, 0, Math.PI / 2]} scale={[0.026, 0.62, 0.026]} castShadow />
       <mesh geometry={geo.box()} material={mats.handle} position={[0, 0.76, -0.28]} scale={[0.52, 0.026, 0.22]} />
       {/* 4 caster forks & rubber wheels */}
@@ -2183,9 +2183,9 @@ const STORM_GLASS_FRAG = /* glsl */ `
     float bead = clamp( drop * 0.85 + streakMask * 0.42, 0.0, 1.0 ) * edgeMask * uIntensity;
     if ( bead <= 0.008 ) discard;
 
-    vec3 sodiumAndPearl = mix( vec3( 0.96, 0.78, 0.54 ), vec3( 0.92, 0.32, 0.38 ), smoothstep( -1.0, 1.0, sin( vWorld.z * 2.5 ) ) * 0.35 );
+    vec3 sodiumAndJewel = mix( vec3( 0.96, 0.78, 0.54 ), vec3( 0.92, 0.32, 0.38 ), smoothstep( -1.0, 1.0, sin( vWorld.z * 2.5 ) ) * 0.35 );
     vec3 skyFlash = vec3( 0.78, 0.88, 1.0 ) * ( 0.38 + uThunder * 1.4 );
-    vec3 col = mix( sodiumAndPearl, skyFlash, 0.42 + uThunder * 0.4 );
+    vec3 col = mix( sodiumAndJewel, skyFlash, 0.42 + uThunder * 0.4 );
     gl_FragColor = vec4( col, clamp( bead * 0.44, 0.0, 0.46 ) );
   }
 `
@@ -2285,8 +2285,8 @@ function wheelArchY(z: number, axleZ: number, archRadius = 0.39, centerY = 0.335
   return centerY + Math.sqrt(Math.max(0, archRadius * archRadius - dz * dz))
 }
 
-/** Evaluates sculpted sedan sedan cross-section dimensions at longitudinal `z`. */
-function evalSedanSection(z: number, width: number, frontAxleZ: number, rearAxleZ: number) {
+/** Evaluates sculpted 2019 Corolla sedan cross-section dimensions at longitudinal `z`. */
+function evalCorollaSection(z: number, width: number, frontAxleZ: number, rearAxleZ: number) {
   const hw = width * 0.5
   const s = THREE.MathUtils.smoothstep
   const frontTaper = 1 - 0.12 * s(z, 1.8, 2.31)
@@ -2367,9 +2367,9 @@ function evalSedanSection(z: number, width: number, frontAxleZ: number, rearAxle
   }
 }
 
-/** Evaluates sculpted sedan sedan body station for any longitudinal `z`. */
-function sampleSedanStation(z: number, width: number, frontAxleZ: number, rearAxleZ: number): BodyStation {
-  const sec = evalSedanSection(z, width, frontAxleZ, rearAxleZ)
+/** Evaluates sculpted 2019 Corolla sedan body station for any longitudinal `z`. */
+function sampleCorollaStation(z: number, width: number, frontAxleZ: number, rearAxleZ: number): BodyStation {
+  const sec = evalCorollaSection(z, width, frontAxleZ, rearAxleZ)
   const rightHalf: [number, number][] = [
     [0, sec.topY],
     [0.24 * sec.wScale, sec.topY - 0.008],
@@ -2431,17 +2431,17 @@ function buildCurvedGlass(
   return g
 }
 
-/** Builds all sculpted exterior & glass geometries for the white sedan sedan. */
-function buildSedanGeometries(width: number, len: number) {
+/** Builds all sculpted exterior & glass geometries for the 2019 Toyota Corolla sedan. */
+function buildCorollaGeometries(width: number, len: number) {
   const halfLen = len * 0.5
   const frontAxleZ = 1.42
   const rearAxleZ = -1.28
 
   const frontZs = [0.84, 0.96, 1.08, 1.18, 1.28, 1.36, 1.42, 1.48, 1.56, 1.66, 1.78, 1.92, 2.06, 2.18, 2.26, halfLen]
-  const frontBody = buildLoftedBody(frontZs.map((z) => sampleSedanStation(z, width, frontAxleZ, rearAxleZ)))
+  const frontBody = buildLoftedBody(frontZs.map((z) => sampleCorollaStation(z, width, frontAxleZ, rearAxleZ)))
 
   const rearZs = [-halfLen, -2.24, -2.14, -2.0, -1.84, -1.68, -1.56, -1.44, -1.36, -1.28, -1.2, -1.1, -0.98, -0.86, -0.54, -0.18]
-  const rearBody = buildLoftedBody(rearZs.map((z) => sampleSedanStation(z, width, frontAxleZ, rearAxleZ)))
+  const rearBody = buildLoftedBody(rearZs.map((z) => sampleCorollaStation(z, width, frontAxleZ, rearAxleZ)))
 
   const buildDoorSkin = (side: -1 | 1) => {
     const hingeX = side * (width * 0.5 - 0.04)
@@ -2452,7 +2452,7 @@ function buildSedanGeometries(width: number, len: number) {
     const idx: number[] = []
     for (let j = 0; j < zSamples.length; j++) {
       const lz = zSamples[j]
-      const sec = evalSedanSection(hingeZ + lz, width, frontAxleZ, rearAxleZ)
+      const sec = evalCorollaSection(hingeZ + lz, width, frontAxleZ, rearAxleZ)
       const sx = side * sec.shoulderX - hingeX
       const bx = side * sec.beltX - hingeX
       const mx = side * sec.sideX - hingeX
@@ -2671,7 +2671,7 @@ function buildSedanGeometries(width: number, len: number) {
       [-0.92, 0.48, 0.005],
       [-0.89, 0.27, 0.004],
     ].map(([wz, wy, lift]) => {
-      const sec = evalSedanSection(wz, width, frontAxleZ, rearAxleZ)
+      const sec = evalCorollaSection(wz, width, frontAxleZ, rearAxleZ)
       const t = THREE.MathUtils.clamp((wy - sec.midY) / Math.max(0.05, sec.beltY - sec.midY), 0, 1)
       const xSurf = wy >= sec.midY ? THREE.MathUtils.lerp(sec.sideX, sec.beltX, t) : THREE.MathUtils.lerp(sec.lowerX, sec.sideX, THREE.MathUtils.clamp((wy - sec.lowerSideY) / Math.max(0.05, sec.midY - sec.lowerSideY), 0, 1))
       return [s * (xSurf + lift), wy, wz]
@@ -2681,7 +2681,7 @@ function buildSedanGeometries(width: number, len: number) {
     trimDetailParts.push(rearDoorShutTube.index ? rearDoorShutTube.toNonIndexed() : rearDoorShutTube)
 
     // B-pillar vertical shut seam separating front & rear doors (-0.18)
-    const bSec = evalSedanSection(-0.18, width, frontAxleZ, rearAxleZ)
+    const bSec = evalCorollaSection(-0.18, width, frontAxleZ, rearAxleZ)
     const bSeamCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(s * (bSec.shoulderX + 0.004), bSec.shoulderY, -0.18),
       new THREE.Vector3(s * (bSec.beltX + 0.005), bSec.beltY, -0.18),
@@ -2692,7 +2692,7 @@ function buildSedanGeometries(width: number, len: number) {
     trimDetailParts.push(bSeamTube.index ? bSeamTube.toNonIndexed() : bSeamTube)
 
     // Front-door leading shut seam (+0.84)
-    const fSec = evalSedanSection(0.84, width, frontAxleZ, rearAxleZ)
+    const fSec = evalCorollaSection(0.84, width, frontAxleZ, rearAxleZ)
     const fSeamCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(s * (fSec.shoulderX + 0.004), fSec.shoulderY, 0.84),
       new THREE.Vector3(s * (fSec.beltX + 0.005), fSec.beltY, 0.84),
@@ -2712,7 +2712,7 @@ function buildSedanGeometries(width: number, len: number) {
       [-1.75, 0.815],
     ] as const
   ).map(([fz, fy]) => {
-    const sec = evalSedanSection(fz, width, frontAxleZ, rearAxleZ)
+    const sec = evalCorollaSection(fz, width, frontAxleZ, rearAxleZ)
     const t = THREE.MathUtils.clamp((fy - sec.midY) / Math.max(0.05, sec.beltY - sec.midY), 0, 1)
     const xSurf = THREE.MathUtils.lerp(sec.sideX, sec.beltX, t)
     return new THREE.Vector3(-(xSurf + 0.003), fy, fz)
@@ -2911,8 +2911,8 @@ export const Car = memo(function Car({
     }
   }, [])
 
-  const sedanGeos = useMemo(
-    () => buildSedanGeometries(dims.width, dims.len),
+  const corollaGeos = useMemo(
+    () => buildCorollaGeometries(dims.width, dims.len),
     [dims.width, dims.len],
   )
 
@@ -2995,22 +2995,22 @@ export const Car = memo(function Car({
 
   useLayoutEffect(() => {
     return () => {
-      sedanGeos.frontBody.dispose()
-      sedanGeos.rearBody.dispose()
-      sedanGeos.driverDoor.dispose()
-      sedanGeos.passengerDoor.dispose()
-      sedanGeos.driverDoorGlass.dispose()
-      sedanGeos.passengerDoorGlass.dispose()
-      sedanGeos.driverDoorSash.dispose()
-      sedanGeos.passengerDoorSash.dispose()
-      sedanGeos.roofPanel.dispose()
-      sedanGeos.pillars.dispose()
-      sedanGeos.cPillarSails.dispose()
-      sedanGeos.trimDetails.dispose()
-      sedanGeos.windshieldGlass.dispose()
-      sedanGeos.rearGlass.dispose()
-      sedanGeos.rearSideGlass.dispose()
-      sedanGeos.rainGlassShell.dispose()
+      corollaGeos.frontBody.dispose()
+      corollaGeos.rearBody.dispose()
+      corollaGeos.driverDoor.dispose()
+      corollaGeos.passengerDoor.dispose()
+      corollaGeos.driverDoorGlass.dispose()
+      corollaGeos.passengerDoorGlass.dispose()
+      corollaGeos.driverDoorSash.dispose()
+      corollaGeos.passengerDoorSash.dispose()
+      corollaGeos.roofPanel.dispose()
+      corollaGeos.pillars.dispose()
+      corollaGeos.cPillarSails.dispose()
+      corollaGeos.trimDetails.dispose()
+      corollaGeos.windshieldGlass.dispose()
+      corollaGeos.rearGlass.dispose()
+      corollaGeos.rearSideGlass.dispose()
+      corollaGeos.rainGlassShell.dispose()
       mats.body.dispose()
       if (mats.roof !== mats.body) mats.roof.dispose()
       mats.dash.dispose()
@@ -3018,7 +3018,7 @@ export const Car = memo(function Car({
       mats.domeLens.dispose()
       rainGlassMat.dispose()
     }
-  }, [sedanGeos, mats, rainGlassMat])
+  }, [corollaGeos, mats, rainGlassMat])
 
   useFrame((state, rawDt) => {
     const dt = Math.min(rawDt, 0.05)
@@ -3116,9 +3116,9 @@ export const Car = memo(function Car({
   return (
     <group position={position} rotation={[0, rotation, 0]}>
       <group ref={chassisRef}>
-        {/* white sedan E210 sculpted front clip (twin hood creases) & rear body */}
-        <mesh geometry={sedanGeos.frontBody} material={mats.body} castShadow receiveShadow />
-        <mesh geometry={sedanGeos.rearBody} material={mats.body} castShadow receiveShadow />
+        {/* 2019 Toyota Corolla E210 sculpted front clip (twin hood creases) & rear body */}
+        <mesh geometry={corollaGeos.frontBody} material={mats.body} castShadow receiveShadow />
+        <mesh geometry={corollaGeos.rearBody} material={mats.body} castShadow receiveShadow />
 
         {/* Lower rocker sill, cabin floorpan & recessed door jambs */}
         <mesh geometry={geo.softBox(0.04)} material={mats.interior} position={[0, 0.28, 0.08]} scale={[1.44, 0.11, 2.0]} receiveShadow />
@@ -3139,15 +3139,15 @@ export const Car = memo(function Car({
         ))}
 
         {/* Sleek roof panel, curved A/B/C pillars, tapered C-pillar sails & white shark-fin antenna */}
-        <mesh geometry={sedanGeos.roofPanel} material={mats.roof} castShadow receiveShadow />
-        <mesh geometry={sedanGeos.pillars} material={mats.roof} castShadow />
-        <mesh geometry={sedanGeos.cPillarSails} material={mats.roof} castShadow receiveShadow />
-        <mesh geometry={sedanGeos.trimDetails} material={mats.trim} />
-        <mesh geometry={sedanGeos.windshieldGlass} material={mats.glass} />
-        <mesh geometry={sedanGeos.rearGlass} material={mats.glass} />
-        <mesh geometry={sedanGeos.rearSideGlass} material={mats.glass} />
+        <mesh geometry={corollaGeos.roofPanel} material={mats.roof} castShadow receiveShadow />
+        <mesh geometry={corollaGeos.pillars} material={mats.roof} castShadow />
+        <mesh geometry={corollaGeos.cPillarSails} material={mats.roof} castShadow receiveShadow />
+        <mesh geometry={corollaGeos.trimDetails} material={mats.trim} />
+        <mesh geometry={corollaGeos.windshieldGlass} material={mats.glass} />
+        <mesh geometry={corollaGeos.rearGlass} material={mats.glass} />
+        <mesh geometry={corollaGeos.rearSideGlass} material={mats.glass} />
         {stormGlass ? (
-          <mesh geometry={sedanGeos.rainGlassShell} material={rainGlassMat} scale={1.003} renderOrder={9} />
+          <mesh geometry={corollaGeos.rainGlassShell} material={rainGlassMat} scale={1.003} renderOrder={9} />
         ) : null}
 
         {/* White roof shark-fin antenna */}
@@ -3201,7 +3201,7 @@ export const Car = memo(function Car({
           />
         ))}
 
-        {/* Signature sedan front catamaran wide trapezoidal dark-mesh lower grille, outer C-blades, slim V-wing upper grille & chrome badge */}
+        {/* Signature 2019 Corolla front catamaran wide trapezoidal dark-mesh lower grille, outer C-blades, slim V-wing upper grille & chrome Toyota oval */}
         <group position={[0, 0, dims.len * 0.5]}>
           <mesh geometry={geo.softBox(0.025)} material={mats.trim} position={[0, 0.41, -0.006]} scale={[0.82, 0.27, 0.065]} />
           <mesh geometry={geo.softBox(0.018)} material={mats.grilleMesh} position={[0, 0.41, 0.008]} scale={[0.76, 0.22, 0.055]} />
@@ -3290,7 +3290,7 @@ export const Car = memo(function Car({
           />
         </group>
 
-        {/* Detailed sedan interior: seats, floating 8" infotainment screen, hooded gauges, steering wheel, shifter & wide 0.88 headliner */}
+        {/* Detailed 2019 Corolla interior: seats, floating 8" infotainment screen, hooded gauges, steering wheel, shifter & wide 0.88 headliner */}
         <group position={[0, 0.95, dims.cabinBack]}>
           {[-0.42, 0.42].map((x) => (
             <group key={x} position={[x, 0.12, -0.24]}>
@@ -3408,13 +3408,13 @@ export const Car = memo(function Car({
 
         {/* Passenger front door (+X) with flush tumblehome skin, character crease, pull handle & door-mounted mirror */}
         <group ref={passengerDoorRef} position={[dims.width / 2 - 0.04, 0.75, 0.84]}>
-          <mesh geometry={sedanGeos.passengerDoor} material={mats.body} castShadow receiveShadow />
+          <mesh geometry={corollaGeos.passengerDoor} material={mats.body} castShadow receiveShadow />
           <mesh geometry={geo.softBox(0.025)} material={mats.interior} position={[-0.11, -0.05, -0.51]} scale={[0.036, 0.48, 0.92]} />
           <mesh geometry={geo.softBox(0.015)} material={mats.console} position={[-0.132, -0.12, -0.5]} scale={[0.05, 0.06, 0.44]} />
           <mesh geometry={geo.softBox(0.008)} material={mats.body} position={[0.006, -0.38, -0.51]} scale={[0.018, 0.024, 0.94]} />
           <mesh geometry={geo.box()} material={mats.trim} position={[-0.06, 0.248, -0.51]} rotation={[0.036, 0, 0]} scale={[0.028, 0.028, 0.99]} />
-          <mesh geometry={sedanGeos.passengerDoorGlass} material={mats.glass} />
-          <mesh geometry={sedanGeos.passengerDoorSash} material={mats.trim} />
+          <mesh geometry={corollaGeos.passengerDoorGlass} material={mats.glass} />
+          <mesh geometry={corollaGeos.passengerDoorSash} material={mats.trim} />
           <group position={[-0.006, 0.14, -0.8]} rotation={[0, 0, 0.13]}>
             <mesh geometry={geo.softBox(0.01)} material={mats.trim} position={[-0.002, 0, 0]} scale={[0.026, 0.044, 0.195]} />
             <mesh geometry={geo.softBox(0.012)} material={mats.body} position={[0.012, 0, 0]} scale={[0.026, 0.032, 0.19]} />
@@ -3429,13 +3429,13 @@ export const Car = memo(function Car({
 
         {/* Driver front door (-X) with flush tumblehome skin, character crease, pull handle & pivoting mirror */}
         <group ref={driverDoorRef} position={[-dims.width / 2 + 0.04, 0.75, 0.84]}>
-          <mesh geometry={sedanGeos.driverDoor} material={mats.body} castShadow receiveShadow />
+          <mesh geometry={corollaGeos.driverDoor} material={mats.body} castShadow receiveShadow />
           <mesh geometry={geo.softBox(0.025)} material={mats.interior} position={[0.11, -0.05, -0.51]} scale={[0.036, 0.48, 0.92]} />
           <mesh geometry={geo.softBox(0.015)} material={mats.console} position={[0.132, -0.12, -0.5]} scale={[0.05, 0.06, 0.44]} />
           <mesh geometry={geo.softBox(0.008)} material={mats.body} position={[-0.006, -0.38, -0.51]} scale={[0.018, 0.024, 0.94]} />
           <mesh geometry={geo.box()} material={mats.trim} position={[0.06, 0.248, -0.51]} rotation={[0.036, 0, 0]} scale={[0.028, 0.028, 0.99]} />
-          <mesh geometry={sedanGeos.driverDoorGlass} material={mats.glass} />
-          <mesh geometry={sedanGeos.driverDoorSash} material={mats.trim} />
+          <mesh geometry={corollaGeos.driverDoorGlass} material={mats.glass} />
+          <mesh geometry={corollaGeos.driverDoorSash} material={mats.trim} />
           <group position={[0.006, 0.14, -0.8]} rotation={[0, 0, -0.13]}>
             <mesh geometry={geo.softBox(0.01)} material={mats.trim} position={[0.002, 0, 0]} scale={[0.026, 0.044, 0.195]} />
             <mesh geometry={geo.softBox(0.012)} material={mats.body} position={[-0.012, 0, 0]} scale={[0.026, 0.032, 0.19]} />
@@ -3449,7 +3449,7 @@ export const Car = memo(function Car({
         </group>
       </group>
 
-      {/* 10-spoke machined 17" sedan alloy wheels, vented brake rotors & calipers */}
+      {/* 10-spoke machined 17" Corolla alloy wheels, vented brake rotors & calipers */}
       {wheelPositions.map((p, i) => {
         const side = p[0] >= 0 ? 1 : -1
         return (

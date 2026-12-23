@@ -578,7 +578,7 @@
   }
 }
 
-.title-greeting {
+.title-birthday {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -1312,7 +1312,7 @@
     );
   }
 
-  .title-greeting {
+  .title-birthday {
     margin-bottom: 0.55rem;
     font-size: calc(0.85rem * var(--text-scale));
   }
@@ -1352,7 +1352,7 @@
   .cabin-veil { animation-duration: 1ms; }
   .arrival__skip { animation: none; }
   .pane__ember { transition: none; }
-  .title-greeting,
+  .title-birthday,
   .snow-title__char,
   .snow-title__glyph,
   .snow-title__icicle,

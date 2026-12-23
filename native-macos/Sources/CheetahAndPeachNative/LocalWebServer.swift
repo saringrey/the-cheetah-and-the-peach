@@ -25,9 +25,9 @@ enum LocalWebServerError: LocalizedError {
  */
 final class LocalWebServer: @unchecked Sendable {
     private let root: URL
-    private let queue = DispatchQueue(label: "com.saringrey.cheetahandpeach.webserver")
+    private let queue = DispatchQueue(label: "com.grey.cheetahandpeach.webserver")
     private let logger = Logger(
-        subsystem: "com.saringrey.cheetahandpeach",
+        subsystem: "com.grey.cheetahandpeach",
         category: "webserver"
     )
     private var listener: NWListener?

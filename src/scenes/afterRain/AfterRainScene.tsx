@@ -25,7 +25,7 @@ import {
   useColliders,
   type BridgeDeckSpec,
 } from '../../systems/environment/props'
-import { PettableDog, COMET_NAME } from '../../systems/environment/creatures'
+import { PettableDog, APOLLO_NAME } from '../../systems/environment/creatures'
 import { Particles } from '../../systems/particles/Particles'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES } from '../../systems/environment/palettes'
@@ -48,7 +48,7 @@ import { geo, storybook, glow } from '../../utils/assets'
 import { clamp01, damp, fbm, lerp, mulberry32, smoothstep } from '../../utils/math'
 
 /**
- * THE QUIET HOURS — 4:12 a.m., right after the Harbor Park storm.
+ * THE QUIET HOURS — 4:12 a.m., right after the Liberty Park storm.
  *
  * A black mirror lagoon with a wet stone shore around it. Three unsent drafts
  * lie along the water; she sets each one adrift as a little paper boat, and
@@ -97,13 +97,13 @@ const SPAWN: [number, number] = [18, 42]
 const BENCH_POS: [number, number] = [14.5, 36.5]
 const RADIO_POS: [number, number] = [27.5, 10]
 const SWING_POS: [number, number] = [20, -24]
-const ROWAN_BENCH: [number, number] = [1.2, -9.8]
+const NICK_BENCH: [number, number] = [1.2, -9.8]
 const FROST_POS: [number, number] = [CONS_X, CONS_Z - 3.3]
 const TOAST_POS: [number, number] = [CONS_X, CONS_Z + 0.6]
 
 export const AFTER_RAIN_LANDMARKS = {
   spawn: SPAWN,
-  coffeeBench: BENCH_POS,
+  dunkinBench: BENCH_POS,
   draft19: UNSENT_DRAFTS[0].shorePosition,
   radio: RADIO_POS,
   swings: SWING_POS,
@@ -113,7 +113,7 @@ export const AFTER_RAIN_LANDMARKS = {
   bridgeStart: [-13.5, -8] as [number, number],
   bridgeEnd: [-3.5, -8] as [number, number],
   pier: [PIER_X, PIER_Z] as [number, number],
-  rowanBench: ROWAN_BENCH,
+  nickBench: NICK_BENCH,
 } as const
 
 /** Normalised lagoon radius (1 = the nominal rim) with a gently irregular outline. */
@@ -704,12 +704,12 @@ function Steam({ sources }: { sources: V3[] }) {
   )
 }
 
-function CoffeeCup({ position, turn = 0 }: { position: V3; turn?: number }) {
+function DunkinCup({ position, turn = 0 }: { position: V3; turn?: number }) {
   const mats = useMemo(
     () => ({
       paper: storybook({ color: '#f3eee4', roughness: 0.82, rim: 0.4, rimColor: '#ffe8cc' }),
-      sleeve: storybook({ color: '#a9764a', roughness: 0.7, rim: 0.2 }),
-      band: storybook({ color: '#5f7f78', roughness: 0.7, rim: 0.2 }),
+      orange: storybook({ color: '#f07a24', roughness: 0.7, rim: 0.2 }),
+      pink: storybook({ color: '#cf1f78', roughness: 0.7, rim: 0.2 }),
       lid: storybook({ color: '#4d3426', roughness: 0.6, rim: 0.3, rimColor: '#ffd9a8' }),
     }),
     [],
@@ -719,8 +719,8 @@ function CoffeeCup({ position, turn = 0 }: { position: V3; turn?: number }) {
   return (
     <group position={position} rotation={[0, turn, 0]}>
       <mesh geometry={cone} material={mats.paper} position={[0, 0.08, 0]} castShadow />
-      <mesh geometry={geo.cylinder(16)} material={mats.sleeve} position={[0, 0.09, 0]} scale={[0.1, 0.034, 0.1]} />
-      <mesh geometry={geo.cylinder(16)} material={mats.band} position={[0, 0.058, 0]} scale={[0.092, 0.028, 0.092]} />
+      <mesh geometry={geo.cylinder(16)} material={mats.orange} position={[0, 0.09, 0]} scale={[0.1, 0.034, 0.1]} />
+      <mesh geometry={geo.cylinder(16)} material={mats.pink} position={[0, 0.058, 0]} scale={[0.092, 0.028, 0.092]} />
       <mesh geometry={geo.cylinder(16)} material={mats.lid} position={[0, 0.167, 0]} scale={[0.118, 0.022, 0.118]} castShadow />
       <mesh geometry={geo.sphere(10)} material={mats.lid} position={[0, 0.18, 0]} scale={[0.082, 0.034, 0.082]} />
     </group>
@@ -770,8 +770,8 @@ function CommuterBench({ onInspect }: { onInspect: () => void }) {
     <>
       <Bench position={[bx, by, bz]} rotation={BENCH_ROT} color="#3d3731" />
       <group position={[bx, by + 0.5, bz]} rotation={[0, BENCH_ROT, 0]}>
-        <CoffeeCup position={[-0.38, 0, 0.04]} turn={0.4} />
-        <CoffeeCup position={[0.42, 0, -0.02]} turn={-0.6} />
+        <DunkinCup position={[-0.38, 0, 0.04]} turn={0.4} />
+        <DunkinCup position={[0.42, 0, -0.02]} turn={-0.6} />
         <DogEaredBook position={[0.04, 0, 0.0]} rotation={0.45} />
       </group>
       <Steam sources={steamSources} />
@@ -784,7 +784,7 @@ function CommuterBench({ onInspect }: { onInspect: () => void }) {
         flicker={false}
       />
       <Interactable
-        id="after-rain-coffee"
+        id="after-rain-dunkin"
         verb="inspect"
         label="the two warm coffee cups"
         position={[bx, by, bz]}
@@ -1695,9 +1695,9 @@ function Conservatory({
       {!revealed ? <Glint position={[CONS_X, floorY + 1.6, CONS_Z - A + 0.25]} color="#b6cdf0" size={1.1} intensity={0.7} /> : null}
 
       <PettableDog
-        id="after-rain-biscuit"
-        dialogueId="dog.biscuit"
-        dialogueAgainId="dog.biscuit.again"
+        id="after-rain-durk"
+        dialogueId="dog.durk"
+        dialogueAgainId="dog.durk.again"
         position={[CONS_X - 2.3, floorY + 0.02, CONS_Z - 1.0]}
         rotation={0.9}
         behavior="sleep"
@@ -1705,11 +1705,11 @@ function Conservatory({
         registerToCompass={false}
       />
       <PettableDog
-        id="after-rain-comet"
-        name={COMET_NAME}
-        coat="comet"
-        dialogueId="dog.comet"
-        dialogueAgainId="dog.comet.again"
+        id="after-rain-apollo"
+        name={APOLLO_NAME}
+        coat="apollo"
+        dialogueId="dog.apollo"
+        dialogueAgainId="dog.apollo.again"
         position={[CONS_X + 2.1, floorY + 0.02, CONS_Z - 1.4]}
         rotation={-1.0}
         behavior="sleep"
@@ -1789,7 +1789,7 @@ function makePlankTexture() {
   return t
 }
 
-function DawnPier({ rowanSeated, onRowan }: { rowanSeated: boolean; onRowan: () => void }) {
+function DawnPier({ nickSeated, onNick }: { nickSeated: boolean; onNick: () => void }) {
   const mats = useMemo(() => {
     const plank = makePlankTexture()
     return {
@@ -1822,25 +1822,25 @@ function DawnPier({ rowanSeated, onRowan }: { rowanSeated: boolean; onRowan: () 
       <mesh geometry={geo.softBox(0.02)} material={mats.wood} position={[2.0, PIER_Y + 1.0, PIER_Z + 1.8]} scale={[2.0, 0.07, 0.12]} castShadow />
       <MugPair position={[2.0, PIER_Y + 1.035, PIER_Z + 1.8]} rotation={0.3} scale={0.9} />
 
-      {/* the bench he waits on, and Rowan */}
-      <Bench position={[ROWAN_BENCH[0], benchY, ROWAN_BENCH[1]]} rotation={0} color="#4c4038" />
+      {/* the bench he waits on, and Nick */}
+      <Bench position={[NICK_BENCH[0], benchY, NICK_BENCH[1]]} rotation={0} color="#4c4038" />
       <SeatedPerson
         showLegs
-        position={[ROWAN_BENCH[0] - 0.42, benchY + 0.42, ROWAN_BENCH[1] + 0.06]}
+        position={[NICK_BENCH[0] - 0.42, benchY + 0.42, NICK_BENCH[1] + 0.06]}
         rotation={0}
-        turnToward={rowanSeated ? 1 : 0}
-        warmth={rowanSeated ? 1 : 0}
+        turnToward={nickSeated ? 1 : 0}
+        warmth={nickSeated ? 1 : 0}
       />
 
       <Lantern position={[-1.7, PIER_Y, PIER_Z + 1.5]} height={2.5} color="#ffc27a" realLight intensity={15} />
 
       <Interactable
-        id="after-rain-rowan"
+        id="after-rain-nick"
         verb="sit"
-        label="sit beside Rowan"
-        position={[ROWAN_BENCH[0], PIER_Y, ROWAN_BENCH[1]]}
+        label="sit beside Nick"
+        position={[NICK_BENCH[0], PIER_Y, NICK_BENCH[1]]}
         radius={3.2}
-        onInteract={onRowan}
+        onInteract={onNick}
       />
     </>
   )
@@ -2208,8 +2208,8 @@ export function AfterRainScene() {
     [onRelease],
   )
 
-  const onCoffee = useCallback(() => {
-    useGame.getState().startDialogue(getDialogue('afterRain.coffeeCups'))
+  const onDunkin = useCallback(() => {
+    useGame.getState().startDialogue(getDialogue('afterRain.dunkinCups'))
   }, [])
   const onToast = useCallback(() => {
     useGame.getState().startDialogue(getDialogue('afterRain.conservatoryToast'))
@@ -2231,7 +2231,7 @@ export function AfterRainScene() {
     })
   }, [])
 
-  const onRowan = useCallback(() => {
+  const onNick = useCallback(() => {
     const s = useGame.getState()
     if (releasedRef.current.length < UNSENT_DRAFTS.length) {
       s.startDialogue(getDialogue('afterRain.pierNotYet'))
@@ -2242,12 +2242,12 @@ export function AfterRainScene() {
     setReunion('playing')
     runtime.holdControl(REUNION_HOLD, true)
     const by = PIER_Y
-    const seatX = ROWAN_BENCH[0] + 0.42
-    const seatZ = ROWAN_BENCH[1] + 0.08
+    const seatX = NICK_BENCH[0] + 0.42
+    const seatZ = NICK_BENCH[1] + 0.08
     // Over her shoulder, the way the town's hill bench is framed: the boats, then the horizon.
     director.hold({
-      pos: [ROWAN_BENCH[0] - 0.9, by + 2.35, ROWAN_BENCH[1] - 3.6],
-      look: [ROWAN_BENCH[0] - 2.2, by + 0.6, ROWAN_BENCH[1] + 20],
+      pos: [NICK_BENCH[0] - 0.9, by + 2.35, NICK_BENCH[1] - 3.6],
+      look: [NICK_BENCH[0] - 2.2, by + 0.6, NICK_BENCH[1] + 20],
       duration: 1.4,
       fov: 48,
     })
@@ -2264,7 +2264,7 @@ export function AfterRainScene() {
     })
   }, [fx, walk])
 
-  // When the reunion's last line is read: a beat of quiet, then the dissolve into the PEARL lot. Fires once.
+  // When the reunion's last line is read: a beat of quiet, then the dissolve into the JEWEL lot. Fires once.
   useEffect(() => {
     if (reunion !== 'playing') return
     let seen = false
@@ -2361,7 +2361,7 @@ export function AfterRainScene() {
       <Puddles />
       <AfterRainNature />
 
-      <CommuterBench onInspect={onCoffee} />
+      <CommuterBench onInspect={onDunkin} />
       {UNSENT_DRAFTS.map((d) => (
         <DraftNote key={d.id} draft={d} released={released.includes(d.id)} onOpen={openDraft} />
       ))}
@@ -2369,7 +2369,7 @@ export function AfterRainScene() {
       <WillowSwings />
       <Conservatory revealed={frostRevealed} onFrost={onFrost} onToast={onToast} />
       <LanternBridge released={count} />
-      <DawnPier rowanSeated={reunion !== 'idle'} onRowan={onRowan} />
+      <DawnPier nickSeated={reunion !== 'idle'} onNick={onNick} />
       <PaperBoatFleet released={released} fx={fx} />
 
       {whisperSpots.map((w, i) =>

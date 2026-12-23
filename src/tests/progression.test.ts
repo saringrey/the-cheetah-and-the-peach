@@ -25,11 +25,11 @@ describe('progression requirements', () => {
     expect(getMemory('nope')).toBeUndefined()
   })
 
-  it('uses the same keepsake card in both reveals', () => {
+  it('uses the childhood photograph in both keepsake reveals', () => {
     const photograph = getMemory('photograph')
-    expect(photograph?.photo).toBe('/memories/keepsake.png')
-    expect(photograph?.photoAlt).toContain('small cheetah')
-    expect(FINAL_MEDIA.photograph).toBe('/memories/keepsake.png')
+    expect(photograph?.photo).toBe('/memories/cheetahpic.png')
+    expect(photograph?.photoAlt).toContain('Cheetah as a child')
+    expect(FINAL_MEDIA.photograph).toBe('/memories/cheetahpic.png')
     expect(FINAL_MEDIA.photographAlt).toBe(photograph?.photoAlt)
   })
 

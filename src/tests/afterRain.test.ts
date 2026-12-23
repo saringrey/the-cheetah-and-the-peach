@@ -97,7 +97,7 @@ describe('Level 3.5 — The Quiet Hours (afterRain)', () => {
 
     const requiredKeys = [
       'afterRain.start',
-      'afterRain.coffeeCups',
+      'afterRain.dunkinCups',
       'afterRain.swings',
       'afterRain.conservatoryToast',
       'afterRain.pierNotYet',
@@ -127,7 +127,7 @@ describe('Level 3.5 — The Quiet Hours (afterRain)', () => {
       .join('\n')
       .toLowerCase()
 
-    for (const anchor of ['follow the porch light', 'lunch by the pond', 'we were here', 'coffee']) {
+    for (const anchor of ['my little light', 'kiss at lunch', 'forever, i love', 'dunkin']) {
       expect(prose, `missing anchor "${anchor}"`).toContain(anchor)
     }
   })
@@ -180,7 +180,7 @@ describe('AfterRainScene source budget and wiring', () => {
 
   it('registers every interactable and hands off to the parking lot', () => {
     for (const id of [
-      'after-rain-coffee',
+      'after-rain-dunkin',
       'after-rain-draft-19',
       'after-rain-radio',
       'after-rain-swings',
@@ -188,7 +188,7 @@ describe('AfterRainScene source budget and wiring', () => {
       'after-rain-toast',
       'after-rain-frost-glass',
       'after-rain-draft-99',
-      'after-rain-rowan',
+      'after-rain-nick',
     ]) {
       const dynamicDraft = id.startsWith('after-rain-draft-') && scene.includes('`after-rain-${draft.id}`')
       expect(scene.includes(id) || dynamicDraft, `scene is missing ${id}`).toBe(true)

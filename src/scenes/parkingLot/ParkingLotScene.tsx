@@ -40,7 +40,7 @@ import {
   useHollowBundle,
 } from '../../systems/environment/hollowAssets'
 import { Particles } from '../../systems/particles/Particles'
-import { PettableDog, COMET_NAME } from '../../systems/environment/creatures'
+import { PettableDog, APOLLO_NAME } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES } from '../../systems/environment/palettes'
 import { useQualityProfile } from '../../systems/performance/useQualityProfile'
@@ -212,7 +212,7 @@ function inOvergrownZone(x: number, z: number) {
   return Math.abs(x - LOT_X) < 25 && z > -26 && z < 10.6
 }
 
-/** Low creeping turf & clover carpeting concrete right up to the sedan's clear flower halo (outside 0.5m). */
+/** Low creeping turf & clover carpeting concrete right up to the Corolla's clear flower halo (outside 0.5m). */
 function acceptLotShortTurf(x: number, z: number) {
   if (insideCarBody(x, z, 0.55, 0.55)) return false
   if (Math.hypot(x - ANCIENT_OAK_POS[0], z - ANCIENT_OAK_POS[2]) < 1.5) return false
@@ -266,7 +266,7 @@ function acceptLotTallGrass(x: number, z: number) {
   return acceptLotUndergrowth(x, z)
 }
 
-/** Outer woodline & concrete-curb ferns kept off slab centers and clear of sedan & PEARL sightlines. */
+/** Outer woodline & concrete-curb ferns kept off slab centers and clear of Corolla & JEWEL sightlines. */
 function acceptLotFerns(x: number, z: number) {
   if (insideCarBody(x, z, 0.65, 0.65)) return false
   if (Math.hypot(x - CAR_POS[0], z - CAR_POS[2]) < 4.8) return false
@@ -282,7 +282,7 @@ function acceptLotFerns(x: number, z: number) {
   return acceptLotUndergrowth(x, z)
 }
 
-/** Seam-constrained wildflowers erupting out of slab expansion joints, cracks, curbs & sedan shrine halo. */
+/** Seam-constrained wildflowers erupting out of slab expansion joints, cracks, curbs & Corolla shrine halo. */
 function acceptConcreteSeamFlora(x: number, z: number) {
   if (insideCarBody(x, z, 0.58, 0.58)) return false
   if (onDriverDoorPath(x, z)) return false
@@ -295,14 +295,14 @@ function acceptConcreteSeamFlora(x: number, z: number) {
     const seam = slabSeamInfo(x, z)
     const dCar = Math.hypot(x - CAR_POS[0], z - CAR_POS[2])
     const alongCurb = z < -21.2 || z > 8.65 || Math.abs(x) > 20.6
-    // Thickening into a sacred halo around the sedan while keeping open slab faces elsewhere
+    // Thickening into a sacred halo around the Corolla while keeping open slab faces elsewhere
     if (dCar < 4.8) return seam.inSeam || fbm(x * 0.75 + 4, z * 0.75 - 2, 2) > 0.36
     return seam.inSeam || alongCurb
   }
   return acceptLotUndergrowth(x, z)
 }
 
-/** Wild shrubs & brambles hugging curbs, islands & outer woods without hiding concrete slabs or PEARL. */
+/** Wild shrubs & brambles hugging curbs, islands & outer woods without hiding concrete slabs or JEWEL. */
 function acceptLotBrambles(x: number, z: number) {
   if (insideCarBody(x, z, 0.95, 0.95)) return false
   if (Math.hypot(x - CAR_POS[0], z - CAR_POS[2]) < 5.2) return false
@@ -762,12 +762,12 @@ const PUDDLE_FRAG = /* glsl */ `
              + wetSpec( vWorld, n, viewDir, vec3( 10.8, 6.66, 15.2 ), 56.0, 11.0 );
     col += amberCol * sL * ( 0.25 + 0.55 * fres ) * poolCore * 0.75;
 
-    // Subtle fading crimson PEARL sign glint peeking through the vines.
-    vec3 pearlCol = vec3( 0.92, 0.14, 0.20 );
+    // Subtle fading crimson JEWEL sign glint peeking through the vines.
+    vec3 jewelCol = vec3( 0.92, 0.14, 0.20 );
     float jL = wetSpec( vWorld, n, viewDir, vec3( 0.0, 5.17, -24.62 ), 36.0, 18.0 );
-    col += pearlCol * jL * ( 0.28 + 0.55 * fres ) * poolCore * 0.48;
+    col += jewelCol * jL * ( 0.28 + 0.55 * fres ) * poolCore * 0.48;
 
-    // Faint warm dusk taillight & parking reflection near the sedan.
+    // Faint warm dusk taillight & parking reflection near the Corolla.
     float hL = wetSpec( vWorld, n, viewDir, uCarHeadL, 48.0, 6.0 )
              + wetSpec( vWorld, n, viewDir, uCarHeadR, 48.0, 6.0 );
     col += vec3( 1.0, 0.78, 0.52 ) * hL * 0.32 * poolCore;
@@ -1000,7 +1000,7 @@ const FootstepPuddleWakes = memo(function FootstepPuddleWakes({ active }: { acti
   )
 })
 
-/** Driving slanted heavy midnight thunderstorm sheets + PEARL roof canopy rain curtain. */
+/** Driving slanted heavy midnight thunderstorm sheets + JEWEL roof canopy rain curtain. */
 const StormDownpour = memo(function StormDownpour({
   inside,
   gustRef,
@@ -1395,7 +1395,7 @@ const GroundContactShadows = memo(function GroundContactShadows() {
 })
 
 /**
- * Soft dusk-amber lamp pools, faint dying PEARL sign wash, and warm sunset halos
+ * Soft dusk-amber lamp pools, faint dying JEWEL sign wash, and warm sunset halos
  * (zero extra lights).
  */
 const LampAtmosphere = memo(function LampAtmosphere() {
@@ -1528,7 +1528,7 @@ const CAR_CLEARCOAT_FRAG = /* glsl */ `
                 + coatHighlight( vWorld, n, v, vec3( -11.2, 6.66, 1.8 ), 42.0, 14.0 ) * 0.65;
     col += vec3( 1.0, 0.8, 0.52 ) * ( sNear * 0.68 + fres * 0.14 );
 
-    // Subtle crimson PEARL neon edge glint along the rear deck & roof.
+    // Subtle crimson JEWEL neon edge glint along the rear deck & roof.
     float jSpec = coatHighlight( vWorld, n, v, vec3( 0.0, 5.17, -24.62 ), 28.0, 22.0 );
     col += vec3( 1.0, 0.22, 0.3 ) * jSpec * 0.38;
 
@@ -1901,7 +1901,7 @@ const HeroCarAura = memo(function HeroCarAura({
   )
 })
 
-/** Lush overgrown woods framing every verge, ridge behind PEARL, and far roadside. */
+/** Lush overgrown woods framing every verge, ridge behind JEWEL, and far roadside. */
 const PerimeterTreeline = memo(function PerimeterTreeline() {
   const trees = useMemo<TreeSpec[]>(() => {
     const rand = mulberry32(4821)
@@ -2330,7 +2330,7 @@ function attachFoliageWindSway(
 
 /**
  * Massive 15.5m gnarled heritage oak tree bursting out of shattered mossy slabs
- * at [-8.2, 0, -10.2], framing spawn -> white sedan -> ruined PEARL views.
+ * at [-8.2, 0, -10.2], framing spawn -> white Corolla -> ruined JEWEL views.
  */
 const AncientLotColossusTree = memo(function AncientLotColossusTree() {
   const hollowBundle = useHollowBundle()
@@ -2918,7 +2918,7 @@ const DUSK_GODRAY_FRAG = /* glsl */ `
 /**
  * 7 large translucent volumetric Fresnel+noise shader sunbeams slanting diagonally down
  * from [-0.62, 0.20, -0.76] through the giant tree branches and ruined storefront onto
- * the white sedan flower shrine.
+ * the white Corolla flower shrine.
  */
 const DuskSunsetGodRays = memo(function DuskSunsetGodRays({ inside }: { inside: boolean }) {
   const ref = useRef<THREE.InstancedMesh>(null)
@@ -2956,7 +2956,7 @@ const DuskSunsetGodRays = memo(function DuskSunsetGodRays({ inside }: { inside: 
 
   const beams = useMemo(
     () => [
-      // 1-2: Hero shafts bathing the sunken white sedan flower shrine
+      // 1-2: Hero shafts bathing the sunken white Corolla flower shrine
       { anchor: [CAR_POS[0] - 0.55, 0.05, CAR_POS[2] - 0.35] as const, scale: 0.96 },
       { anchor: [CAR_POS[0] + 1.35, 0.1, CAR_POS[2] + 1.6] as const, scale: 1.08 },
       // 3-4: Shafts cutting under & through the giant oak's mossy boughs toward spawn
@@ -3016,13 +3016,13 @@ const DuskSunsetGodRays = memo(function DuskSunsetGodRays({ inside }: { inside: 
 })
 
 /**
- * Recognizable weathered *PEARL* Grocery Store building (`STORE_HEIGHT = 6.8`, `width = 46`):
+ * Recognizable weathered *JEWEL* Grocery Store building (`STORE_HEIGHT = 6.8`, `width = 46`):
  * standing precast concrete & weathered brick masonry (#787a75 / #645952), intact cornice & fascia,
  * projecting portico canopy on concrete columns, wide mullioned display windows with dim aisle
  * shelves inside, central sliding glass vestibule with cart rails & red bollards, clinging English ivy
  * mats (~40-45% coverage), and weathered concrete curb blocks with exposed rusted rebar + river gravel.
  */
-const AbandonedPearlRuin100Yr = memo(function AbandonedPearlRuin100Yr() {
+const AbandonedJewelRuin100Yr = memo(function AbandonedJewelRuin100Yr() {
   const leafAtlas = useMemo(() => getBotanicalLeafAtlas(), [])
   const masonryTex = useMemo(() => makeGroceryMasonryTextures(), [])
   const pebbleTex = useMemo(() => makeRiverPebbleTextures(), [])
@@ -3075,7 +3075,7 @@ const AbandonedPearlRuin100Yr = memo(function AbandonedPearlRuin100Yr() {
       roughness: 0.68,
       metalness: 0.02,
     })
-    attachFoliageWindSway(ivyMat, 0.075, true, 'pearl-store-ivy-v2')
+    attachFoliageWindSway(ivyMat, 0.075, true, 'jewel-store-ivy-v2')
 
     return {
       precast,
@@ -3107,7 +3107,7 @@ const AbandonedPearlRuin100Yr = memo(function AbandonedPearlRuin100Yr() {
   const bayStopXs = useMemo(() => [-10.3, -6.9, 3.3, 6.7, 10.1], [])
 
   // Surface-clinging English ivy mats climbing pilasters, columns, canopy fascia & wing walls (~40-45% coverage)
-  // while keeping windows, aisle shelves, vestibule doors & PEARL sign cleanly readable between vines.
+  // while keeping windows, aisle shelves, vestibule doors & JEWEL sign cleanly readable between vines.
   const ivyPlacements = useMemo(() => {
     const rand = mulberry32(8191)
     const out: { x: number; y: number; z: number; rx: number; ry: number; rz: number; sx: number; sy: number; color: string }[] = []
@@ -3233,7 +3233,7 @@ const AbandonedPearlRuin100Yr = memo(function AbandonedPearlRuin100Yr() {
     return out
   }, [frontWallZ])
 
-  // Flanking wing & rear trees ONLY (|x| >= 19.5 and behind store) so ZERO trees block the PEARL silhouette.
+  // Flanking wing & rear trees ONLY (|x| >= 19.5 and behind store) so ZERO trees block the JEWEL silhouette.
   const wingTrees = useMemo(() => {
     const rand = mulberry32(9341)
     const out: TreeSpec[] = []
@@ -3455,7 +3455,7 @@ const AbandonedPearlRuin100Yr = memo(function AbandonedPearlRuin100Yr() {
         receiveShadow
       />
 
-      {/* Trees flanking ONLY outer building wings (|x| >= 19.5) so PEARL storefront reads unmistakably */}
+      {/* Trees flanking ONLY outer building wings (|x| >= 19.5) so JEWEL storefront reads unmistakably */}
       <TreeField
         trees={wingTrees}
         palette={palette}
@@ -3946,7 +3946,7 @@ function buildSacredBlossomGeometry(): THREE.BufferGeometry {
 }
 
 /**
- * The sunken hero white sedan garlanded as a sacred flower shrine with dense
+ * The sunken hero white 2019 Corolla garlanded as a sacred flower shrine with dense
  * Gaillardia & white daisy blooms erupting out of concrete seams around the car.
  */
 const SacredCarFlowerShrine = memo(function SacredCarFlowerShrine({ inside }: { inside: boolean }) {
@@ -4041,7 +4041,7 @@ const SacredCarFlowerShrine = memo(function SacredCarFlowerShrine({ inside }: { 
     const rBuckets: Array<Array<{ x: number; y: number; z: number; rx: number; ry: number; rz: number; sc: number }>> =
       FLOWER_SWAY_COLORS.map(() => [])
 
-    // 1. 1,850 seam & halo Gaillardia/daisy wildflowers framing the sunken white sedan.
+    // 1. 1,850 seam & halo Gaillardia/daisy wildflowers framing the sunken white 2019 Corolla.
     let pushedGround = 0
     for (let i = 0; i < 5500 && pushedGround < 1850; i++) {
       const ang = rand() * Math.PI * 2
@@ -4177,7 +4177,7 @@ const SacredCarFlowerShrine = memo(function SacredCarFlowerShrine({ inside }: { 
 
   return (
     <group>
-      {/* Warm dusk amber-gold light filtering through leaves onto the white sedan flower shrine */}
+      {/* Warm dusk amber-gold light filtering through leaves onto the white Corolla flower shrine */}
       <object3D ref={targetRef} position={[CAR_POS[0], 0.5, CAR_POS[2]]} />
       <spotLight
         ref={spotRef}
@@ -4290,7 +4290,7 @@ const PARKING_CAN_SPECS = [
 const LOT_POLE_XS = [-33, -11, 11, 33] as const
 
 /**
- * Heavy midnight thunderstorm physics engine for the 2030 PEARL parking lot:
+ * Heavy midnight thunderstorm physics engine for the 2030 JEWEL parking lot:
  * wind squalls, sheet lightning + distant thunder, Verlet overhead utility lines,
  * and 60 FPS rigid-body shopping carts, cones, and storm cans.
  */
@@ -4604,7 +4604,7 @@ function StoreRoofDetails() {
   )
 }
 
-const WitheredPearlSign = memo(function WitheredPearlSign() {
+const WitheredJewelSign = memo(function WitheredJewelSign() {
   const leafAtlas = useMemo(() => getBotanicalLeafAtlas(), [])
   const signVinesRef = useRef<THREE.InstancedMesh>(null)
   const mats = useMemo(() => {
@@ -4619,7 +4619,7 @@ const WitheredPearlSign = memo(function WitheredPearlSign() {
       side: THREE.DoubleSide,
       roughness: 0.72,
     })
-    attachFoliageWindSway(vine, 0.11, true, 'pearl-sign-vines-v1')
+    attachFoliageWindSway(vine, 0.11, true, 'jewel-sign-vines-v1')
     return {
       backing: storybook({ color: '#1a1916', roughness: 0.94, metalness: 0.14, rim: 0.12 }),
       letterChannel: storybook({ color: '#1d211d', roughness: 0.88, metalness: 0.22, rim: 0.22, rimColor: '#8ba468' }),
@@ -4632,7 +4632,7 @@ const WitheredPearlSign = memo(function WitheredPearlSign() {
   const signVines = useMemo(() => {
     const rand = mulberry32(5519)
     const shades = ['#25481d', '#335d25', '#446e2a', '#537b2f', '#1d3915']
-    // 38 English ivy runners framing the top fascia, side ends & bottom rail so PEARL reads clearly
+    // 38 English ivy runners framing the top fascia, side ends & bottom rail so JEWEL reads clearly
     return Array.from({ length: 38 }, (_, i) => {
       const edgeBand = i < 18
       return {
@@ -4699,7 +4699,7 @@ const WitheredPearlSign = memo(function WitheredPearlSign() {
           </group>
         )
       })}
-      {/* Trailing English ivy runners framing the legible PEARL sign letters */}
+      {/* Trailing English ivy runners framing the legible JEWEL sign letters */}
       <instancedMesh
         ref={signVinesRef}
         args={[undefined, undefined, signVines.length]}
@@ -5542,7 +5542,7 @@ export function ParkingLotScene() {
   }, [syncApproachMix])
 
   // The radio sounds like a decaying music box: across the overgrown lot it
-  // drifts softly through leaves, opening up as she approaches the sunken sedan.
+  // drifts softly through leaves, opening up as she approaches the sunken Corolla.
   useFrame(() => {
     const fade = introFade.current
     if (fade.active && !fade.done) {
@@ -6027,8 +6027,8 @@ export function ParkingLotScene() {
         seed={743}
       />
 
-      <WitheredPearlSign />
-      <AbandonedPearlRuin100Yr />
+      <WitheredJewelSign />
+      <AbandonedJewelRuin100Yr />
       <StoreRoofDetails />
 
       <PlantedIsland position={[-15.7, 0, -1.5]} rotation={0.04} />
@@ -6037,8 +6037,8 @@ export function ParkingLotScene() {
       <OvergrownPropsMossAndVines />
       <ParkedVehicle position={[-19.1, 0, -20]} rotation={0.05} color="#2b3828" />
       <ParkedVehicle position={[19.2, 0, -9.2]} rotation={-0.08} color="#3a342a" size="compact" />
-      <PettableDog id="biscuit-lot" dialogueId="dog.biscuit" dialogueAgainId="dog.biscuit.again" position={[11.2, 0, -15.8]} rotation={1.35} behavior="sleep" seed={79} />
-      <PettableDog id="comet-lot" name={COMET_NAME} coat="comet" registerToCompass={false} dialogueId="dog.comet" dialogueAgainId="dog.comet.again" position={[-12.6, 0, -18.4]} rotation={-0.6} behavior="sleep" seed={80} />
+      <PettableDog id="durk-lot" dialogueId="dog.durk" dialogueAgainId="dog.durk.again" position={[11.2, 0, -15.8]} rotation={1.35} behavior="sleep" seed={79} />
+      <PettableDog id="apollo-lot" name={APOLLO_NAME} coat="apollo" registerToCompass={false} dialogueId="dog.apollo" dialogueAgainId="dog.apollo.again" position={[-12.6, 0, -18.4]} rotation={-0.6} behavior="sleep" seed={80} />
 
       <Streetlight position={[-12.2, 0, 1.8]} color={PARKING_LOT.lampColor} on realLight intensity={14} flicker={false} />
       <Streetlight position={[6.8, 0, -7]} color={PARKING_LOT.lampColor} on realLight intensity={16} flicker={false} />

@@ -4,7 +4,7 @@ import OSLog
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logger = Logger(
-        subsystem: "com.saringrey.cheetahandpeach",
+        subsystem: "com.grey.cheetahandpeach",
         category: "lifecycle"
     )
     private var gameWindowController: GameWindowController?

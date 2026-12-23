@@ -440,12 +440,12 @@ export function TitleMenu() {
       <MenuSnowfall reduced={reduced} />
       <div className="title-screen__frost-vignette" aria-hidden="true" />
       <div className="title-screen__block">
-        <p className="title-greeting">
+        <p className="title-birthday">
           <span className="title-ornament" aria-hidden="true">
             <span className="title-ornament__line title-ornament__line--left" />
             <span className="title-ornament__star">✦</span>
           </span>
-          <span className="title-greeting__text">A snowy little walk home</span>
+          <span className="title-birthday__text">Merry Christmas Mari. My little light.</span>
           <span className="title-ornament" aria-hidden="true">
             <span className="title-ornament__star">✦</span>
             <span className="title-ornament__line title-ornament__line--right" />

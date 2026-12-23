@@ -27,6 +27,8 @@ from the exact same compiled files as the saved web release.
 ## Commands
 
 ```bash
+cd the-cheetah-and-the-peach
+
 # Build, sign, launch, require Metal + a rendered capture, then prove cleanup.
 ./script/build_and_run.sh --verify
 

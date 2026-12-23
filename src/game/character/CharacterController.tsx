@@ -2,7 +2,7 @@ import { useRef, useEffect } from 'react'
 import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Girl, strideRate, type PoseState } from './Girl'
-import { Rowan } from './Rowan'
+import { Nick } from './Nick'
 import { runtime } from '../../store/runtime'
 import { frameInput } from '../input/frame'
 import { useGame } from '../../store/gameStore'
@@ -27,8 +27,8 @@ export interface SpawnConfig {
 
 interface Props {
   spawn: SpawnConfig
-  /** Playable character model — defaults to Wren (`'girl'`), `'rowan'` for Storm Road. */
-  avatar?: 'girl' | 'rowan'
+  /** Playable character model — defaults to Maggi (`'girl'`), `'nick'` for Storm Road. */
+  avatar?: 'girl' | 'nick'
   /** Surface the player walks on for footstep sound selection. */
   surface?: 'grass' | 'wood' | 'stone' | 'gravel' | 'asphalt' | 'water' | 'snow'
   /** Forced pose, e.g. while sitting on a bench or riding the raft. */
@@ -214,7 +214,7 @@ export function CharacterController({
       : 1
     // Emotional weight & headwind drag — only active when storm fields are engaged.
     const stormDrag =
-      avatar === 'rowan' && (runtime.stormDecay > 0 || runtime.headwind > 0)
+      avatar === 'nick' && (runtime.stormDecay > 0 || runtime.headwind > 0)
         ? Math.max(0.62, 1 - clamp01(runtime.stormDecay) * 0.16 - clamp01(runtime.headwind) * 0.22)
         : 1
     const wishing = wishX !== 0 || wishZ !== 0
@@ -364,8 +364,8 @@ export function CharacterController({
 
   return (
     <group ref={group}>
-      {avatar === 'rowan' ? (
-        <Rowan speedRef={speedRef} poseRef={poseRef} />
+      {avatar === 'nick' ? (
+        <Nick speedRef={speedRef} poseRef={poseRef} />
       ) : (
         <Girl speedRef={speedRef} poseRef={poseRef} />
       )}

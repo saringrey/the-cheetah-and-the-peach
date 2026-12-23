@@ -30,27 +30,27 @@ export const SKETCHBOOK_MANIFEST = '/sketchbook/manifest.json'
 
 export const DEFAULT_SKETCHBOOK_PAGES: readonly SketchbookImagePage[] = [
   {
-    id: 'mountain-study',
+    id: 'graphite-study',
     kind: 'image',
     src: '/sketchbook/sketch1.png',
-    alt: 'A pencil-style drawing on lined paper of a mountain ridge above a still lake.',
-    title: 'Mountain study',
+    alt: 'A dense graphite drawing on lined paper of two dark-haired figures leaning toward one another.',
+    title: 'Graphite study',
     caption: '',
   },
   {
-    id: 'garden-mantis',
+    id: 'maggi-mantis',
     kind: 'image',
     src: '/sketchbook/sketch2.png',
-    alt: 'A lined-paper drawing of a long-limbed garden mantis standing on a leaf.',
-    title: 'Garden mantis',
+    alt: 'A lined-paper drawing of Maggi Mantis, a long-limbed mantis with “LOVE YOU” curled into its antennae.',
+    title: 'Maggi Mantis',
     caption: '',
   },
   {
-    id: 'two-mugs',
+    id: 'side-by-side',
     kind: 'image',
     src: '/sketchbook/sketch3.png',
-    alt: 'A lined-paper drawing of two steaming mugs side by side on a windowsill.',
-    title: 'Two mugs',
+    alt: 'A lined-paper drawing of two smiling, big-eyed figures holding hands, surrounded by small love doodles.',
+    title: 'Side by side',
     caption: '',
   },
 ] as const

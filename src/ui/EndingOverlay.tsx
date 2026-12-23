@@ -8,9 +8,9 @@ import { audio } from '../systems/audio/audio'
 /**
  * The final message.
  *
- * On the Rainy Overlook (`stormRoad`), reveals Rowan's closing stanzas.
- * In the PEARL parking lot, softly settles from dusk into a single calm
- * romantic keepsake photograph of Rowan and Wren together — with zero explosion.
+ * On the Rainy Overlook (`stormRoad`), reveals Nick's closing stanzas.
+ * In the JEWEL parking lot, softly settles from dusk into a single calm
+ * romantic keepsake photograph of Nick and Mari together — with zero explosion.
  */
 export function EndingOverlay() {
   const active = useGame((s) => s.endingActive)
@@ -100,7 +100,7 @@ export function EndingOverlay() {
     }
   }, [active, isStormEnding, markEndingComplete, sceneEpoch])
 
-  // Always keep whiteLoveLight disabled on PEARL ending entry, exit, and unmount.
+  // Always keep whiteLoveLight disabled on JEWEL ending entry, exit, and unmount.
   useEffect(() => {
     runtime.whiteLoveLight = 0
     return () => {
@@ -119,7 +119,7 @@ export function EndingOverlay() {
         aria-label="The Rainy Overlook"
       >
         <div className="ending__stack ending__stack--storm">
-          <div className="ending__eyebrow">HARBOR PARK. TOTAL DARKNESS.</div>
+          <div className="ending__eyebrow">LIBERTY PARK. TOTAL FUCKING DARKNESS.</div>
           {STORM_ENDING_GROUPS.slice(0, visibleGroups).map((group, i) => (
             <div className="ending__group" key={i}>
               {group.lines.map((line, j) => (
@@ -206,7 +206,7 @@ export function EndingOverlay() {
       className="ending ending--together"
       role="dialog"
       aria-modal="true"
-      aria-label="Rowan and Wren together"
+      aria-label="Nick and Mari together"
     >
       <div className="ending__together-wrap">
         {FINAL_MEDIA.togetherPhotograph && photoOk ? (

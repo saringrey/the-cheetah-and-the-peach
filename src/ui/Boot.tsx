@@ -6,7 +6,7 @@ import { nextSweetLoadingMessage } from '../content/gameContent'
 const BOOT_MIN_HOLD_MS = 2400
 
 /**
- * Plain black with a short line from Wren or Rowan until the woods have
+ * Plain black with a tender message from Mari & Nick until the woods have
  * grown and been drawn once. The menu then lights itself out of the dark, so
  * there is never a half-ready picture to see.
  */

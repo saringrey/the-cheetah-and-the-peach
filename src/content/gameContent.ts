@@ -28,8 +28,8 @@ export const CHAPTER_TITLES: Record<ChapterId, { title: string; subtitle?: strin
   title: { title: 'The Cheetah & The Peach' },
   cabin: { title: 'The Cabin', subtitle: 'quiet shelter from the storm' },
   cottage: { title: 'The Morning', subtitle: 'autumn outside the cabin' },
-  town: { title: 'Alder Park', subtitle: 'every path, and the big hill above it' },
-  stormRoad: { title: 'HARBOR PARK.', subtitle: 'TOTAL DARKNESS.' },
+  town: { title: 'Ty Warner Park', subtitle: 'every path, and the big hill above it' },
+  stormRoad: { title: 'LIBERTY PARK.', subtitle: 'TOTAL FUCKING DARKNESS.' },
   afterRain: { title: 'The Quiet Hours', subtitle: '4:12 a.m., after the storm' },
   signalDecay: { title: 'Signal Decay', subtitle: '486 hours · holding the memory together' },
   forest: { title: 'The Memory Forest', subtitle: 'what we kept' },
@@ -41,13 +41,13 @@ export const CHAPTER_TITLES: Record<ChapterId, { title: string; subtitle?: strin
 }
 
 /** The single line that opens the game, over black, before she wakes. */
-export const OPENING_LINE = 'When the weather turns, quiet places still remember the way home.'
+export const OPENING_LINE = 'When the middle of life grows strained and uncertain, quiet places still remember how to hold her.'
 
 /** The first level: home out of the storm, and cinnamon toast. */
 export const CABIN_LINES = {
   home: 'Out of the storm, at least for tonight. Let the noise stay outside.',
-  hungry: 'Everything else can wait a minute. Make something warm — cinnamon toast.',
-  toasting: 'The small rituals still hold.',
+  hungry: 'Everything strained can wait a minute. Make something warm — cinnamon toast.',
+  toasting: 'Even when the days feel uncertain, the small rituals still hold.',
   ready: 'Warm and golden. Enough for tonight.',
   carry: 'Over by the fire, before the quiet slips away.',
   first: 'Butter, sugar, cinnamon. One simple thing that still tastes steady.',
@@ -55,10 +55,10 @@ export const CABIN_LINES = {
 }
 
 /** Held on the black card between every chapter. */
-export const INTERSTITIAL_LINE = 'Exactly as you are'
+export const INTERSTITIAL_LINE = 'Just how you are'
 
-/** Stark fade-to-black card shown when entering or leaving Rowan's Harbor Park level. */
-export const HARBOR_PARK_INTERSTITIAL = 'HARBOR PARK. TOTAL DARKNESS.'
+/** Stark fade-to-black card shown when entering or leaving Nick's Liberty Park level. */
+export const LIBERTY_PARK_INTERSTITIAL = 'LIBERTY PARK. TOTAL FUCKING DARKNESS.'
 
 export interface SweetLoadingMessage {
   from: string
@@ -66,20 +66,62 @@ export interface SweetLoadingMessage {
 }
 
 export const SWEET_LOADING_MESSAGES: SweetLoadingMessage[] = [
-  { from: 'Wren', text: 'the kettle is on. take your boots off first.' },
-  { from: 'Rowan', text: 'follow the porch light' },
-  { from: 'Wren', text: 'tell me how it works again' },
-  { from: 'Wren', text: 'you make this place feel like magic.' },
-  { from: 'Wren', text: 'lunch by the pond?' },
-  { from: 'Rowan', text: 'exactly as you are. muddy boots and all.' },
-  { from: 'Rowan', text: 'only a few steps behind, cheetah.' },
-  { from: 'Rowan', text: 'i saved you the window seat.' },
-  { from: 'Wren', text: 'we walked around Harbor Park until the streetlights came on' },
-  { from: 'Rowan', text: 'still thinking about that first night in the Pearl parking lot' },
-  { from: 'Wren', text: 'the quiet places are the best ones' },
-  { from: 'Rowan', text: 'there is a good bench at the top of Alder Hill' },
-  { from: 'Wren', text: 'you still look back to check i am keeping up' },
-  { from: 'Rowan', text: 'two mugs cooling on the dash, rain on the windshield' },
+  {
+    from: 'Mari',
+    text: 'oh my, angel angel angel. you take care of me and i will always take care of you',
+  },
+  {
+    from: 'Nick',
+    text: 'my little light',
+  },
+  {
+    from: 'Mari',
+    text: 'your brain is so fascinating',
+  },
+  {
+    from: 'Mari',
+    text: 'you are so fucking magical.',
+  },
+  {
+    from: 'Mari',
+    text: 'kiss at lunch?',
+  },
+  {
+    from: 'Nick',
+    text: 'just how you are. imperfections and all.',
+  },
+  {
+    from: 'Nick',
+    text: 'always right behind you, cheetah.',
+  },
+  {
+    from: 'Nick',
+    text: 'just how you are. every piece of you.',
+  },
+  {
+    from: 'Mari',
+    text: 'walking around Liberty Park until the streetlights came on and neither of us wanted to go inside',
+  },
+  {
+    from: 'Nick',
+    text: 'still thinking about that first night in the Westmont Jewel parking lot, waiting just to hear your laugh',
+  },
+  {
+    from: 'Mari',
+    text: 'you make the quietest places feel safe enough to breathe again',
+  },
+  {
+    from: 'Nick',
+    text: 'from the big hill at Ty Warner down every quiet sidewalk in Liberty Park, my hand is still right there',
+  },
+  {
+    from: 'Mari',
+    text: 'no matter how dark the road gets, you still look back to make sure i’m okay',
+  },
+  {
+    from: 'Nick',
+    text: 'two mugs cooling on the dash, rain on the windshield, our little world inside your car',
+  },
 ]
 
 let sweetMessageIndex = 0
@@ -118,7 +160,7 @@ export const PROMPTS = {
 export const GENTLE_NUDGES = {
   cabin: 'The bread is on the kitchen counter.',
   cottage: 'The cabin door is open to the autumn woods.',
-  town: 'Explore Alder Park, or climb the big hill.',
+  town: 'Explore Ty Warner Park, or climb the big hill.',
   stormRoad: 'Keep walking down the wet road through the fog.',
   afterRain: 'Three folded notes are glimmering along the water’s edge.',
   signalDecay: 'Three sectors of the memory are still corrupted: the vortex, the pad, the archive.',

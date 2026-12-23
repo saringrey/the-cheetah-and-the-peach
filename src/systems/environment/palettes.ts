@@ -143,7 +143,7 @@ export const PALETTES: Record<ChapterId, Palette> = {
     contrast: 0.18,
   },
 
-  // Alder Park in dim golden-hour autumn: burnished gold skies, low SE sunset
+  // Ty Warner Park in dim golden-hour autumn: burnished gold skies, low SE sunset
   // rays, warm park lanterns, golden-olive lawns, and the big hill in evening glow.
   town: {
     skyHorizon: '#e89c36',
@@ -173,8 +173,8 @@ export const PALETTES: Record<ChapterId, Palette> = {
     contrast: 0.2,
   },
 
-  // Level 3: Elmsworth / Fernley in the dark storm — pitch-black oppressive night,
-  // swallowing fog, wet black asphalt, cold spotlight pools, and isolation.
+  // Level 3: Lombard / Glen Ellyn in the dark storm — pitch-black oppressive night,
+  // swallowing fog, wet black asphalt, cold spotlight pools, and numb isolation.
   stormRoad: {
     skyHorizon: '#080c14',
     skyZenith: '#010206',
@@ -386,7 +386,7 @@ export const PALETTES: Record<ChapterId, Palette> = {
   },
 
   // Eerie, luminous dusk sunset: molten coral-amber horizon, rose-violet twilight
-  // zenith, mossy green takeover, and low sunset rays across the white sedan.
+  // zenith, mossy green takeover, and low sunset rays across the white Corolla.
   parkingLot: {
     skyHorizon: '#df6838',
     skyZenith: '#181e36',

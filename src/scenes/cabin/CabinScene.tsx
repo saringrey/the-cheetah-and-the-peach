@@ -64,7 +64,7 @@ function emitHandsHud(step: 'slice' | 'butter' | 'sugar' | null, left = 0, right
 /**
  * The first level, part two: in from the storm, and cinnamon toast for one.
  * She explores the candle-lit cabin, slices/toasts/butters/sugars in first-person
- * hands view, eats by the fire, and fades straight to Alder Park.
+ * hands view, eats by the fire, and fades straight to Ty Warner Park.
  */
 export function CabinScene() {
   const { scene } = useThree()
@@ -197,7 +197,7 @@ export function CabinScene() {
     runtime.holdControl(HOLD, true)
     runtime.puppet = { path: [], facing: Math.PI, pace: 1, arrived: false }
     // Early world cue ~4.5s after cabin start.
-    later(() => useGame.getState().showWhisper('still... only a few steps behind', 'love'), 4500)
+    later(() => useGame.getState().showWhisper('still... always right behind you <3', 'love'), 4500)
     const pending = timers.current
     return () => {
       pending.forEach((id) => window.clearTimeout(id))
@@ -347,7 +347,7 @@ export function CabinScene() {
         new CustomEvent('cheetah:inspect-photo', {
           detail: {
             src: '/memories/table-drawing.png',
-            caption: '"Tomorrow might be a softer day"',
+            caption: '"Maybe tomorrow will be kinder to me"',
           },
         }),
       )
@@ -529,7 +529,7 @@ export function CabinScene() {
       <CabinRoom open={door} bookPickedUp={bookPickedUp} />
       <primitive object={toast.root} />
 
-      {/* Book held neatly between Wren's mittens when picked up from the bookshelf */}
+      {/* Book held neatly between Maggi's mittens when picked up from the bookshelf */}
       <group ref={heldBookRef} visible={false}>
         <mesh geometry={geo.box()} material={bookMats.cover} scale={[0.17, 0.23, 0.036]} castShadow />
         <mesh geometry={geo.box()} material={bookMats.pages} position={[0.002, 0, -0.002]} scale={[0.158, 0.218, 0.028]} />

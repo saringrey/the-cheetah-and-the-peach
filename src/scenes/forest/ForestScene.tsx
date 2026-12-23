@@ -20,7 +20,7 @@ import {
 } from '../../systems/environment/nature'
 import { Bench, Lantern, MugPair, PeachObject, CheetahFigure } from '../../systems/environment/props'
 import { Particles } from '../../systems/particles/Particles'
-import { Birds, Butterflies, FireflyMoths, Deer, PettableDog, COMET_NAME, Watcher } from '../../systems/environment/creatures'
+import { Birds, Butterflies, FireflyMoths, Deer, PettableDog, APOLLO_NAME, Watcher } from '../../systems/environment/creatures'
 import { Interactable } from '../../game/interactions/interactions'
 import { PALETTES } from '../../systems/environment/palettes'
 import { mulberry32, fbm, distToPath, } from '../../utils/math'
@@ -490,8 +490,8 @@ export function ForestScene() {
       />
 
       <LightShafts positions={shafts} color="#d6e6ff" opacity={0.11} />
-      <PettableDog id="biscuit-forest" dialogueId="dog.biscuit" dialogueAgainId="dog.biscuit.again" position={[9, forestHeight(9, 9.5), 9.5]} behavior="fireflies" roamRadius={1.35} seed={37} groundHeight={forestHeight} />
-      <PettableDog id="comet-forest" name={COMET_NAME} coat="comet" registerToCompass={false} dialogueId="dog.comet" dialogueAgainId="dog.comet.again" position={[-19.5, forestHeight(-19.5, 6.4), 6.4]} behavior="fireflies" roamRadius={1.5} seed={38} groundHeight={forestHeight} />
+      <PettableDog id="durk-forest" dialogueId="dog.durk" dialogueAgainId="dog.durk.again" position={[9, forestHeight(9, 9.5), 9.5]} behavior="fireflies" roamRadius={1.35} seed={37} groundHeight={forestHeight} />
+      <PettableDog id="apollo-forest" name={APOLLO_NAME} coat="apollo" registerToCompass={false} dialogueId="dog.apollo" dialogueAgainId="dog.apollo.again" position={[-19.5, forestHeight(-19.5, 6.4), 6.4]} behavior="fireflies" roamRadius={1.5} seed={38} groundHeight={forestHeight} />
       {/* Bioluminescent spores rising softly around the Mother Tree and hidden clearing */}
       <Particles kind="ember" count={32} center={[6, forestHeight(6, 1) + 0.6, 1]} size={[18, 5.5, 18]} color="#8fe8dc" scale={0.036} opacity={0.82} seed={99} />
       <Particles kind="ember" count={22} center={[28, forestHeight(28, -17) + 0.5, -17]} size={[12, 4.5, 12]} color="#ffd58c" scale={0.034} opacity={0.8} seed={101} />

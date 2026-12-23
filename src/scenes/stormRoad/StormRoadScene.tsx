@@ -66,7 +66,7 @@ const CREEK_WATER_Y = -1.65
 const OVERLOOK_Y = 2.6
 
 /**
- * Winding Elmsworth street spine running south (+Z) -> north (-Z),
+ * Winding Lombard street spine running south (+Z) -> north (-Z),
  * from the edge of the autumn park down to the Rainy Overlook.
  */
 export const STORM_ROAD: [number, number][] = [
@@ -391,8 +391,8 @@ function stormTint(x: number, z: number): THREE.Color | null {
 }
 
 /** Landmark coordinates shared across beats, objectives, debug warps, and scene dressing. */
-const ELMSWORTH_SIGN_Z = 62
-const ELMSWORTH_SIGN_X = roadCenterX(ELMSWORTH_SIGN_Z) - 5.0
+const LOMBARD_SIGN_Z = 62
+const LOMBARD_SIGN_X = roadCenterX(LOMBARD_SIGN_Z) - 5.0
 const CULDESAC_PORCH_INTERACT_POS: [number, number, number] = [
   -48.0,
   stormHeight(-48.0, 77.2),
@@ -432,58 +432,58 @@ const TURNOFF_CHARM_POS: [number, number, number] = [
   -39.2,
 ]
 const BRIDGE_INTERACT_POS: [number, number, number] = [0.8, stormHeight(0.8, -4.4), -4.4]
-const FAR_BANK_WREN_POS: [number, number, number] = [-1.2, stormHeight(-1.2, -16.2), -16.2]
+const FAR_BANK_MARI_POS: [number, number, number] = [-1.2, stormHeight(-1.2, -16.2), -16.2]
 const OVERLOOK_RAIL_POS: [number, number, number] = [0, OVERLOOK_Y, -99.0]
 
-interface HarborReminderDef {
-  id: 'elmsworthSign' | 'culdesac' | 'lunchBench' | 'footprints' | 'alley' | 'blockedTurnoff' | 'bridge'
+interface LibertyReminderDef {
+  id: 'lombardSign' | 'culdesac' | 'lunchBench' | 'footprints' | 'alley' | 'blockedTurnoff' | 'bridge'
   pos: [number, number, number]
   label: string
   whisper: string
 }
 
-const HARBOR_REMINDERS: HarborReminderDef[] = [
+const LIBERTY_REMINDERS: LibertyReminderDef[] = [
   {
-    id: 'elmsworthSign',
-    pos: [ELMSWORTH_SIGN_X + 1.6, stormHeight(ELMSWORTH_SIGN_X + 1.6, ELMSWORTH_SIGN_Z), ELMSWORTH_SIGN_Z],
-    label: 'the Harbor Park street sign',
-    whisper: 'only a few steps behind',
+    id: 'lombardSign',
+    pos: [LOMBARD_SIGN_X + 1.6, stormHeight(LOMBARD_SIGN_X + 1.6, LOMBARD_SIGN_Z), LOMBARD_SIGN_Z],
+    label: 'the Liberty Park street sign',
+    whisper: 'always right behind you',
   },
   {
     id: 'culdesac',
     pos: CULDESAC_PORCH_INTERACT_POS,
     label: 'the cul-de-sac porch & mailbox',
-    whisper: 'follow the porch light',
+    whisper: 'my little light',
   },
   {
     id: 'lunchBench',
     pos: LUNCH_BENCH_INTERACT_POS,
     label: 'the wet bench & damp note',
-    whisper: 'lunch by the pond?',
+    whisper: 'kiss at lunch?',
   },
   {
     id: 'footprints',
     pos: [FOOTPRINTS_INTERACT_X, stormHeight(FOOTPRINTS_INTERACT_X, FOOTPRINTS_INTERACT_Z), FOOTPRINTS_INTERACT_Z],
     label: 'the cold bus shelter & cracked phone',
-    whisper: 'tell me how it works again',
+    whisper: 'your brain is so fascinating',
   },
   {
     id: 'alley',
     pos: ALLEY_INTERACT_POS,
     label: 'the dark alley corner',
-    whisper: 'stay a little longer...',
+    whisper: 'oh my, angel angel angel...',
   },
   {
     id: 'blockedTurnoff',
     pos: BLOCKED_TURNOFF_INTERACT_POS,
     label: 'the floodlit wayside cross',
-    whisper: 'exactly as you are.',
+    whisper: 'just how you are.',
   },
   {
     id: 'bridge',
     pos: BRIDGE_INTERACT_POS,
     label: 'the washed-out creek footbridge',
-    whisper: 'you make this place feel like magic.',
+    whisper: 'you are so fucking magical.',
   },
 ]
 
@@ -663,7 +663,7 @@ const StormRain = memo(function StormRain({
     prevPlayer.current.z = pz
     prevPlayer.current.init = true
 
-    // Ease driving storm into quiet cold drizzle as Rowan reaches the Rainy Overlook.
+    // Ease driving storm into quiet cold drizzle as Nick reaches the Rainy Overlook.
     const overlookCalm = smoothstep((-87 - pz) / 8)
     const stormIntensity = lerp(1, 0.38, overlookCalm)
     const gust = runtime.headwind * (1 - overlookCalm * 0.85)
@@ -805,7 +805,7 @@ const DECAY_MIST_FRAG = /* glsl */ `
   }
 `
 
-/** Low road-hugging mist veil that thickens smoothly as Rowan's emotional decay climbs. */
+/** Low road-hugging mist veil that thickens smoothly as Nick's emotional decay climbs. */
 const DecayMistLayer = memo(function DecayMistLayer() {
   const ref = useRef<THREE.InstancedMesh>(null)
   const items = useMemo(() => {
@@ -896,15 +896,15 @@ const DecayMistLayer = memo(function DecayMistLayer() {
 })
 
 const WHISPER_MILESTONES: Array<{ z: number; text: string; kind: 'love' | 'murmur' }> = [
-  { z: 72, text: STORM_WHISPERS[0] ?? '…that is not what I meant…', kind: 'murmur' },
-  { z: 52, text: STORM_WHISPERS[2] ?? '…how did we get so far apart…', kind: 'love' },
-  { z: 22, text: STORM_WHISPERS[3] ?? '…keep walking… just keep walking…', kind: 'murmur' },
-  { z: -20, text: STORM_WHISPERS[1] ?? '…is anyone out there…', kind: 'murmur' },
-  { z: -56, text: STORM_WHISPERS[7] ?? '…Wren… exactly as you are…', kind: 'love' },
+  { z: 72, text: STORM_WHISPERS[0] ?? '…you think I’m messaging someone else…', kind: 'murmur' },
+  { z: 52, text: STORM_WHISPERS[2] ?? '…how do I help her when I’m breaking too…', kind: 'love' },
+  { z: 22, text: STORM_WHISPERS[3] ?? '…just numb it… make it stop…', kind: 'murmur' },
+  { z: -20, text: STORM_WHISPERS[1] ?? '…please, God, just give me a sign…', kind: 'murmur' },
+  { z: -56, text: STORM_WHISPERS[7] ?? '…Mari… just how you are…', kind: 'love' },
 ]
 
 /**
- * Live emotional decay, exhaustion waves, headwind gust,
+ * Live emotional decay, chemical numbness dissociation waves, headwind gust,
  * compass glitch, cut-off whisper, and distant lightning controller.
  */
 function StormAtmosphereDriver({
@@ -912,13 +912,13 @@ function StormAtmosphereDriver({
   overlookStageRef,
   lightningPulseRef,
   lightningLevelRef,
-  wearinessSpikeRef,
+  numbnessSpikeRef,
 }: {
   completedBeatsRef: React.MutableRefObject<number>
   overlookStageRef: React.MutableRefObject<'idle' | 'dialogue' | 'pullback'>
   lightningPulseRef: React.MutableRefObject<number>
   lightningLevelRef: React.MutableRefObject<number>
-  wearinessSpikeRef: React.MutableRefObject<number>
+  numbnessSpikeRef: React.MutableRefObject<number>
 }) {
   const flashLight = useRef<THREE.DirectionalLight>(null)
   const flashTarget = useRef<THREE.Object3D>(null)
@@ -953,19 +953,19 @@ function StormAtmosphereDriver({
     if (overlookStageRef.current !== 'idle') targetDecay = 1
     runtime.stormDecay = damp(runtime.stormDecay, targetDecay, 1.8, dt)
 
-    // Weariness wave: peaks after Beat 2 & along Fernley straightaway.
-    wearinessSpikeRef.current = Math.max(0, wearinessSpikeRef.current - dt * 0.085)
-    const waveWeary = (Math.sin(t * 0.55) * 0.5 + 0.5) * 0.22 * smoothstep((34 - pz) / 70)
-    const targetWeary = clamp01(Math.max(wearinessSpikeRef.current * 0.92, waveWeary + targetDecay * 0.18) * (1 - overlookCalm * 0.5))
-    runtime.weariness = damp(runtime.weariness, gs.settings.reduceMotion ? 0 : targetWeary, 2.2, dt)
+    // Chemical numbness & sobbing dissociation wave: peaks after Beat 2 & along Glen Ellyn straightaway.
+    numbnessSpikeRef.current = Math.max(0, numbnessSpikeRef.current - dt * 0.085)
+    const waveNumb = (Math.sin(t * 0.55) * 0.5 + 0.5) * 0.22 * smoothstep((34 - pz) / 70)
+    const targetNumb = clamp01(Math.max(numbnessSpikeRef.current * 0.92, waveNumb + targetDecay * 0.18) * (1 - overlookCalm * 0.5))
+    runtime.numbness = damp(runtime.numbness, gs.settings.reduceMotion ? 0 : targetNumb, 2.2, dt)
 
     heartbeatCooldown.current = Math.max(0, heartbeatCooldown.current - dt)
-    if (runtime.weariness > 0.56 && heartbeatCooldown.current <= 0 && !gs.dialogue && gs.phase === 'playing') {
+    if (runtime.numbness > 0.56 && heartbeatCooldown.current <= 0 && !gs.dialogue && gs.phase === 'playing') {
       heartbeatCooldown.current = 1.45
       audio.cue('heartbeat')
     }
 
-    // Periodic headwind gusts pushing against Rowan's pace, easing to quiet drizzle at the overlook.
+    // Periodic headwind gusts pushing against Nick's pace, easing to quiet drizzle at the overlook.
     const gustSwell = Math.pow(0.5 + 0.5 * Math.sin(t * 0.44 + Math.sin(t * 0.17) * 1.3), 2.4)
     const gustWave = Math.max(0, Math.sin(t * 0.21 + 0.8))
     const rawWind = clamp01((0.16 + gustSwell * 0.56 + gustWave * 0.28) * (1 - overlookCalm * 0.88))
@@ -1013,7 +1013,7 @@ function StormAtmosphereDriver({
       flashTarget.current.updateMatrixWorld()
     }
 
-    // Fractured compass interference rises down Elmsworth + spikes subtly on lightning/gusts.
+    // Fractured compass interference rises down Lombard + spikes subtly on lightning/gusts.
     const glitchBase = smoothstep((72 - pz) / 145) * 0.94
     const targetGlitch = clamp01(glitchBase + flash * 0.22 + runtime.headwind * 0.08)
     runtime.compassGlitch = damp(runtime.compassGlitch, targetGlitch, 2.5, dt)
@@ -1676,7 +1676,7 @@ const WetRoadSurface = memo(function WetRoadSurface() {
 })
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Beat 1 — Wet Green ELMSWORTH Municipal Street Sign & Splitting Footprints
+ * Beat 1 — Wet Green LOMBARD Municipal Street Sign & Splitting Footprints
  * ──────────────────────────────────────────────────────────────────────────── */
 
 function createStreetBladeTexture(label: string, fontPx = 62) {
@@ -1712,13 +1712,13 @@ function createStreetBladeTexture(label: string, fontPx = 62) {
   return tex
 }
 
-/** Weathered dark brick & green monument sign greeting Rowan at the Harbor Park entrance. */
-const HarborParkEntrySign = memo(function HarborParkEntrySign({
+/** Weathered dark brick & green monument sign greeting Nick at the Liberty Park entrance. */
+const LibertyParkEntrySign = memo(function LibertyParkEntrySign({
   position,
 }: {
   position: [number, number, number]
 }) {
-  const tex = useMemo(() => createStreetBladeTexture('HARBOR PARK', 54), [])
+  const tex = useMemo(() => createStreetBladeTexture('LIBERTY PARK', 54), [])
   const mats = useMemo(
     () => ({
       brick: storybook({ color: '#2b2422', roughness: 0.9, rim: 0.24, rimColor: '#8ba4c4' }),
@@ -1757,7 +1757,7 @@ const HarborParkEntrySign = memo(function HarborParkEntrySign({
   )
 })
 
-const HarborParkStreetSign = memo(function HarborParkStreetSign({
+const LibertyParkStreetSign = memo(function LibertyParkStreetSign({
   position,
 }: {
   position: [number, number, number]
@@ -1767,8 +1767,8 @@ const HarborParkStreetSign = memo(function HarborParkStreetSign({
 
   const textures = useMemo(
     () => ({
-      main: createStreetBladeTexture('HARBOR LN', 60),
-      cross: createStreetBladeTexture('MILL DR', 58),
+      main: createStreetBladeTexture('LIBERTY LN', 60),
+      cross: createStreetBladeTexture('PARKWAY DR', 58),
     }),
     [],
   )
@@ -1777,7 +1777,7 @@ const HarborParkStreetSign = memo(function HarborParkStreetSign({
     () => ({
       pole: storybook({ color: '#6b747e', roughness: 0.36, metalness: 0.62, rim: 0.45, rimColor: '#bdd0e6' }),
       bladeEdge: storybook({ color: '#113c28', roughness: 0.48, metalness: 0.35, rim: 0.3 }),
-      elmsworthFace: new THREE.MeshStandardMaterial({
+      lombardFace: new THREE.MeshStandardMaterial({
         map: textures.main,
         roughness: 0.36,
         metalness: 0.14,
@@ -1801,7 +1801,7 @@ const HarborParkStreetSign = memo(function HarborParkStreetSign({
     () => () => {
       textures.main.dispose()
       textures.cross.dispose()
-      mats.elmsworthFace.dispose()
+      mats.lombardFace.dispose()
       mats.crossFace.dispose()
     },
     [textures, mats],
@@ -1832,19 +1832,19 @@ const HarborParkStreetSign = memo(function HarborParkStreetSign({
       <mesh geometry={geo.cylinder(8)} material={mats.pole} position={[0, 1.65, 0]} scale={[0.09, 3.3, 0.09]} castShadow />
       {/* Swinging bracket holding both wind-buffeted wet enamel blades */}
       <group ref={bladesRef} position={[0, 3.08, 0]}>
-        {/* Main green HARBOR LN street blade facing the approaching road */}
+        {/* Main green LIBERTY LN street blade facing the approaching road */}
         <group rotation={[0, 0.26, 0]}>
           <mesh geometry={geo.box()} material={mats.bladeEdge} scale={[1.56, 0.36, 0.045]} castShadow />
-          <mesh geometry={geo.plane()} material={mats.elmsworthFace} position={[0, 0, 0.025]} scale={[1.54, 0.34, 1]} />
+          <mesh geometry={geo.plane()} material={mats.lombardFace} position={[0, 0, 0.025]} scale={[1.54, 0.34, 1]} />
           <mesh
             geometry={geo.plane()}
-            material={mats.elmsworthFace}
+            material={mats.lombardFace}
             position={[0, 0, -0.025]}
             rotation={[0, Math.PI, 0]}
             scale={[1.54, 0.34, 1]}
           />
         </group>
-        {/* Cross-street MILL DR blade stacked above at 90 degrees */}
+        {/* Cross-street PARKWAY DR blade stacked above at 90 degrees */}
         <group position={[0, 0.36, 0]} rotation={[0, 0.26 + Math.PI / 2, 0]}>
           <mesh geometry={geo.box()} material={mats.bladeEdge} scale={[1.38, 0.3, 0.04]} castShadow />
           <mesh geometry={geo.plane()} material={mats.crossFace} position={[0, 0, 0.022]} scale={[1.36, 0.28, 1]} />
@@ -1889,16 +1889,16 @@ function createFootprintTexture() {
 }
 
 /**
- * Two parallel rows of softly glowing wet footprints along the Elmsworth sidewalk:
- * after ~14m, Wren's warm right-hand pair curves off into the fog and fades out,
- * leaving only Rowan's cold wet steps walking alone.
+ * Two parallel rows of softly glowing wet footprints along the Lombard sidewalk:
+ * after ~14m, Mari's warm right-hand pair curves off into the fog and fades out,
+ * leaving only Nick's cold wet steps walking alone.
  */
 const SplittingFootprints = memo(function SplittingFootprints() {
-  const rowanRef = useRef<THREE.InstancedMesh>(null)
+  const nickRef = useRef<THREE.InstancedMesh>(null)
   const mariRef = useRef<THREE.InstancedMesh>(null)
 
   const tex = useMemo(() => createFootprintTexture(), [])
-  const rowanMat = useMemo(
+  const nickMat = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
         map: tex,
@@ -1932,22 +1932,22 @@ const SplittingFootprints = memo(function SplittingFootprints() {
   useLayoutEffect(
     () => () => {
       tex.dispose()
-      rowanMat.dispose()
+      nickMat.dispose()
       mariMat.dispose()
     },
-    [tex, rowanMat, mariMat],
+    [tex, nickMat, mariMat],
   )
 
-  const { rowanSteps, mariSteps } = useMemo(() => {
-    const rowanSteps: { x: number; y: number; z: number; rot: number; sc: number }[] = []
+  const { nickSteps, mariSteps } = useMemo(() => {
+    const nickSteps: { x: number; y: number; z: number; rot: number; sc: number }[] = []
     const mariSteps: { x: number; y: number; z: number; rot: number; sc: number }[] = []
 
-    // 20 steps for Rowan continuing straight along the East Side-Street sidewalk toward the cold bus shelter.
+    // 20 steps for Nick continuing straight along the East Side-Street sidewalk toward the cold bus shelter.
     for (let i = 0; i < 20; i++) {
       const x = 4.6 + i * 0.72
       const side = i % 2 === 0 ? -0.14 : 0.14
       const z = 20.6 + side
-      rowanSteps.push({
+      nickSteps.push({
         x,
         y: stormHeight(x, z) + 0.056,
         z,
@@ -1956,7 +1956,7 @@ const SplittingFootprints = memo(function SplittingFootprints() {
       })
     }
 
-    // 14 steps for Wren walking beside Rowan toward the bus shelter, then curving south into the dark lawn.
+    // 14 steps for Mari walking beside Nick toward the bus shelter, then curving south into the dark lawn.
     for (let i = 0; i < 14; i++) {
       const x = 4.8 + i * 0.7
       const split = smoothstep((i - 6) / 6)
@@ -1972,21 +1972,21 @@ const SplittingFootprints = memo(function SplittingFootprints() {
         sc: fadeScale,
       })
     }
-    return { rowanSteps, mariSteps }
+    return { nickSteps, mariSteps }
   }, [])
 
   useLayoutEffect(() => {
     const d = new THREE.Object3D()
-    if (rowanRef.current) {
-      rowanSteps.forEach((s, i) => {
+    if (nickRef.current) {
+      nickSteps.forEach((s, i) => {
         d.position.set(s.x, s.y, s.z)
         d.rotation.set(-Math.PI / 2, 0, s.rot)
         d.scale.set(s.sc * 0.52, s.sc, 1)
         d.updateMatrix()
-        rowanRef.current!.setMatrixAt(i, d.matrix)
+        nickRef.current!.setMatrixAt(i, d.matrix)
       })
-      rowanRef.current.instanceMatrix.needsUpdate = true
-      rowanRef.current.computeBoundingSphere()
+      nickRef.current.instanceMatrix.needsUpdate = true
+      nickRef.current.computeBoundingSphere()
     }
     if (mariRef.current) {
       mariSteps.forEach((s, i) => {
@@ -1999,7 +1999,7 @@ const SplittingFootprints = memo(function SplittingFootprints() {
       mariRef.current.instanceMatrix.needsUpdate = true
       mariRef.current.computeBoundingSphere()
     }
-  }, [rowanSteps, mariSteps])
+  }, [nickSteps, mariSteps])
 
   useFrame((state) => {
     const pulse = 0.84 + Math.sin(state.clock.elapsedTime * 1.6) * 0.16
@@ -2009,10 +2009,10 @@ const SplittingFootprints = memo(function SplittingFootprints() {
   return (
     <group>
       <instancedMesh
-        ref={rowanRef}
-        args={[undefined, undefined, rowanSteps.length]}
+        ref={nickRef}
+        args={[undefined, undefined, nickSteps.length]}
         geometry={geo.plane()}
-        material={rowanMat}
+        material={nickMat}
         castShadow={false}
         renderOrder={5}
       />
@@ -2135,7 +2135,7 @@ const WashedOutCreekCrossing = memo(function WashedOutCreekCrossing({
     () => [
       // Broken main bridge gap barricade at z = -5.8 (leaves south deck & interactable at [0.8, -4.4] open!)
       { kind: 'box', x: -0.2, z: -5.8, hw: 1.9, hd: 0.45, rot: 0, noCam: true },
-      // Broken bridge north gap edge so Rowan doesn't backtrack into the broken center
+      // Broken bridge north gap edge so Nick doesn't backtrack into the broken center
       { kind: 'box', x: -0.2, z: -10.8, hw: 1.9, hd: 0.45, rot: 0, noCam: true },
       // Side-boardwalk left & right handrails (2.5m clear corridor between x = 3.25 and x = 5.95)
       { kind: 'box', x: 3.18, z: -8.1, hw: 0.08, hd: 6.7, rot: 0, noCam: true },
@@ -2270,10 +2270,10 @@ const WashedOutCreekCrossing = memo(function WashedOutCreekCrossing({
         <mesh geometry={geo.box()} material={mats.reflector} position={[0, 0.84, 0.055]} scale={[0.16, 0.1, 0.02]} />
       </group>
 
-      {/* Far bank: Wren / Cheetah's faint warm Silhouette beside a dying peach lantern */}
-      <Silhouette position={FAR_BANK_WREN_POS} rotation={0} presence={bridgeWitnessed ? 0 : 0.9} scale={1.02} />
+      {/* Far bank: Mari / Cheetah's faint warm Silhouette beside a dying peach lantern */}
+      <Silhouette position={FAR_BANK_MARI_POS} rotation={0} presence={bridgeWitnessed ? 0 : 0.9} scale={1.02} />
       <Lantern
-        position={[FAR_BANK_WREN_POS[0] + 1.05, FAR_BANK_WREN_POS[1], FAR_BANK_WREN_POS[2] + 0.35]}
+        position={[FAR_BANK_MARI_POS[0] + 1.05, FAR_BANK_MARI_POS[1], FAR_BANK_MARI_POS[2] + 0.35]}
         color="#f0a47c"
         lit={!bridgeWitnessed}
         height={2.35}
@@ -2406,7 +2406,7 @@ const BlockedParkTurnoff = memo(function BlockedParkTurnoff() {
         </group>
       </group>
 
-      {/* Faint warm park-light hint beyond the fallen trunks (Alder Park out of reach) */}
+      {/* Faint warm park-light hint beyond the fallen trunks (Ty Warner Park out of reach) */}
       <group position={[-19.5, stormHeight(-19.5, -44.2) + 2.2, -44.2]}>
         <mesh geometry={geo.sphere(10)} material={mats.warmHint} scale={0.48} />
         <Glint position={[0, 0, 0]} color="#f0a668" size={4.2} intensity={0.65} />
@@ -2424,7 +2424,7 @@ const BlockedParkTurnoff = memo(function BlockedParkTurnoff() {
 })
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Harbor Park Suburban Houses, Mailboxes, Basketball Hoop & Dark Hedges
+ * Liberty Park Suburban Houses, Mailboxes, Basketball Hoop & Dark Hedges
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const SuburbanHouse = memo(function SuburbanHouse({ spec }: { spec: HouseLotSpec }) {
@@ -2625,7 +2625,7 @@ const SuburbanNeighborhood = memo(function SuburbanNeighborhood() {
 })
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Beat 5 — The Elmsworth Straightaway & Vanishing Crimson Taillights
+ * Beat 5 — The Lombard Straightaway & Vanishing Crimson Taillights
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const VanishingTaillights = memo(function VanishingTaillights({
@@ -2735,7 +2735,7 @@ const VanishingTaillights = memo(function VanishingTaillights({
       a.t += dt
       const u = clamp01(a.t / 4.2)
       const ease = u * u * (2.2 - 1.2 * u)
-      // Glide smoothly forward down the Elmsworth straightaway and around the misty right bend.
+      // Glide smoothly forward down the Lombard straightaway and around the misty right bend.
       const bend = smoothstep((u - 0.35) / 0.65)
       const x = startX + bend * bend * 15.5
       const z = startZ - ease * 24.0
@@ -2763,7 +2763,7 @@ const VanishingTaillights = memo(function VanishingTaillights({
       <mesh geometry={geo.softBox(0.16)} material={mats.chassis} position={[0, 0.66, 0]} scale={[1.82, 0.68, 4.35]} />
       <mesh geometry={geo.softBox(0.2)} material={mats.chassis} position={[0, 1.22, -0.2]} scale={[1.58, 0.58, 2.15]} />
       <mesh geometry={geo.softBox(0.14)} material={mats.glass} position={[0, 1.2, -1.24]} scale={[1.42, 0.42, 0.14]} />
-      {/* Twin glowing crimson taillights facing south toward Rowan (-Z in car-local space since rot=PI) */}
+      {/* Twin glowing crimson taillights facing south toward Nick (-Z in car-local space since rot=PI) */}
       <mesh ref={leftLampRef} geometry={geo.softBox(0.03)} material={mats.tail} position={[-0.64, 0.84, -2.19]} scale={[0.3, 0.13, 0.05]} />
       <mesh ref={rightLampRef} geometry={geo.softBox(0.03)} material={mats.tail} position={[0.64, 0.84, -2.19]} scale={[0.3, 0.13, 0.05]} />
       <Glint position={[-0.64, 0.84, -2.24]} color="#ff3242" size={2.2} intensity={0.85} />
@@ -2783,7 +2783,7 @@ const VanishingTaillights = memo(function VanishingTaillights({
 })
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Beat 6 — THE RAINY OVERLOOK Terrace & Distant Alder Park Amber Lights
+ * Beat 6 — THE RAINY OVERLOOK Terrace & Distant Ty Warner Park Amber Lights
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const DistantParkLights = memo(function DistantParkLights() {
@@ -2805,7 +2805,7 @@ const DistantParkLights = memo(function DistantParkLights() {
   const lights = useMemo(() => {
     const rand = mulberry32(9907)
     const out: { x: number; y: number; z: number; sc: number; phase: number }[] = []
-    // Far cluster across the misty overlook abyss — tiny amber lights still holding on above Alder Park.
+    // Far cluster across the misty overlook abyss — tiny amber lights still holding on above Ty Warner Park.
     for (let i = 0; i < 18; i++) {
       out.push({
         x: (rand() - 0.5) * 46 - 4,
@@ -2852,7 +2852,7 @@ const DistantParkLights = memo(function DistantParkLights() {
   )
 })
 
-const DistantAlderHill = memo(function DistantAlderHill() {
+const DistantTyWarnerHill = memo(function DistantTyWarnerHill() {
   const matBody = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
@@ -2926,7 +2926,7 @@ interface StormLightStation {
 
 const STORM_LIGHT_STATIONS: StormLightStation[] = [
   { x: 1.6, y: stormHeight(1.6, 83) + 5.6, z: 83, tx: 0.4, ty: stormHeight(0.4, 82), tz: 82, color: '#e59956', intensity: 46, kind: 'spot', flickerPhase: 0.4 },
-  { x: ELMSWORTH_SIGN_X + 1.0, y: stormHeight(ELMSWORTH_SIGN_X, ELMSWORTH_SIGN_Z) + 4.8, z: ELMSWORTH_SIGN_Z + 1.2, tx: ELMSWORTH_SIGN_X + 0.3, ty: stormHeight(ELMSWORTH_SIGN_X, ELMSWORTH_SIGN_Z) + 1.2, tz: ELMSWORTH_SIGN_Z, color: '#d89b68', intensity: 52, kind: 'spot', flickerPhase: 1.2 },
+  { x: LOMBARD_SIGN_X + 1.0, y: stormHeight(LOMBARD_SIGN_X, LOMBARD_SIGN_Z) + 4.8, z: LOMBARD_SIGN_Z + 1.2, tx: LOMBARD_SIGN_X + 0.3, ty: stormHeight(LOMBARD_SIGN_X, LOMBARD_SIGN_Z) + 1.2, tz: LOMBARD_SIGN_Z, color: '#d89b68', intensity: 52, kind: 'spot', flickerPhase: 1.2 },
   { x: -46.0, y: stormHeight(-46.0, 77.2) + 5.0, z: 75.0, tx: -46.0, ty: stormHeight(-46.0, 77.2) + 0.6, tz: 77.8, color: '#e8a268', intensity: 58, kind: 'spot', flickerPhase: 1.9 },
   { x: -61.5, y: stormHeight(-61.5, 50.0) + 5.4, z: 50.0, tx: -63.0, ty: stormHeight(-63.0, 48.2) + 1.5, tz: 48.2, color: '#8baed4', intensity: 48, kind: 'spot', flickerPhase: 2.3 },
   { x: LUNCH_BENCH_X - 0.6, y: stormHeight(LUNCH_BENCH_X, LUNCH_BENCH_Z) + 4.4, z: LUNCH_BENCH_Z + 1.2, tx: LUNCH_BENCH_X, ty: stormHeight(LUNCH_BENCH_X, LUNCH_BENCH_Z) + 0.4, tz: LUNCH_BENCH_Z, color: '#c4b86a', intensity: 54, kind: 'area', flickerPhase: 4.1 },
@@ -2944,7 +2944,7 @@ const STORM_LIGHT_STATIONS: StormLightStation[] = [
 
 /**
  * 4 pooled real Three.js <spotLight>s + overhead area-light panels & key story
- * landmarks (cold bus shelter, dark alley parked car & map, wayside cross).
+ * landmarks (cold bus shelter, dark alley parked car & foil, wayside cross).
  */
 const StormMoodSpotlightsAndAreaLights = memo(function StormMoodSpotlightsAndAreaLights() {
   const spotRefs = useRef<(THREE.SpotLight | null)[]>([])
@@ -2966,9 +2966,9 @@ const StormMoodSpotlightsAndAreaLights = memo(function StormMoodSpotlightsAndAre
         opacity: 0.38,
       }),
       phoneScreen: glow('#8bc4ff', 0.95, false),
-      mapPaper: storybook({ color: '#cbbf9c', roughness: 0.88, rim: 0.4 }),
-      torchBody: storybook({ color: '#3f5a4a', roughness: 0.4, metalness: 0.35, rim: 0.48 }),
-      torchLens: storybook({ color: '#dfe3e8', roughness: 0.55, rim: 0.2 }),
+      foil: storybook({ color: '#c4cdd6', roughness: 0.22, metalness: 0.82, rim: 0.6 }),
+      vialAmber: storybook({ color: '#a84a18', roughness: 0.34, metalness: 0.14, rim: 0.48 }),
+      vialCap: storybook({ color: '#dfe3e8', roughness: 0.55, rim: 0.2 }),
       alleyCrate: storybook({ color: '#2b241f', roughness: 0.86, rim: 0.25 }),
       parkedCar: storybook({ color: '#13171f', roughness: 0.32, metalness: 0.36, rim: 0.52, rimColor: '#6f89aa' }),
       parkedGlass: storybook({ color: '#0c131d', roughness: 0.14, metalness: 0.25, rim: 0.62, rimColor: '#8cb0d8' }),
@@ -3006,7 +3006,7 @@ const StormMoodSpotlightsAndAreaLights = memo(function StormMoodSpotlightsAndAre
     const px = runtime.playerPos.x
     const pz = runtime.playerPos.z
 
-    // Pick 4 closest light stations to Rowan each frame with zero heap allocation.
+    // Pick 4 closest light stations to Nick each frame with zero heap allocation.
     for (let i = 0; i < STORM_LIGHT_STATIONS.length; i++) {
       nearestScratch[i] = i
     }
@@ -3087,7 +3087,7 @@ const StormMoodSpotlightsAndAreaLights = memo(function StormMoodSpotlightsAndAre
         <Glint position={[0.1, 0.24, 0.85]} color="#94caff" size={0.9} intensity={0.58} />
       </group>
 
-      {/* Dark Alley Corner: Parked Sedan Silhouette, Sickly Bulkhead, Folded Map & Dead Flashlight */}
+      {/* Dark Alley Corner: Parked Sedan Silhouette, Sickly Bulkhead, Crumpled Foil & Amber Bottle */}
       <group position={ALLEY_CAR_POS} rotation={[0, 1.5, 0]}>
         <mesh geometry={geo.softBox(0.16)} material={mats.parkedCar} position={[0, 0.62, 0]} scale={[1.78, 0.66, 4.25]} castShadow />
         <mesh geometry={geo.softBox(0.2)} material={mats.parkedCar} position={[0, 1.18, -0.18]} scale={[1.54, 0.56, 2.1]} />
@@ -3099,9 +3099,9 @@ const StormMoodSpotlightsAndAreaLights = memo(function StormMoodSpotlightsAndAre
         <mesh geometry={geo.plane()} material={mats.panelSickly} position={[0.05, 3.69, 0.15]} rotation={[Math.PI / 2, 0, 0]} scale={[1.28, 0.52, 1]} />
         <Glint position={[0.05, 3.64, 0.15]} color="#d0cf76" size={3.0} intensity={0.58} />
         <mesh geometry={geo.softBox(0.04)} material={mats.alleyCrate} position={[0, 0.25, 0]} scale={[1.15, 0.5, 0.72]} receiveShadow />
-        <mesh geometry={geo.softBox(0.02)} material={mats.mapPaper} position={[-0.16, 0.52, 0.06]} rotation={[0.14, 0.8, -0.1]} scale={[0.3, 0.02, 0.22]} />
-        <mesh geometry={geo.cylinder(8)} material={mats.torchBody} position={[0.16, 0.54, -0.05]} rotation={[Math.PI / 2, 0, 0.6]} scale={[0.06, 0.26, 0.06]} />
-        <mesh geometry={geo.cylinder(8)} material={mats.torchLens} position={[0.236, 0.54, -0.16]} rotation={[Math.PI / 2, 0, 0.6]} scale={[0.082, 0.04, 0.082]} />
+        <mesh geometry={geo.softBox(0.02)} material={mats.foil} position={[-0.16, 0.52, 0.06]} rotation={[0.14, 0.8, -0.1]} scale={[0.16, 0.03, 0.2]} />
+        <mesh geometry={geo.cylinder(8)} material={mats.vialAmber} position={[0.16, 0.54, -0.05]} rotation={[Math.PI / 2, 0, 0.6]} scale={[0.05, 0.13, 0.05]} />
+        <mesh geometry={geo.cylinder(8)} material={mats.vialCap} position={[0.2, 0.54, -0.11]} rotation={[Math.PI / 2, 0, 0.6]} scale={[0.056, 0.026, 0.056]} />
       </group>
 
       {/* Wayside Cross Corner: Harsh Floodlit Timber Cross & Silent Closed Chapel Awning */}
@@ -3116,7 +3116,7 @@ const StormMoodSpotlightsAndAreaLights = memo(function StormMoodSpotlightsAndAre
   )
 })
 
-/** Locked wrought-iron gate at z = -85.5 that swings open once all 7 Harbor Park memories are uncovered (or warped past z < -88). */
+/** Locked wrought-iron gate at z = -85.5 that swings open once all 7 Liberty Park memories are uncovered (or warped past z < -88). */
 const NorthOverlookGate = memo(function NorthOverlookGate({ unlocked }: { unlocked: boolean }) {
   const leftLeaf = useRef<THREE.Group>(null)
   const rightLeaf = useRef<THREE.Group>(null)
@@ -3185,8 +3185,8 @@ interface FlashbackRequest {
 /**
  * 1-Second Memory Glitch Flashback:
  * 0.00..0.16s & 0.92..1.08s glitch spike + audio cue, holding ~0.85s warm golden-hour
- * sunlight, floating amber autumn leaves, golden whisper, and luminous golden-peach 3D Wren
- * standing right beside Rowan before violently snapping back to pitch-black freezing rain.
+ * sunlight, floating amber autumn leaves, golden whisper, and luminous golden-peach 3D Mari
+ * standing right beside Nick before violently snapping back to pitch-black freezing rain.
  */
 const MemoryGlitchFlashback = memo(function MemoryGlitchFlashback({
   triggerRef,
@@ -3212,7 +3212,7 @@ const MemoryGlitchFlashback = memo(function MemoryGlitchFlashback({
     clearWhisperDelay: -1,
   })
 
-  // Build luminous golden-peach 3D Wren figure once on mount (zero frame hitch!).
+  // Build luminous golden-peach 3D Mari figure once on mount (zero frame hitch!).
   const { mariFigure, mariGoldMat, leafGeo, leafMat, leafSpecs } = useMemo(() => {
     const mariGoldMat = storybook({
       color: '#ffe5c4',
@@ -3490,7 +3490,7 @@ const RainyOverlookTerrace = memo(function RainyOverlookTerrace() {
 
   useColliders(
     () => [
-      // North overlook stone parapet (Rowan walks right up to z = -99.2 cleanly).
+      // North overlook stone parapet (Nick walks right up to z = -99.2 cleanly).
       { kind: 'box', x: 0, z: -100.7, hw: 10.6, hd: 0.38, rot: 0, noCam: true },
       // East & west terrace wing parapets.
       { kind: 'box', x: -10.5, z: -96.0, hw: 0.35, hd: 5.0, rot: 0, noCam: true },
@@ -3580,14 +3580,14 @@ function OverlookEndingDriver({
     const dt = Math.min(rawDt, 0.05)
     elapsed.current += dt
 
-    // Turn Rowan gently north so he stands looking out across the mist in his Nightloop hoodie.
+    // Turn Nick gently north so he stands looking out across the mist in his Supertask hoodie.
     runtime.playerFacing = dampAngle(runtime.playerFacing, Math.PI, 4.5, dt)
 
     const px = runtime.playerPos.x
     const py = runtime.playerPos.y
     const pz = runtime.playerPos.z
 
-    // Slow poetic camera pullback & soft orbit behind Rowan's black hoodie in the falling rain.
+    // Slow poetic camera pullback & soft orbit behind Nick's black hoodie in the falling rain.
     const drift = clamp01(elapsed.current / 9.5)
     const eased = smoothstep(drift)
     const orbitAngle = lerp(0.18, -0.22, eased)
@@ -3618,7 +3618,7 @@ function OverlookEndingDriver({
 }
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Main Level 3 Scene — The Storm Road (Elmsworth, in the Rain)
+ * Main Level 3 Scene — The Storm Road (Lombard, in the Rain)
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const STREETLAMP_LAYOUT: Array<{
@@ -3669,7 +3669,7 @@ const STORM_BRANCH_SPECS = [
   { id: 'sbranch-4', x: 2.2, z: -58.0, yaw: -0.4 },
 ] as const
 
-/** Verlet utility powerlines spanning all Elmsworth telegraph poles in 1 instanced draw call. */
+/** Verlet utility powerlines spanning all Lombard telegraph poles in 1 instanced draw call. */
 const StormVerletPowerlines = memo(function StormVerletPowerlines({
   poles,
   height = 7.4,
@@ -3754,8 +3754,8 @@ const StormVerletPowerlines = memo(function StormVerletPowerlines({
 })
 
 /**
- * Interactive 60 FPS Elmsworth road physics: reflective traffic cones, rolling cans,
- * storm-snapped branches pushed by headwind gusts & Rowan's sneakers, plus
+ * Interactive 60 FPS Lombard road physics: reflective traffic cones, rolling cans,
+ * storm-snapped branches pushed by headwind gusts & Nick's sneakers, plus
  * pooling rain ripple wakes under every step along the wet road.
  */
 const StormRoadPhysicsProps = memo(function StormRoadPhysicsProps() {
@@ -3812,7 +3812,7 @@ const StormRoadPhysicsProps = memo(function StormRoadPhysicsProps() {
   const obstacles = useMemo<RigidObstacle[]>(
     () => [
       { kind: 'box', x: BOARDWALK_DECK.position[0], z: BOARDWALK_DECK.position[2], hw: 1.5, hd: 7.2 },
-      { kind: 'circle', x: ELMSWORTH_SIGN_X, z: ELMSWORTH_SIGN_Z, r: 0.4 },
+      { kind: 'circle', x: LOMBARD_SIGN_X, z: LOMBARD_SIGN_Z, r: 0.4 },
       { kind: 'box', x: LUNCH_BENCH_X, z: LUNCH_BENCH_Z, hw: 0.8, hd: 1.2 },
       { kind: 'box', x: BUS_SHELTER_X, z: BUS_SHELTER_Z, hw: 1.8, hd: 0.8 },
       { kind: 'box', x: ALLEY_PROP_POS[0], z: ALLEY_PROP_POS[2], hw: 0.8, hd: 0.5 },
@@ -3880,7 +3880,7 @@ const StormRoadPhysicsProps = memo(function StormRoadPhysicsProps() {
       }
     }
 
-    // Footstep puddle splash ripples along wet Elmsworth asphalt & sidewalks.
+    // Footstep puddle splash ripples along wet Lombard asphalt & sidewalks.
     const wm = wakeMeshRef.current
     if (wm) {
       const px = runtime.playerPos.x
@@ -3974,8 +3974,8 @@ const StormRoadPhysicsProps = memo(function StormRoadPhysicsProps() {
   )
 })
 
-/** Tracks Harbor Park 7-memory discovery progress, nearest compass objective, and overlook warp bypass. */
-function HarborParkMissionDriver({
+/** Tracks Liberty Park 7-memory discovery progress, nearest compass objective, and overlook warp bypass. */
+function LibertyParkMissionDriver({
   discoveredRef,
   overlookStageRef,
   overlookWarpUnlockedRef,
@@ -4010,11 +4010,11 @@ function HarborParkMissionDriver({
 
     const disc = discoveredRef.current
     let found = 0
-    let nearest: HarborReminderDef | null = null
+    let nearest: LibertyReminderDef | null = null
     let nearestDistSq = Infinity
 
-    for (let i = 0; i < HARBOR_REMINDERS.length; i++) {
-      const r = HARBOR_REMINDERS[i]
+    for (let i = 0; i < LIBERTY_REMINDERS.length; i++) {
+      const r = LIBERTY_REMINDERS[i]
       if (disc[r.id]) {
         found += 1
         continue
@@ -4028,13 +4028,13 @@ function HarborParkMissionDriver({
       }
     }
 
-    const allFound = found >= HARBOR_REMINDERS.length
+    const allFound = found >= LIBERTY_REMINDERS.length
     const unlocked = allFound || overlookWarpUnlockedRef.current
 
     if (overlookStageRef.current !== 'idle' || (unlocked && pz <= -88)) {
       runtime.missionProgressText = null
     } else {
-      runtime.missionProgressText = `Harbor Park memories · ${found} / ${HARBOR_REMINDERS.length}`
+      runtime.missionProgressText = `Liberty Park memories · ${found} / ${LIBERTY_REMINDERS.length}`
     }
 
     if (overlookStageRef.current !== 'idle') {
@@ -4071,11 +4071,11 @@ export function StormRoadScene() {
   const overlookWarpUnlockedRef = useRef(false)
   const lightningPulseRef = useRef(0)
   const lightningLevelRef = useRef(0)
-  const wearinessSpikeRef = useRef(0)
+  const numbnessSpikeRef = useRef(0)
   const flashbackTriggerRef = useRef<((whisper: string, afterFlashback?: () => void) => void) | null>(null)
 
-  const foundMemoryCount = HARBOR_REMINDERS.reduce((acc, r) => acc + (completedBeats[r.id] ? 1 : 0), 0)
-  const overlookUnlocked = foundMemoryCount >= HARBOR_REMINDERS.length || overlookWarpUnlocked
+  const foundMemoryCount = LIBERTY_REMINDERS.reduce((acc, r) => acc + (completedBeats[r.id] ? 1 : 0), 0)
+  const overlookUnlocked = foundMemoryCount >= LIBERTY_REMINDERS.length || overlookWarpUnlocked
 
   completedBeatsRef.current = foundMemoryCount
   discoveredRef.current = completedBeats
@@ -4093,9 +4093,9 @@ export function StormRoadScene() {
     }
   }, [])
 
-  // Opening settle looking past Rowan's matte Nightloop hoodie into Harbor Park's pitch darkness.
+  // Opening settle looking past Nick's matte Supertask hoodie into Liberty Park's pitch darkness.
   useSceneIntro(() => {
-    useGame.getState().showChapterCard('HARBOR PARK.', 'TOTAL DARKNESS')
+    useGame.getState().showChapterCard('LIBERTY PARK.', 'TOTAL FUCKING DARKNESS')
     const sy = stormHeight(0, SPAWN_Z)
     void director.play(
       [
@@ -4128,7 +4128,7 @@ export function StormRoadScene() {
     }
   }, [])
 
-  // Generate heavy, suffocating dark woods closing in tightly around Harbor Park's blocks & ravine.
+  // Generate heavy, suffocating dark woods closing in tightly around Liberty Park's blocks & ravine.
   const { bareTrees, autumnTrees, spruceTrees, turnoffWarmTrees } = useMemo(() => {
     const rand = mulberry32(6143)
     const bareTrees: TreeSpec[] = []
@@ -4146,7 +4146,7 @@ export function StormRoadScene() {
       if (Math.hypot(x - WAYSIDE_CROSS_POS[0], z - WAYSIDE_CROSS_POS[2]) < 4.5) continue
       if (Math.hypot(x + 63.2, z - 48.2) < 4.6) continue
       if (Math.hypot(x - LUNCH_BENCH_X, z - LUNCH_BENCH_Z) < 4.0) continue
-      // Preserve a distant creek-bridge vista corridor toward Alder Hill (-14, -136).
+      // Preserve a distant creek-bridge vista corridor toward Ty Warner Hill (-14, -136).
       if (z < 2 && Math.abs(x - (0.8 + (-14.8) * ((-3.2 - z) / 132.8))) < 8.6) continue
       if (z < -85 && Math.abs(x) < 16.5) continue // keep overlook vista clear
       if (Math.abs(z - creekCenterZ(x)) < 5.6) continue // keep creek water clear
@@ -4243,54 +4243,54 @@ export function StormRoadScene() {
     useGame.getState().startDialogue(getDialogue('storm.start'))
   }, [])
 
-  const handleInspectElmsworthSign = useCallback(() => {
-    markBeat('elmsworthSign')
-    triggerMemory('only a few steps behind', () => {
-      useGame.getState().startDialogue(getDialogue('storm.elmsworthSign'))
+  const handleInspectLombardSign = useCallback(() => {
+    markBeat('lombardSign')
+    triggerMemory('always right behind you', () => {
+      useGame.getState().startDialogue(getDialogue('storm.lombardSign'))
     })
   }, [markBeat, triggerMemory])
 
   const handleInspectCuldesac = useCallback(() => {
     markBeat('culdesac')
-    triggerMemory('follow the porch light', () => {
+    triggerMemory('my little light', () => {
       useGame.getState().startDialogue(getDialogue('storm.culdesac'))
     })
   }, [markBeat, triggerMemory])
 
   const handleInspectLunchBench = useCallback(() => {
-    wearinessSpikeRef.current = Math.max(wearinessSpikeRef.current, 0.55)
+    numbnessSpikeRef.current = Math.max(numbnessSpikeRef.current, 0.55)
     markBeat('lunchBench')
-    triggerMemory('lunch by the pond?', () => {
+    triggerMemory('kiss at lunch?', () => {
       useGame.getState().startDialogue(getDialogue('storm.lunchBench'))
     })
   }, [markBeat, triggerMemory])
 
   const handleInspectFootprints = useCallback(() => {
     markBeat('footprints')
-    triggerMemory('tell me how it works again', () => {
+    triggerMemory('your brain is so fascinating', () => {
       useGame.getState().startDialogue(getDialogue('storm.footprints'))
     })
   }, [markBeat, triggerMemory])
 
   const handleInspectAlley = useCallback(() => {
-    wearinessSpikeRef.current = 1
+    numbnessSpikeRef.current = 1
     markBeat('alley')
-    triggerMemory('stay a little longer...', () => {
+    triggerMemory('oh my, angel angel angel...', () => {
       useGame.getState().startDialogue(getDialogue('storm.alley'))
     })
   }, [markBeat, triggerMemory])
 
   const handleInspectBlockedTurnoff = useCallback(() => {
-    wearinessSpikeRef.current = Math.max(wearinessSpikeRef.current, 0.72)
+    numbnessSpikeRef.current = Math.max(numbnessSpikeRef.current, 0.72)
     markBeat('blockedTurnoff')
-    triggerMemory('exactly as you are.', () => {
+    triggerMemory('just how you are.', () => {
       useGame.getState().startDialogue(getDialogue('storm.blockedTurnoff'))
     })
   }, [markBeat, triggerMemory])
 
   const handleInspectBridge = useCallback(() => {
     markBeat('bridge')
-    triggerMemory('you make this place feel like magic.', () => {
+    triggerMemory('you are so fucking magical.', () => {
       if (!bridgeWitnessed) {
         lightningPulseRef.current = 1
         setBridgeWitnessed(true)
@@ -4313,19 +4313,19 @@ export function StormRoadScene() {
 
   const handleLockedOverlookGate = useCallback(() => {
     if (overlookUnlocked) return
-    useGame.getState().showToast(`Find all 7 Harbor Park memories first (${foundMemoryCount} / 7)`)
+    useGame.getState().showToast(`Find all 7 Liberty Park memories first (${foundMemoryCount} / 7)`)
   }, [overlookUnlocked, foundMemoryCount])
 
   const handleSidewalkMemoryHoop = useCallback(() => {
-    triggerMemory('stay a little longer...')
+    triggerMemory('oh my, angel angel angel...')
   }, [triggerMemory])
 
   const handleSidewalkMemorySteps = useCallback(() => {
-    triggerMemory('lunch by the pond?')
+    triggerMemory('kiss at lunch?')
   }, [triggerMemory])
 
   const handleSidewalkMemoryCharm = useCallback(() => {
-    triggerMemory('follow the porch light')
+    triggerMemory('my little light')
   }, [triggerMemory])
 
   const handleWarpUnlockOverlook = useCallback(() => {
@@ -4341,7 +4341,7 @@ export function StormRoadScene() {
   return (
     <SceneKit
       chapter="stormRoad"
-      avatar="rowan"
+      avatar="nick"
       palette={palette}
       height={stormHeight}
       bounds={STORM_BOUNDS}
@@ -4364,15 +4364,15 @@ export function StormRoadScene() {
     >
       <CameraFraming distance={5.35} lookHeight={1.18} />
 
-      {/* Live dynamic storm engine, mission guide & 1-second Wren memory flashback */}
+      {/* Live dynamic storm engine, mission guide & 1-second Mari memory flashback */}
       <StormAtmosphereDriver
         completedBeatsRef={completedBeatsRef}
         overlookStageRef={overlookStageRef}
         lightningPulseRef={lightningPulseRef}
         lightningLevelRef={lightningLevelRef}
-        wearinessSpikeRef={wearinessSpikeRef}
+        numbnessSpikeRef={numbnessSpikeRef}
       />
-      <HarborParkMissionDriver
+      <LibertyParkMissionDriver
         discoveredRef={discoveredRef}
         overlookStageRef={overlookStageRef}
         overlookWarpUnlockedRef={overlookWarpUnlockedRef}
@@ -4380,12 +4380,12 @@ export function StormRoadScene() {
       />
       <MemoryGlitchFlashback triggerRef={flashbackTriggerRef} />
 
-      <DistantAlderHill />
+      <DistantTyWarnerHill />
       <StormMoodSpotlightsAndAreaLights />
 
       <OverlookEndingDriver stage={overlookStage} onReadyForCard={handleReadyForEndingCard} />
 
-      {/* Wet dark Harbor Park subdivision terrain & rain-slicked road network */}
+      {/* Wet dark Liberty Park subdivision terrain & rain-slicked road network */}
       <Terrain
         height={stormHeight}
         width={196}
@@ -4575,19 +4575,19 @@ export function StormRoadScene() {
         )
       })}
 
-      {/* ── Entry: Harbor Park Spawn ('storm.start') & Monument Sign ────── */}
+      {/* ── Entry: Liberty Park Spawn ('storm.start') & Monument Sign ────── */}
       <Trigger position={[0, stormHeight(0, 86), 86]} radius={7.5} once onEnter={handleTriggerStart} />
-      <HarborParkEntrySign position={[-5.8, stormHeight(-5.8, 79), 79]} />
+      <LibertyParkEntrySign position={[-5.8, stormHeight(-5.8, 79), 79]} />
 
-      {/* ── Reminder 1/7: Harbor Ln & Mill Dr Streetcorner Sign ──────── */}
-      <HarborParkStreetSign position={[ELMSWORTH_SIGN_X, stormHeight(ELMSWORTH_SIGN_X, ELMSWORTH_SIGN_Z), ELMSWORTH_SIGN_Z]} />
+      {/* ── Reminder 1/7: Liberty Ln & Parkway Dr Streetcorner Sign ──────── */}
+      <LibertyParkStreetSign position={[LOMBARD_SIGN_X, stormHeight(LOMBARD_SIGN_X, LOMBARD_SIGN_Z), LOMBARD_SIGN_Z]} />
       <Interactable
-        id="storm-elmsworth-sign"
+        id="storm-lombard-sign"
         verb="inspect"
-        label="the Harbor Park street sign"
-        position={[ELMSWORTH_SIGN_X + 1.6, stormHeight(ELMSWORTH_SIGN_X + 1.6, ELMSWORTH_SIGN_Z), ELMSWORTH_SIGN_Z]}
+        label="the Liberty Park street sign"
+        position={[LOMBARD_SIGN_X + 1.6, stormHeight(LOMBARD_SIGN_X + 1.6, LOMBARD_SIGN_Z), LOMBARD_SIGN_Z]}
         radius={3.0}
-        onInteract={handleInspectElmsworthSign}
+        onInteract={handleInspectLombardSign}
       />
 
       {/* ── Reminder 2/7: West Cul-de-Sac Porch & Mailbox ──────────────── */}
@@ -4606,7 +4606,7 @@ export function StormRoadScene() {
         onInteract={handleInspectCuldesac}
       />
 
-      {/* ── Reminder 3/7: Sputtering Cul-de-Sac Lamp & Wet Bench ('lunch by the pond') */}
+      {/* ── Reminder 3/7: Sputtering Cul-de-Sac Lamp & Wet Bench ('kiss at lunch') */}
       <Bench
         position={[LUNCH_BENCH_X, stormHeight(LUNCH_BENCH_X, LUNCH_BENCH_Z), LUNCH_BENCH_Z]}
         rotation={-0.38}
@@ -4636,7 +4636,7 @@ export function StormRoadScene() {
         onInteract={handleInspectFootprints}
       />
 
-      {/* ── Reminder 5/7: Dark Alley Corner (Parked Car / Folded Map / Dead Flashlight) */}
+      {/* ── Reminder 5/7: Dark Alley Numbing Corner (Parked Car / Foil / Bottle) */}
       <Glint
         position={[ALLEY_PROP_POS[0], ALLEY_PROP_POS[1] + 0.72, ALLEY_PROP_POS[2]]}
         color="#d4cc6e"
@@ -4652,7 +4652,7 @@ export function StormRoadScene() {
         onInteract={handleInspectAlley}
       />
 
-      {/* ── Reminder 6/7: Floodlit Wayside Wooden Cross ('asking for a sign') */}
+      {/* ── Reminder 6/7: Floodlit Wayside Wooden Cross ('divine intervention') */}
       <Interactable
         id="storm-blocked-turnoff"
         verb="inspect"
@@ -4662,7 +4662,7 @@ export function StormRoadScene() {
         onInteract={handleInspectBlockedTurnoff}
       />
 
-      {/* ── Reminder 7/7: Misty Creek Footbridge & Storm-Blocked Alder Turnoff */}
+      {/* ── Reminder 7/7: Misty Creek Footbridge & Storm-Blocked Ty Warner Turnoff */}
       <WashedOutCreekCrossing bridgeWitnessed={bridgeWitnessed} />
       <BlockedParkTurnoff />
       <Interactable

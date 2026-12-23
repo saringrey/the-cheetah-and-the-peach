@@ -10,7 +10,7 @@ import { fogUniforms, storybook } from '../../utils/assets'
 import { clamp, clamp01, damp, lerp } from '../../utils/math'
 import { strideRate, type PoseState } from './Girl'
 
-export interface RowanProps {
+export interface NickProps {
   /** Horizontal speed in m/s — drives the walk/run blend automatically. */
   speedRef: React.MutableRefObject<number>
   /** Explicit pose override. 'idle' lets speed decide. */
@@ -18,13 +18,13 @@ export interface RowanProps {
   castShadow?: boolean
 }
 
-export const NIGHTLOOP_LOGO_URL = '/textures/nightloop-logo.png'
+export const SUPERTASK_LOGO_URL = '/textures/supertask-logo.jpg'
 
 /** Slightly taller than Girl (0.93) with broader, grounded skater proportions. */
-const ROWAN_SCALE = 0.98
+const NICK_SCALE = 0.98
 const GIRL_SCALE = 0.93
 
-// Proportions in Rowan's local unscaled space (metres; front is -Z, back is +Z).
+// Proportions in Nick's local unscaled space (metres; front is -Z, back is +Z).
 const THIGH = 0.395
 const SHIN = 0.365
 const SOLE = 0.056
@@ -37,7 +37,7 @@ const UPPER = 0.224
 const FORE = Math.hypot(0.215, 0.02)
 const PALM_TILT = Math.atan2(0.02, 0.215)
 
-// Material surface kinds packed into `aRowanKind` vertex attribute.
+// Material surface kinds packed into `aNickKind` vertex attribute.
 const KIND_FLEECE = 0
 const KIND_RIB = 1
 const KIND_DENIM = 2
@@ -68,7 +68,7 @@ const COL_BEARD_MAIN = '#211713'
 const COL_SKIN = PERSON.skin
 
 // Torso cross-sections: [y, halfWidthX, halfDepthZ, zOffset, foldAmplitude].
-// Shared by both the hoodie loft and the curved Nightloop back graphic so the
+// Shared by both the hoodie loft and the curved Supertask back graphic so the
 // graphic hugs the exact cloth folds with zero gap or clipping.
 const HOODIE_ROWS: readonly [number, number, number, number, number][] = [
   [-0.062, 0.114, 0.086, 0.002, 0.005],
@@ -164,7 +164,7 @@ function addPart(
     kinds[i] = kind
   }
   g.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-  g.setAttribute('aRowanKind', new THREE.BufferAttribute(kinds, 1))
+  g.setAttribute('aNickKind', new THREE.BufferAttribute(kinds, 1))
   if (!g.getAttribute('uv')) {
     g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2))
   }
@@ -285,10 +285,10 @@ function loft(
 }
 
 /**
- * Curved back-of-hoodie mesh matching `HOODIE_ROWS` so the Nightloop logo wraps
+ * Curved back-of-hoodie mesh matching `HOODIE_ROWS` so the Supertask logo wraps
  * directly over the natural cloth curvature without flat-quad overhang or clipping.
  */
-function buildNightloopBackGeometry(): THREE.BufferGeometry {
+function buildSupertaskBackGeometry(): THREE.BufferGeometry {
   const segX = 28
   const segY = 26
   const minA = -0.88
@@ -320,7 +320,7 @@ function buildNightloopBackGeometry(): THREE.BufferGeometry {
       evalHoodieSurface(y + 0.006, a, pY)
       tA.subVectors(pA, p)
       tY.subVectors(pY, p)
-      // tA points +X, tY points +Y -> tA x tY points +Z (out from Rowan's back).
+      // tA points +X, tY points +Y -> tA x tY points +Z (out from Nick's back).
       n.crossVectors(tA, tY).normalize()
       p.addScaledVector(n, lift)
       pos.push(p.x, p.y, p.z)
@@ -348,7 +348,7 @@ function buildNightloopBackGeometry(): THREE.BufferGeometry {
   return g
 }
 
-interface RowanShaderUniforms {
+interface NickShaderUniforms {
   uTime: { value: number }
   uDecay: { value: number }
   uWind: { value: number }
@@ -358,7 +358,7 @@ interface RowanShaderUniforms {
  * Wet-rain matte fleece, denim, vulcanized skate shoe, hair & skin material
  * built on the shared `storybook` lighting + height-fog surface.
  */
-function createRowanClothMaterial(uniforms: RowanShaderUniforms): THREE.MeshStandardMaterial {
+function createNickClothMaterial(uniforms: NickShaderUniforms): THREE.MeshStandardMaterial {
   const baseMat = storybook({
     color: '#ffffff',
     vertexColors: true,
@@ -372,53 +372,53 @@ function createRowanClothMaterial(uniforms: RowanShaderUniforms): THREE.MeshStan
   const mat = baseMat.clone()
   mat.onBeforeCompile = (shader, renderer) => {
     baseCompile(shader, renderer)
-    shader.uniforms.uRowanTime = uniforms.uTime
-    shader.uniforms.uRowanDecay = uniforms.uDecay
-    shader.uniforms.uRowanWind = uniforms.uWind
+    shader.uniforms.uNickTime = uniforms.uTime
+    shader.uniforms.uNickDecay = uniforms.uDecay
+    shader.uniforms.uNickWind = uniforms.uWind
 
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
-         uniform float uRowanTime;
-         uniform float uRowanWind;
-         attribute float aRowanKind;
-         varying float vRowanKind;
-         varying vec3 vRowanLocal;
-         varying vec2 vRowanUv;
-         varying vec3 vRowanWorldN;`,
+         uniform float uNickTime;
+         uniform float uNickWind;
+         attribute float aNickKind;
+         varying float vNickKind;
+         varying vec3 vNickLocal;
+         varying vec2 vNickUv;
+         varying vec3 vNickWorldN;`,
       )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-         if ( aRowanKind > 3.5 && aRowanKind < 4.5 ) {
+         if ( aNickKind > 3.5 && aNickKind < 4.5 ) {
            float hairHang = smoothstep( -0.02, 0.03, position.z ) * smoothstep( 0.175, -0.03, position.y );
            float topTousle = smoothstep( 0.135, 0.225, position.y );
            float hairSwayMask = clamp( hairHang + topTousle * 0.65, 0.0, 1.0 );
-           float waveA = sin( uRowanTime * 3.1 + position.x * 28.0 + position.y * 19.0 + position.z * 16.0 );
-           float waveB = cos( uRowanTime * 4.7 + position.z * 23.0 - position.y * 14.0 );
-           float swayAmp = ( 0.0024 + 0.0078 * uRowanWind ) * hairSwayMask;
+           float waveA = sin( uNickTime * 3.1 + position.x * 28.0 + position.y * 19.0 + position.z * 16.0 );
+           float waveB = cos( uNickTime * 4.7 + position.z * 23.0 - position.y * 14.0 );
+           float swayAmp = ( 0.0024 + 0.0078 * uNickWind ) * hairSwayMask;
            transformed.x += waveA * swayAmp;
-           transformed.z += ( waveB * 0.65 + 0.45 * uRowanWind ) * swayAmp;
+           transformed.z += ( waveB * 0.65 + 0.45 * uNickWind ) * swayAmp;
            transformed.y += abs( waveA ) * swayAmp * 0.25;
          }
-         vRowanKind = aRowanKind;
-         vRowanLocal = transformed;
-         vRowanUv = uv;
-         vRowanWorldN = normalize( mat3( modelMatrix ) * normal );`,
+         vNickKind = aNickKind;
+         vNickLocal = transformed;
+         vNickUv = uv;
+         vNickWorldN = normalize( mat3( modelMatrix ) * normal );`,
       )
 
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
-         uniform float uRowanTime;
-         uniform float uRowanDecay;
-         uniform float uRowanWind;
-         varying float vRowanKind;
-         varying vec3 vRowanLocal;
-         varying vec2 vRowanUv;
-         varying vec3 vRowanWorldN;`,
+         uniform float uNickTime;
+         uniform float uNickDecay;
+         uniform float uNickWind;
+         varying float vNickKind;
+         varying vec3 vNickLocal;
+         varying vec2 vNickUv;
+         varying vec3 vNickWorldN;`,
       )
       .replace(
         '#include <color_fragment>',
@@ -426,30 +426,30 @@ function createRowanClothMaterial(uniforms: RowanShaderUniforms): THREE.MeshStan
          {
            float fuzz = fract( 52.982 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) );
            diffuseColor.rgb *= 0.965 + 0.07 * fuzz;
-           if ( vRowanKind < 0.5 ) {
+           if ( vNickKind < 0.5 ) {
              // Matte wet-rain cotton fleece micro-grain
-             float fleece = sin( vRowanLocal.y * 860.0 ) * cos( ( vRowanLocal.x + vRowanLocal.z ) * 740.0 );
-             float dampPatch = 0.5 + 0.5 * sin( vRowanLocal.x * 24.0 + vRowanLocal.y * 19.0 );
-             diffuseColor.rgb *= ( 0.98 + 0.032 * fleece ) * mix( 1.0, 0.88, dampPatch * ( 0.35 + 0.35 * uRowanDecay ) );
-           } else if ( vRowanKind < 1.5 ) {
+             float fleece = sin( vNickLocal.y * 860.0 ) * cos( ( vNickLocal.x + vNickLocal.z ) * 740.0 );
+             float dampPatch = 0.5 + 0.5 * sin( vNickLocal.x * 24.0 + vNickLocal.y * 19.0 );
+             diffuseColor.rgb *= ( 0.98 + 0.032 * fleece ) * mix( 1.0, 0.88, dampPatch * ( 0.35 + 0.35 * uNickDecay ) );
+           } else if ( vNickKind < 1.5 ) {
              // Ribbed hoodie hem & wrist cuffs
-             float rib = sin( ( vRowanLocal.x * 320.0 + vRowanLocal.z * 320.0 ) );
+             float rib = sin( ( vNickLocal.x * 320.0 + vNickLocal.z * 320.0 ) );
              diffuseColor.rgb *= 0.94 + 0.09 * rib;
-           } else if ( vRowanKind < 2.5 ) {
+           } else if ( vNickKind < 2.5 ) {
              // Black straight-leg denim diagonal twill
-             float twill = sin( vRowanLocal.y * 540.0 + ( vRowanLocal.x + vRowanLocal.z ) * 440.0 );
+             float twill = sin( vNickLocal.y * 540.0 + ( vNickLocal.x + vNickLocal.z ) * 440.0 );
              diffuseColor.rgb *= 0.97 + 0.045 * twill;
-           } else if ( vRowanKind < 3.5 ) {
+           } else if ( vNickKind < 3.5 ) {
              // Low-top suede/canvas & foxing grain
              diffuseColor.rgb *= 0.96 + 0.06 * ( fuzz - 0.5 );
-           } else if ( vRowanKind < 4.5 ) {
+           } else if ( vNickKind < 4.5 ) {
              // Wet tousled dark hair strands
-             float strand = sin( 760.0 * vRowanUv.y + 10.0 * sin( vRowanUv.x * 6.0 ) );
+             float strand = sin( 760.0 * vNickUv.y + 10.0 * sin( vNickUv.x * 6.0 ) );
              diffuseColor.rgb *= 0.93 + 0.14 * strand;
-           } else if ( vRowanKind < 5.5 ) {
+           } else if ( vNickKind < 5.5 ) {
              // Subtle cold-air warmth on cheeks/ears
-             float blush = length( ( vec2( abs( vRowanLocal.x ), vRowanLocal.y ) - vec2( 0.042, 0.065 ) ) * vec2( 44.0, 56.0 ) );
-             diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.86, 0.42, 0.36 ), 0.16 * exp( -blush * blush ) * step( 0.04, -vRowanLocal.z ) );
+             float blush = length( ( vec2( abs( vNickLocal.x ), vNickLocal.y ) - vec2( 0.042, 0.065 ) ) * vec2( 44.0, 56.0 ) );
+             diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.86, 0.42, 0.36 ), 0.16 * exp( -blush * blush ) * step( 0.04, -vNickLocal.z ) );
            }
          }`,
       )
@@ -457,21 +457,21 @@ function createRowanClothMaterial(uniforms: RowanShaderUniforms): THREE.MeshStan
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
          {
-           vec3 rowanWorldN = normalize( vRowanWorldN );
-           float rainCatch = smoothstep( 0.18, 0.88, rowanWorldN.y );
-           if ( vRowanKind < 0.5 ) {
+           vec3 nickWorldN = normalize( vNickWorldN );
+           float rainCatch = smoothstep( 0.18, 0.88, nickWorldN.y );
+           if ( vNickKind < 0.5 ) {
              // Wet-rain cotton fleece: matte in folds, damp sheen over shoulders & hood
-             roughnessFactor = mix( 0.86, 0.52, rainCatch * ( 0.55 + 0.3 * uRowanDecay ) );
-           } else if ( vRowanKind < 1.5 ) {
+             roughnessFactor = mix( 0.86, 0.52, rainCatch * ( 0.55 + 0.3 * uNickDecay ) );
+           } else if ( vNickKind < 1.5 ) {
              roughnessFactor = 0.88;
-           } else if ( vRowanKind < 2.5 ) {
+           } else if ( vNickKind < 2.5 ) {
              roughnessFactor = mix( 0.82, 0.62, rainCatch * 0.5 );
-           } else if ( vRowanKind < 3.5 ) {
+           } else if ( vNickKind < 3.5 ) {
              // Foxing rubber & wet suede glints
              roughnessFactor = mix( 0.68, 0.38, rainCatch * 0.65 );
-           } else if ( vRowanKind < 4.5 ) {
+           } else if ( vNickKind < 4.5 ) {
              roughnessFactor = 0.44;
-           } else if ( vRowanKind < 5.5 ) {
+           } else if ( vNickKind < 5.5 ) {
              roughnessFactor = 0.72;
            } else {
              roughnessFactor = 0.24;
@@ -482,27 +482,27 @@ function createRowanClothMaterial(uniforms: RowanShaderUniforms): THREE.MeshStan
         '#include <lights_fragment_end>',
         `#include <lights_fragment_end>
          {
-           vec3 wetWorldN = normalize( vRowanWorldN );
+           vec3 wetWorldN = normalize( vNickWorldN );
            float rainRimTop = smoothstep( 0.22, 0.9, wetWorldN.y );
            float edge = pow( 1.0 - abs( dot( normalize( normal ), normalize( vViewPosition ) ) ), 2.2 );
-           float rimLift = vRowanKind < 0.5 ? 0.058 : ( vRowanKind < 3.5 ? 0.044 : ( vRowanKind < 4.5 ? 0.052 : 0.028 ) );
-           float stormGlint = vRowanKind < 3.5 ? rainRimTop * ( 0.04 + 0.05 * uRowanWind ) : 0.0;
+           float rimLift = vNickKind < 0.5 ? 0.058 : ( vNickKind < 3.5 ? 0.044 : ( vNickKind < 4.5 ? 0.052 : 0.028 ) );
+           float stormGlint = vNickKind < 3.5 ? rainRimTop * ( 0.04 + 0.05 * uNickWind ) : 0.0;
            totalEmissiveRadiance += diffuseColor.rgb * 0.22 + vec3( 0.52, 0.68, 0.86 ) * ( edge * rimLift + stormGlint );
          }`,
       )
   }
-  mat.customProgramCacheKey = () => 'hollow-rowan-hoodie-v1'
+  mat.customProgramCacheKey = () => 'hollow-nick-hoodie-v1'
   return mat
 }
 
 /**
- * Live animated GLSL Digital Decay shader for the Nightloop back-of-hoodie print.
- * Seamlessly luma-blends the white geometric Nightloop diamond-and-star logo
+ * Live animated GLSL Digital Decay shader for the Supertask back-of-hoodie print.
+ * Seamlessly luma-blends the white geometric Supertask hexagon-chevron-diamond logo
  * onto the matte black hoodie with zero square edge, reacting live to `runtime.stormDecay`.
  */
-function createNightloopDigitalDecayMaterial(
+function createSupertaskDigitalDecayMaterial(
   texture: THREE.Texture,
-  uniforms: RowanShaderUniforms,
+  uniforms: NickShaderUniforms,
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
@@ -568,7 +568,7 @@ function createNightloopDigitalDecayMaterial(
         return fract( ( p3.x + p3.y ) * p3.z );
       }
 
-      // Map patch UV (0..1) into the 1024x1024 Nightloop logo preserving exact 1:1
+      // Map patch UV (0..1) into the 1024x1024 Supertask logo preserving exact 1:1
       // aspect ratio while leaving margin for horizontal glitch tears and flaking pixels.
       vec2 toLogoUv( vec2 uv ) {
         return vec2( ( uv.x - 0.5 ) * 0.48 + 0.5, ( uv.y - 0.55 ) * 0.575 + 0.5 );
@@ -630,7 +630,7 @@ function createNightloopDigitalDecayMaterial(
         float maskB = sampleLogoMask( blockUv - vec2( chroma, 0.0 ) );
 
         // Progressive bottom-up pixel-block erosion + sparse internal micro-dropouts.
-        // Always retains core readability of the Nightloop mark even at decay = 1.0.
+        // Always retains core readability of the Supertask hexagon even at decay = 1.0.
         float bottomErode = smoothstep( 0.0, 1.0, decayFrontier * ( 0.52 + 0.72 * d ) );
         float cellKill = step( 1.0 - bottomErode * 0.78, nCoarse * 0.65 + nFine * 0.35 );
         float innerDropout = step( 0.985 - 0.16 * d - 0.05 * burst, hash21( fineCell + vec2( floor( uTime * 3.0 ) * 0.17, 9.1 ) ) );
@@ -789,7 +789,7 @@ function buildHoodieTorso(torso: JointGroup) {
   }
 
   // Bunched pullover hood resting naturally at the back collar & upper shoulders.
-  // Stays strictly above y = 0.34 so the Nightloop back print below is unobstructed.
+  // Stays strictly above y = 0.34 so the Supertask back print below is unobstructed.
   loft(
     torso,
     COL_HOODIE_DARK,
@@ -1069,12 +1069,12 @@ function buildHeadAndHair(head: JointGroup): JointGroup[] {
     )
   }
 
-  buildRowanBeard(head)
+  buildNickBeard(head)
 
   return eyes
 }
 
-function buildRowanBeard(head: JointGroup) {
+function buildNickBeard(head: JointGroup) {
   // Contoured lower-jaw & chin cradle wrapping up to both cheekbones.
   loft(
     head,
@@ -1395,34 +1395,34 @@ function bendLimb(d: THREE.Vector3, upper: number, lower: number, fold: number, 
   return fold * flex
 }
 
-interface RowanGait extends Gait {
+interface NickGait extends Gait {
   /** 0..1 Storm Road emotional decay (slump, head drop, heavier stride). */
   decay?: number
 }
 
-interface RowanFigure extends Figure {
+interface NickFigure extends Figure {
   pose(
     time: number,
     phase: number,
     walking: number,
     run: number,
     ground?: (x: number, z: number) => number,
-    gait?: RowanGait,
+    gait?: NickGait,
   ): void
   setDecayVisual(time: number, decay: number, wind: number, walking: number): void
   dispose(): void
 }
 
-function makeRowan(castShadow = true): RowanFigure {
-  const uniforms: RowanShaderUniforms = {
+function makeNick(castShadow = true): NickFigure {
+  const uniforms: NickShaderUniforms = {
     uTime: { value: 0 },
     uDecay: { value: 0 },
     uWind: { value: 0 },
   }
 
-  const clothMat = createRowanClothMaterial(uniforms)
-  const nightloopTex = new THREE.TextureLoader().load(
-    NIGHTLOOP_LOGO_URL,
+  const clothMat = createNickClothMaterial(uniforms)
+  const supertaskTex = new THREE.TextureLoader().load(
+    SUPERTASK_LOGO_URL,
     (tex) => {
       tex.anisotropy = 4
       tex.needsUpdate = true
@@ -1430,16 +1430,16 @@ function makeRowan(castShadow = true): RowanFigure {
     undefined,
     () => {},
   )
-  nightloopTex.colorSpace = THREE.NoColorSpace
-  nightloopTex.wrapS = THREE.ClampToEdgeWrapping
-  nightloopTex.wrapT = THREE.ClampToEdgeWrapping
-  nightloopTex.minFilter = THREE.LinearMipmapLinearFilter
-  nightloopTex.magFilter = THREE.LinearFilter
+  supertaskTex.colorSpace = THREE.NoColorSpace
+  supertaskTex.wrapS = THREE.ClampToEdgeWrapping
+  supertaskTex.wrapT = THREE.ClampToEdgeWrapping
+  supertaskTex.minFilter = THREE.LinearMipmapLinearFilter
+  supertaskTex.magFilter = THREE.LinearFilter
 
-  const nightloopMat = createNightloopDigitalDecayMaterial(nightloopTex, uniforms)
-  const nightloopGeo = buildNightloopBackGeometry()
+  const supertaskMat = createSupertaskDigitalDecayMaterial(supertaskTex, uniforms)
+  const supertaskGeo = buildSupertaskBackGeometry()
 
-  const root = joint(null, 'Rowan')
+  const root = joint(null, 'Nick')
   const hips = joint(root, 'Pelvis', 0, STAND, 0)
   // Pelvis denim seat block bridging hip joints cleanly beneath the hoodie hem.
   oval(hips, COL_JEANS, KIND_DENIM, 0, -0.015, 0.002, 0.122, 0.072, 0.082)
@@ -1447,16 +1447,16 @@ function makeRowan(castShadow = true): RowanFigure {
   const torso = joint(hips, 'Torso', 0, 0, 0)
   buildHoodieTorso(torso)
 
-  const nightloopMesh = new THREE.Mesh(nightloopGeo, nightloopMat)
-  nightloopMesh.name = 'NightloopBackGraphic'
-  nightloopMesh.castShadow = false
-  nightloopMesh.receiveShadow = false
-  torso.add(nightloopMesh)
+  const supertaskMesh = new THREE.Mesh(supertaskGeo, supertaskMat)
+  supertaskMesh.name = 'SupertaskBackGraphic'
+  supertaskMesh.castShadow = false
+  supertaskMesh.receiveShadow = false
+  torso.add(supertaskMesh)
 
   const head = joint(torso, 'Head', 0, 0.514, -0.004)
   const eyes = buildHeadAndHair(head)
 
-  // Subtle cold-air breath sprite near Rowan's mouth (guarded for headless tests).
+  // Subtle cold-air breath sprite near Nick's mouth (guarded for headless tests).
   const breathTex = createBreathPuffTexture()
   const breathMat = breathTex
     ? new THREE.SpriteMaterial({
@@ -1480,7 +1480,7 @@ function makeRowan(castShadow = true): RowanFigure {
     s,
   }))
 
-  const ownedGeos: THREE.BufferGeometry[] = [nightloopGeo]
+  const ownedGeos: THREE.BufferGeometry[] = [supertaskGeo]
   root.traverse((node) => {
     const parts = (node as JointGroup).userData?.parts
     if (!parts) return
@@ -1530,7 +1530,7 @@ function makeRowan(castShadow = true): RowanFigure {
     walking: number,
     run: number,
     ground: (x: number, z: number) => number = () => 0,
-    gait: RowanGait = {},
+    gait: NickGait = {},
   ) {
     const stride = gait.stride ?? lerp(1.12, 1.95, run)
     const wade = gait.wade ?? 0
@@ -1686,8 +1686,8 @@ function makeRowan(castShadow = true): RowanFigure {
   function dispose() {
     for (const g of ownedGeos) g.dispose()
     clothMat.dispose()
-    nightloopMat.dispose()
-    nightloopTex.dispose()
+    supertaskMat.dispose()
+    supertaskTex.dispose()
     breathMat?.dispose()
     breathTex?.dispose()
   }
@@ -1696,9 +1696,9 @@ function makeRowan(castShadow = true): RowanFigure {
   return { root, head, feet, pose, sit, reach, palm, handQuat, setDecayVisual, dispose }
 }
 
-/** Playable Rowan (Peach) avatar — rain-drenched black Nightloop hoodie, jeans & low-top sneakers. */
-export function Rowan({ speedRef, poseRef, castShadow = true }: RowanProps) {
-  const figure = useMemo(() => makeRowan(castShadow), [castShadow])
+/** Playable Nick (Peach) avatar — rain-drenched black Supertask hoodie, jeans & low-top sneakers. */
+export function Nick({ speedRef, poseRef, castShadow = true }: NickProps) {
+  const figure = useMemo(() => makeNick(castShadow), [castShadow])
   const phase = useRef(0)
   const walking = useRef(0)
   const running = useRef(0)
@@ -1727,12 +1727,12 @@ export function Rowan({ speedRef, poseRef, castShadow = true }: RowanProps) {
     decay.current = damp(decay.current, clamp01(runtime.stormDecay), 3.5, dt)
     wind.current = damp(wind.current, clamp01(runtime.headwind), 4, dt)
 
-    // Keep Rowan's planted sneakers locked to world travel at ROWAN_SCALE while
+    // Keep Nick's planted sneakers locked to world travel at NICK_SCALE while
     // sharing the exact `strideRate` footstep phase with CharacterController.
-    const rowanStride = strideLength(Math.max(0.55, speed / GIRL_SCALE)) * (GIRL_SCALE / ROWAN_SCALE)
+    const nickStride = strideLength(Math.max(0.55, speed / GIRL_SCALE)) * (GIRL_SCALE / NICK_SCALE)
 
     figure.pose(state.clock.elapsedTime, phase.current, walking.current, running.current, undefined, {
-      stride: rowanStride,
+      stride: nickStride,
       wind: wind.current,
       turn: turning.current,
       decay: decay.current,
@@ -1742,9 +1742,9 @@ export function Rowan({ speedRef, poseRef, castShadow = true }: RowanProps) {
     runtime.posing?.(figure, dt, state.clock.elapsedTime)
   })
 
-  // Modelled facing -Z (front) with Nightloop back graphic on +Z; story faces +Z.
+  // Modelled facing -Z (front) with Supertask back graphic on +Z; story faces +Z.
   return (
-    <group name="rowan" rotation={[0, Math.PI, 0]} scale={ROWAN_SCALE}>
+    <group name="nick" rotation={[0, Math.PI, 0]} scale={NICK_SCALE}>
       <primitive object={figure.root} />
     </group>
   )

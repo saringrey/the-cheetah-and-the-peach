@@ -39,11 +39,11 @@ import {
 /**
  * SIGNAL DECAY — hour 486, inside a fracturing digital memory.
  *
- * Rowan walks on floating tiles of fractured plaza concrete over a luminous
+ * Nick walks on floating tiles of fractured plaza concrete over a luminous
  * Bit-Sea. Three corrupted sectors are recompiled by hand — a frozen gravity
  * vortex, a compile pad that wants real weight, and a core archive beyond a
- * suspension bridge that sags under him — to rebuild one memory: Wren, and a
- * white sedan. Every solid thing here is a body in one broad physics world.
+ * suspension bridge that sags under him — to rebuild one memory: Mari, and a
+ * white Corolla. Every solid thing here is a body in one broad physics world.
  *
  * Coordinates: x east, z south, north is -z.
  */
@@ -365,7 +365,7 @@ function useDecayMaterial(field: DecayField, base: string, glowAmount = 1, erosi
 /** Eases the shared decay toward its target, decays flash pulses, and never leaks past unmount. */
 function DecayDriver({ field }: { field: DecayField }) {
   useLayoutEffect(() => {
-    // WorldSetup (an earlier sibling) has just zeroed the chapter; Rowan starts badly frayed.
+    // WorldSetup (an earlier sibling) has just zeroed the chapter; Nick starts badly frayed.
     runtime.stormDecay = 0.88
     field.target = 0.88
     return () => {
@@ -578,7 +578,7 @@ function shorePoints() {
 }
 
 /**
- * Invisible shoreline: circles laid just outside the dry-ground contour so Rowan
+ * Invisible shoreline: circles laid just outside the dry-ground contour so Nick
  * stops at the water's edge on slopes and cliffs alike.
  */
 function buildShoreColliders(): Collider[] {
@@ -624,7 +624,7 @@ function Shore() {
 }
 
 /**
- * Nothing in this level should ever leave Rowan swimming. If a collision gap lets
+ * Nothing in this level should ever leave Nick swimming. If a collision gap lets
  * him slip into the sea he is set back on the last dry footing, in a ring of light.
  */
 function SeaGuard({ onSplash }: { onSplash: (x: number, z: number) => void }) {
@@ -1048,7 +1048,7 @@ const VoxelEmbers = memo(function VoxelEmbers() {
 })
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Authored solids: one list feeds both Rowan's colliders and the physics world
+ * Authored solids: one list feeds both Nick's colliders and the physics world
  * ──────────────────────────────────────────────────────────────────────────── */
 
 type Solid =
@@ -1431,9 +1431,9 @@ function makeTerminalTexture() {
   ctx.fillRect(0, 0, 256, 192)
   ctx.font = '13px monospace'
   const lines: [string, string][] = [
-    ['#5ce1e6', '> memory.restore --target Wren'],
-    ['#5ce1e6', '> source: one ordinary'],
-    ['#5ce1e6', '  evening'],
+    ['#5ce1e6', '> memory.restore --target Mari'],
+    ['#5ce1e6', '> source: every night I could'],
+    ['#5ce1e6', '  not sleep'],
     ['#9ad9de', '> uptime ........ 486 h'],
     ['#9ad9de', '> sectors ........ 0 / 3'],
     ['#ff4f79', '> WARNING: unreadable x3'],
@@ -1628,7 +1628,7 @@ const MemoryFrames = memo(function MemoryFrames({ field }: { field: DecayField }
   )
 })
 
-/** The torn Nightloop-print banner: a diamond and a star, ripped along the hem. */
+/** The torn Supertask-print banner: hexagon, chevron, diamond, ripped along the hem. */
 function makeBannerTexture() {
   const c = document.createElement('canvas')
   c.width = 256
@@ -1640,19 +1640,27 @@ function makeBannerTexture() {
   ctx.lineWidth = 7
   ctx.lineJoin = 'round'
   ctx.beginPath()
-  ctx.moveTo(128, 30)
-  ctx.lineTo(194, 96)
-  ctx.lineTo(128, 162)
-  ctx.lineTo(62, 96)
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI / 3) * i - Math.PI / 2
+    const x = 128 + Math.cos(a) * 62
+    const y = 96 + Math.sin(a) * 62
+    if (i === 0) ctx.moveTo(x, y)
+    else ctx.lineTo(x, y)
+  }
   ctx.closePath()
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.moveTo(98, 84)
+  ctx.lineTo(128, 112)
+  ctx.lineTo(158, 84)
   ctx.stroke()
   ctx.fillStyle = '#d8e6f0'
   ctx.beginPath()
-  ctx.moveTo(128, 58)
-  ctx.quadraticCurveTo(133, 91, 166, 96)
-  ctx.quadraticCurveTo(133, 101, 128, 134)
-  ctx.quadraticCurveTo(123, 101, 90, 96)
-  ctx.quadraticCurveTo(123, 91, 128, 58)
+  ctx.moveTo(128, 120)
+  ctx.lineTo(144, 136)
+  ctx.lineTo(128, 152)
+  ctx.lineTo(112, 136)
+  ctx.closePath()
   ctx.fill()
   // Glitch bars and flaking pixels.
   const rand = mulberry32(11)
@@ -1675,7 +1683,7 @@ function makeBannerTexture() {
 }
 
 /* ────────────────────────────────────────────────────────────────────────────
- * Cloth banners: Rowan physically parts them
+ * Cloth banners: Nick physically parts them
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const ClothBanner = memo(function ClothBanner({
@@ -2475,16 +2483,16 @@ function createSilhouetteMaterial(fillColor: string) {
   })
 }
 
-/** Wren and the white sedan: wireframe at first, filling with champagne gold as the memory holds. */
+/** Mari and the white Corolla: wireframe at first, filling with champagne gold as the memory holds. */
 const ReunionFigures = memo(function ReunionFigures({ state }: { state: ArchiveState }) {
-  const wren = useMemo(() => createSilhouetteMaterial('#ffb877'), [])
+  const mari = useMemo(() => createSilhouetteMaterial('#ffb877'), [])
   const car = useMemo(() => createSilhouetteMaterial('#fff0dc'), [])
   useLayoutEffect(
     () => () => {
-      wren.dispose()
+      mari.dispose()
       car.dispose()
     },
-    [wren, car],
+    [mari, car],
   )
   const gy = signalDecayBaseHeight(REUNION_C[0], REUNION_C[1])
   const yaw = -0.62
@@ -2492,7 +2500,7 @@ const ReunionFigures = memo(function ReunionFigures({ state }: { state: ArchiveS
     const dt = Math.min(rawDt, 0.05)
     state.reveal = damp(state.reveal, state.revealTarget, 1.1, dt)
     state.fill = damp(state.fill, state.fillTarget, 0.7, dt)
-    for (const m of [wren, car]) {
+    for (const m of [mari, car]) {
       m.uniforms.uTime.value = frame.clock.elapsedTime
       m.uniforms.uReveal.value = state.reveal
       m.uniforms.uFill.value = state.fill
@@ -2507,7 +2515,7 @@ const ReunionFigures = memo(function ReunionFigures({ state }: { state: ArchiveS
   ]
   return (
     <group position={[REUNION_C[0], gy, REUNION_C[1]]} rotation={[0, yaw, 0]}>
-      {/* the sedan, nose toward +z */}
+      {/* the Corolla, nose toward +z */}
       <group position={[1.6, 0, 0]}>
         <mesh geometry={geo.box()} material={car} position={[0, 0.66, 0]} scale={[1.7, 0.6, 4.3]} />
         <mesh geometry={geo.box()} material={car} position={[0, 1.2, -0.25]} scale={[1.5, 0.55, 2.3]} />
@@ -2516,15 +2524,15 @@ const ReunionFigures = memo(function ReunionFigures({ state }: { state: ArchiveS
           <mesh key={i} geometry={geo.cylinder(14)} material={car} position={[x, 0.32, z]} rotation={[0, 0, Math.PI / 2]} scale={[0.64, 0.24, 0.64]} />
         ))}
       </group>
-      {/* Wren, leaning on the hood, a little to one side */}
+      {/* Mari, leaning on the hood, a little to one side */}
       <group position={[-0.4, 0, 0.9]} rotation={[0, 0.9, 0.05]}>
-        <mesh geometry={geo.capsule(8)} material={wren} position={[-0.1, 0.46, 0]} scale={[0.14, 0.62, 0.14]} />
-        <mesh geometry={geo.capsule(8)} material={wren} position={[0.12, 0.46, 0.02]} scale={[0.14, 0.62, 0.14]} />
-        <mesh geometry={geo.cone(12)} material={wren} position={[0, 0.98, 0]} scale={[0.62, 0.6, 0.62]} />
-        <mesh geometry={geo.capsule(8)} material={wren} position={[0, 1.38, 0]} scale={[0.36, 0.42, 0.26]} />
-        <mesh geometry={geo.capsule(8)} material={wren} position={[0.3, 1.34, 0.2]} rotation={[0.9, 0, -0.5]} scale={[0.1, 0.48, 0.1]} />
-        <mesh geometry={geo.sphere(12)} material={wren} position={[0, 1.78, 0]} scale={[0.3, 0.34, 0.3]} />
-        <mesh geometry={geo.sphere(10)} material={wren} position={[0, 1.78, -0.1]} scale={[0.36, 0.4, 0.3]} />
+        <mesh geometry={geo.capsule(8)} material={mari} position={[-0.1, 0.46, 0]} scale={[0.14, 0.62, 0.14]} />
+        <mesh geometry={geo.capsule(8)} material={mari} position={[0.12, 0.46, 0.02]} scale={[0.14, 0.62, 0.14]} />
+        <mesh geometry={geo.cone(12)} material={mari} position={[0, 0.98, 0]} scale={[0.62, 0.6, 0.62]} />
+        <mesh geometry={geo.capsule(8)} material={mari} position={[0, 1.38, 0]} scale={[0.36, 0.42, 0.26]} />
+        <mesh geometry={geo.capsule(8)} material={mari} position={[0.3, 1.34, 0.2]} rotation={[0.9, 0, -0.5]} scale={[0.1, 0.48, 0.1]} />
+        <mesh geometry={geo.sphere(12)} material={mari} position={[0, 1.78, 0]} scale={[0.3, 0.34, 0.3]} />
+        <mesh geometry={geo.sphere(10)} material={mari} position={[0, 1.78, -0.1]} scale={[0.36, 0.4, 0.3]} />
       </group>
     </group>
   )
@@ -2820,7 +2828,7 @@ function SimDriver({ stage, sea, waves, compiledCount, onPadLatched }: SimDriver
       audio.playPhysicsCue('impact', clamp01(stats.maxImpact))
     }
 
-    // Relay bells swing under their own pendulum, nudged by Rowan and by shockwaves.
+    // Relay bells swing under their own pendulum, nudged by Nick and by shockwaves.
     const p = runtime.playerPos
     for (let i = 0; i < stage.bells.length; i++) {
       const bell = stage.bells[i]
@@ -2898,7 +2906,7 @@ const Banners = memo(function Banners({ stage }: { stage: Stage }) {
   )
 })
 
-/** Rowan cannot stand on the compile plate himself: only weight he pushes there counts. */
+/** Nick cannot stand on the compile plate himself: only weight he pushes there counts. */
 function PadGuard() {
   useColliders(() => [{ kind: 'circle', x: PAD_POS[0], z: PAD_POS[1], r: 1.75, noCam: true }], [])
   return null
@@ -3147,7 +3155,7 @@ export function SignalDecayScene() {
       spawn={{ position: [SPAWN[0], 0, SPAWN[1]], facing: Math.PI }}
       ambience="signalDecay"
       music="signalDecay"
-      avatar="rowan"
+      avatar="nick"
       surface="stone"
       stars={0.4}
       wind={0.3}

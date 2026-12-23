@@ -3,6 +3,8 @@
  *
  * Everything here is safe to edit. Colors are hex strings.
  * This file owns appearance, names, and the final car-memory composition.
+ *
+ * See PERSONALIZE.md for a walkthrough.
  */
 
 export interface GirlAppearance {
@@ -105,7 +107,7 @@ export interface CarMemoryConfig {
 }
 
 export const GIRL: GirlAppearance = {
-  displayName: 'Wren',
+  displayName: 'Maggi',
   skin: '#f2c9a8',
   hair: '#141419',
   coat: '#1b1c20',
@@ -117,7 +119,7 @@ export const GIRL: GirlAppearance = {
 }
 
 export const PERSON: PersonAppearance = {
-  displayName: 'Rowan',
+  displayName: 'Nick',
   skin: '#e3b28c',
   hair: '#2c1e18',
   hairShadow: '#1d130f',
@@ -172,7 +174,7 @@ export const CAR_MEMORY: CarMemoryConfig = {
   },
   mirror: {
     showReflection: true,
-    reflectionText: 'PEARL',
+    reflectionText: 'JEWEL',
     reverseText: true,
     showCharm: true,
   },
@@ -190,13 +192,13 @@ export const CAR_MEMORY: CarMemoryConfig = {
 }
 
 /**
- * The parking lot itself. 
+ * The parking lot itself. These details are what make it *your* parking lot.
  */
 export const PARKING_LOT = {
   /** Legacy edge-sign field; kept editable for backward compatibility. */
   signText: null as string | null,
   /** Closed storefront sign behind the car. */
-  storeSign: 'PEARL',
+  storeSign: 'JEWEL',
   storeSignColor: '#ed1731',
   /** Which parking space the car sits in, counted from the left. 0-7. */
   carSpace: 3,

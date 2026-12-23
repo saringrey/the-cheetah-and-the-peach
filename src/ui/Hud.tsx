@@ -39,15 +39,17 @@ const HANDS_STEP_LABELS: Record<HandsStep, string> = {
 }
 
 const SHIMMER_ANCHORS = [
-  'follow the porch light',
-  'how it works',
-  'like magic',
-  'exactly as you are',
-  'only a few steps behind',
-  'lunch by the pond',
+  'my little light',
+  'angel',
+  'fascinating',
+  'magical',
+  'just how you are',
+  'always right behind you',
+  'kiss at lunch',
+  'imperfections',
   'cheetah',
   'peach',
-  'wren',
+  'mari',
 ] as const
 
 function isSpecialShimmerLine(line: DialogueLine): boolean {
@@ -181,7 +183,7 @@ export function Hud() {
     setHandsHud(null)
   }, [chapter])
 
-  // Poll Harbor Park exploration progress safely outside React's render loop.
+  // Poll Liberty Park exploration progress safely outside React's render loop.
   useEffect(() => {
     if ((chapter !== 'stormRoad' && chapter !== 'afterRain' && chapter !== 'signalDecay') || phase !== 'playing') {
       setMissionProgressText(null)
@@ -257,7 +259,7 @@ export function Hud() {
     return () => observer.disconnect()
   }, [])
 
-  // Contract D: Alder Run Complete Overlay listener.
+  // Contract D: Ty Warner Run Complete Overlay listener.
   useEffect(() => {
     const onRunComplete = (event: Event) => {
       const detail = (event as CustomEvent<RunCompletePayload | undefined>).detail
@@ -470,7 +472,7 @@ export function Hud() {
       ) : null}
 
       {showInterstitial ? (
-        showInterstitial.includes('HARBOR PARK. TOTAL DARKNESS') ? (
+        showInterstitial.includes('LIBERTY PARK. TOTAL FUCKING DARKNESS') ? (
           <div className="interstitial interstitial--darkness" role="status" aria-live="polite">
             <p className="interstitial__darkness-text">{showInterstitial}</p>
           </div>
@@ -596,8 +598,8 @@ export function Hud() {
             <WinterPanelMotes />
             <div className="panel__core hud__run-complete-core">
               <span className="hud__run-complete-eyebrow">Run Complete</span>
-              <p className="hud__run-complete-line">still... only a few steps behind</p>
-              <p className="hud__run-complete-names">Wren &amp; Rowan</p>
+              <p className="hud__run-complete-line">still... always right behind you &lt;3</p>
+              <p className="hud__run-complete-names">Maggi &amp; Nick</p>
               <p className="hud__run-complete-note">This run is complete.</p>
               <button
                 ref={returnTitleBtnRef}

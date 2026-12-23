@@ -1064,7 +1064,7 @@ const ParkLandscapingProps = memo(function ParkLandscapingProps({
 })
 
 /**
- * Dense, sightline-breaking Alder Park vegetation & landscaping system:
+ * Dense, sightline-breaking Ty Warner Park vegetation & landscaping system:
  * trailside ornamental fountain grasses, multi-chamber woodland tree groves,
  * dense undergrowth, and instanced real-world park landscaping details.
  */

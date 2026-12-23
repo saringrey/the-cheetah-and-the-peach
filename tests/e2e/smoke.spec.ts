@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test'
-import { FINAL_LINE } from '../../src/content/finalMessage'
 
 /**
  * Smoke test for the whole journey's skeleton:
@@ -96,8 +95,11 @@ test('ending overlay can be reached through debug mode and completion saves', as
 
   await page.getByTestId('debug-ending').click()
   await page.keyboard.press('Shift+Backquote')
-  await expect(page.getByText(FINAL_LINE)).toBeVisible({ timeout: 30_000 })
-  const endingPhoto = page.getByRole('img', { name: /Rowan and Wren standing together/ })
+  // The note (11s) and deliberate silence (7s) precede the first group.
+  await expect(page.getByText('Every road was leading here.')).toBeVisible({ timeout: 30_000 })
+  // The full message plays out; completion is marked.
+  await expect(page.getByText('I love you.')).toBeVisible({ timeout: 60_000 })
+  const endingPhoto = page.getByRole('img', { name: /Cheetah as a child/ })
   await expect(endingPhoto).toBeVisible()
   await expect
     .poll(() => endingPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth))
@@ -142,7 +144,7 @@ test('memories unlock via debug and appear in the journal', async ({ page }) => 
   await expect(page.getByText('What she kept')).toBeVisible({ timeout: 5_000 })
   await expect(page.getByText('6 of 6 found')).toBeVisible()
   await expect(page.getByText('A pressed flower')).toBeVisible()
-  const journalPhoto = page.getByRole('img', { name: /small cheetah sitting beside a peach/ })
+  const journalPhoto = page.getByRole('img', { name: /Cheetah as a child/ })
   await expect(journalPhoto).toBeVisible()
   await expect
     .poll(() => journalPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth))

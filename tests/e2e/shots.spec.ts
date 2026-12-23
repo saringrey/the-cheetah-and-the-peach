@@ -124,7 +124,7 @@ test('capture every region', async ({ page }) => {
   await page.screenshot({ path: 'shots/09-ending.png' })
 })
 
-test('capture the lit Alder Park sign close-up', async ({ page }) => {
+test('capture the lit Ty Warner Park sign close-up', async ({ page }) => {
   test.setTimeout(90_000)
   await boot(page)
   await page.getByRole('button', { name: 'New Game' }).click()

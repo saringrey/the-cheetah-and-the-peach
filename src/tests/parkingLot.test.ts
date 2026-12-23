@@ -16,8 +16,8 @@ describe('final car memory staging', () => {
     expect(CAR_MEMORY.seats.person.position[0]).toBeGreaterThan(0)
   })
 
-  it('keeps the closed PEARL store behind a road-facing car', () => {
-    expect(PARKING_LOT.storeSign).toBe('PEARL')
+  it('keeps the closed JEWEL store behind a road-facing car', () => {
+    expect(PARKING_LOT.storeSign).toBe('JEWEL')
     expect(CAR_MEMORY.layout.storeZ).toBeLessThan(CAR_MEMORY.layout.carZ)
     expect(CAR_MEMORY.layout.carZ).toBeLessThan(CAR_MEMORY.layout.roadZ)
     expect(CAR_MEMORY.layout.carForward).toEqual([0, 0, 1])
@@ -60,7 +60,7 @@ describe('final car memory staging', () => {
       parking.indexOf('const onGetIn'),
     )
 
-    expect(APPROACH_SONG, 'the public edition ships no licensed track').toBeNull()
+    expect(APPROACH_SONG).toBe('/audio/music/approach.mp3')
     expect(transition).toContain('audio.preloadOptional(APPROACH_SONG)')
     expect(sceneEntry).toBeGreaterThan(0)
     expect(sceneEntry).toBeLessThan(delayedIntro)

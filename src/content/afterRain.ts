@@ -1,8 +1,8 @@
 /**
  * THE QUIET HOURS — Level 3.5 content. 4:12 a.m., after the storm.
  *
- * Played as Wren. A hushed pre-dawn sanctuary between the Storm Road and the
- * Fairmoor PEARL lot: three unsent drafts folded along the shore, three late
+ * Played as Mari. A hushed pre-dawn sanctuary between the Storm Road and the
+ * Westmont JEWEL lot: three unsent drafts folded along the shore, three late
  * radio stations, a frosted window, and a pier where he is waiting.
  *
  * Keep it short and quiet. Nobody wins anything here; they just come back.
@@ -17,9 +17,9 @@ export type UnsentDraftId = 'draft-19' | 'draft-58' | 'draft-99'
 
 export interface UnsentDraft {
   id: UnsentDraftId
-  /** e.g. "First draft · 2:07 a.m." */
+  /** e.g. "Draft nineteen · 2:07 a.m." */
   numberLabel: string
-  /** The hesitant line he struck out. */
+  /** The hesitant, too-clever line he struck out. */
   crossedOut: string
   /** The plain truth he never sent. */
   lines: string[]
@@ -41,28 +41,40 @@ export interface RadioMemoryStation {
 export const UNSENT_DRAFTS: readonly UnsentDraft[] = [
   {
     id: 'draft-19',
-    numberLabel: 'First draft · 2:07 a.m.',
-    crossedOut: 'Hope your night is going well, no need to reply.',
-    lines: ['I am sorry about how I said it.', 'I was worried, and it came out loud.', 'None of it was about you.'],
-    herThought: 'So he was worried too.',
+    numberLabel: 'Draft nineteen · 2:07 a.m.',
+    crossedOut: 'Hey, hope your night is going okay, no pressure at all.',
+    lines: [
+      'I am sorry for how I said it.',
+      'I was scared, and I got loud.',
+      'You were never the thing I was angry at.',
+    ],
+    herThought: 'He was scared too. I think I always knew that.',
     shorePosition: [11.5, 31.0],
     boatTarget: [6, 24],
   },
   {
     id: 'draft-58',
-    numberLabel: 'Second draft · 3:14 a.m.',
-    crossedOut: 'Perhaps we should talk about this some other week.',
-    lines: ['I do not want to wait a week.', 'I would rather get it wrong tonight', 'than get it right too late.'],
-    herThought: 'That one sounds more like him.',
+    numberLabel: 'Draft fifty-eight · 3:14 a.m.',
+    crossedOut: 'Maybe we both just need some space to figure things out.',
+    lines: [
+      'I do not need space from you.',
+      'I need you, just how you are.',
+      'Every song tonight sounds like you.',
+    ],
+    herThought: 'Every song reminded him of me. Every one reminded me of him.',
     shorePosition: [13.5, -20.5],
     boatTarget: [8, -14],
   },
   {
     id: 'draft-99',
-    numberLabel: 'Last draft · 4:02 a.m.',
-    crossedOut: 'I understand if you have already gone home.',
-    lines: ['I will be at the pier when the sky turns.', 'You do not have to say anything.', 'I am only a few steps behind, Wren.'],
-    herThought: 'A few steps. I can manage a few steps.',
+    numberLabel: 'Draft ninety-nine · 4:02 a.m.',
+    crossedOut: 'I understand if you never want to hear from me again.',
+    lines: [
+      'I will be at the pier when the sky turns.',
+      'You do not have to say anything.',
+      'I am right behind you, Mari. I always was.',
+    ],
+    herThought: 'Right behind me. Even in the dark.',
     shorePosition: [-16.5, -13.0],
     boatTarget: [-8, -2],
   },
@@ -70,33 +82,33 @@ export const UNSENT_DRAFTS: readonly UnsentDraft[] = [
 
 export const RADIO_MEMORIES: readonly RadioMemoryStation[] = [
   {
-    id: 'fairmoor-late',
+    id: 'westmont-late',
     frequency: '88.7 FM',
-    title: 'Fairmoor, late',
+    title: 'Westmont, late',
     lines: [
-      { speaker: null, text: 'Static, then a slow song. The same one from the Pearl lot.' },
-      { speaker: 'Rowan', text: 'The dome light on, two coffees going cold on the dash.' },
-      { speaker: null, text: 'She had been explaining the plot of a film neither of them finished.' },
+      { speaker: null, text: 'Static, then a slow song. The same one from the JEWEL lot.' },
+      { speaker: 'Nick', text: 'Your white Corolla, the dome light on. Two Dunkin cups going cold.' },
+      { speaker: null, text: 'She had laughed so hard she forgot to be tired.' },
     ],
   },
   {
-    id: 'harbor-dusk',
+    id: 'liberty-dusk',
     frequency: '93.1 FM',
-    title: 'Harbor Park, dusk',
+    title: 'Liberty Park, dusk',
     lines: [
-      { speaker: null, text: 'A soft guitar through the hiss. Harbor Park, the sky going peach.' },
-      { speaker: 'Wren', text: 'Biscuit and Comet are going to be so jealous we got the good bench.' },
-      { speaker: 'Rowan', text: 'Lunch by the pond tomorrow?' },
+      { speaker: null, text: 'A soft guitar through the hiss. Liberty Park, the sky going peach.' },
+      { speaker: 'Maggi', text: 'Durk and Apollo are going to be so jealous we got the good bench.' },
+      { speaker: 'Nick', text: 'Kiss at lunch tomorrow?' },
     ],
   },
   {
     id: 'every-night',
     frequency: '101.9 FM',
-    title: 'The late show',
+    title: 'Every night I could not sleep',
     lines: [
-      { speaker: null, text: 'Only a hum. Then, under it, a voice she knows.' },
-      { speaker: 'Rowan', text: 'This one goes out to anybody taking the long way home.' },
-      { speaker: null, text: 'He always did want to be a radio host.' },
+      { speaker: null, text: 'Only a hum. Then, under it, a voice she knows better than her own.' },
+      { speaker: 'Nick', text: 'Every night I could not sleep, I played you the long way home.' },
+      { speaker: null, text: 'Every song that reminded him of her. All of them, still on.' },
     ],
   },
 ]
@@ -108,12 +120,16 @@ export const FROST_GLASS_CONFIG: {
   afterDialogue: DialogueLine[]
 } = {
   promptHint: 'Breathe on the glass',
-  revealedSketchTitle: 'We were here',
-  revealedWhisper: 'lunch by the pond? · follow the porch light',
+  revealedSketchTitle: 'Forever, I love',
+  revealedWhisper: 'kiss at lunch? · my little light',
   afterDialogue: [
     { speaker: null, text: 'Her breath clears a small circle in the frost.' },
-    { speaker: null, text: 'A heart drawn with one finger, and three words: “we were here.”', shimmer: true },
-    { speaker: null, text: 'Under it, in his hand: “lunch by the pond? · follow the porch light.”', shimmer: true },
+    {
+      speaker: null,
+      text: 'A child’s ballpoint heart, glowing: “forever, i love.”',
+      shimmer: true,
+    },
+    { speaker: null, text: 'And under it, in his hand: “kiss at lunch? · my little light.”', shimmer: true },
     { speaker: null, text: 'It was here the whole time, under the cold.' },
   ],
 }
@@ -124,17 +140,17 @@ export const AFTER_RAIN_DIALOGUE: Record<string, DialogueLine[]> = {
     { speaker: null, text: 'Everything is wet and silver, and so quiet she can hear the eaves.' },
     { speaker: null, text: 'Something folded is glimmering along the water’s edge.' },
   ],
-  'afterRain.coffeeCups': [
-    { speaker: null, text: 'Two paper coffee cups on the rail, one on each side. Both long cold.' },
-    { speaker: null, text: 'One has a lid drawn on in pen. That was a whole argument once.' },
+  'afterRain.dunkinCups': [
+    { speaker: null, text: 'Two Dunkin cups on the rail, one on each side. Both long cold.' },
+    { speaker: null, text: 'He always bought two. He never once asked why she took the straw.' },
   ],
   'afterRain.swings': [
-    { speaker: null, text: 'Two swings, just like the ones at Alder, turning in no wind at all.' },
-    { speaker: null, text: 'She sits. The chains are cold. It is a good spot anyway.' },
+    { speaker: null, text: 'Two swings at Ty Warner, still dripping, turning in no wind at all.' },
+    { speaker: null, text: 'She sits. The chains are cold. It still feels like theirs.' },
   ],
   'afterRain.conservatoryToast': [
     { speaker: null, text: 'Cinnamon-sugar crumbs on a saucer, and a dog-eared hardcover beside them.' },
-    { speaker: null, text: 'The corner is folded two pages before the ending.' },
+    { speaker: null, text: 'The corner is folded where he stopped reading to look at her instead.' },
     { speaker: null, text: 'Somebody has kept this warm. Somebody was hoping.', shimmer: true },
   ],
   'afterRain.pierNotYet': [
@@ -143,16 +159,17 @@ export const AFTER_RAIN_DIALOGUE: Record<string, DialogueLine[]> = {
   ],
   'afterRain.reunion': [
     { speaker: null, text: 'He is at the very end of the pier, with his back to the dawn.' },
-    { speaker: 'Rowan', text: 'Wren. You came.' },
-    { speaker: 'Wren', text: 'I read the notes. The crossed-out parts too.' },
-    { speaker: 'Rowan', text: 'The crossed-out parts were not finished.' },
-    { speaker: 'Wren', text: 'They were the best bits.' },
-    { speaker: 'Rowan', text: 'I am sorry about the storm.' },
-    { speaker: 'Wren', text: 'So am I. We both got very loud for two people who agree.' },
-    { speaker: 'Rowan', text: 'I walked to Fernley and back. I kept looking over my shoulder for you.' },
-    { speaker: 'Wren', text: 'I was only a few steps behind, Rowan.', shimmer: true },
+    { speaker: 'Nick', text: 'Maggi. You came.' },
+    { speaker: 'Maggi', text: 'I read the notes. All of them. The crossed-out parts too.' },
+    { speaker: 'Nick', text: 'I typed that at least one hundred times. None of them were ever right.' },
+    { speaker: 'Maggi', text: 'They were right enough.' },
+    { speaker: 'Nick', text: 'I am sorry about the storm. All of it. I was not angry at you.' },
+    { speaker: 'Maggi', text: 'I know. I was scared too. We were both so loud.' },
+    { speaker: 'Nick', text: 'I walked until my legs went numb. I kept hoping you were behind me.' },
+    { speaker: 'Maggi', text: 'Nick. I am always right behind you.', shimmer: true },
+    { speaker: 'Nick', text: 'My little light.', shimmer: true },
     { speaker: null, text: 'The sky goes the color of a peach. Neither of them says anything for a while.' },
-    { speaker: 'Rowan', text: 'Come with me? There is somewhere I want to show you again.', shimmer: true },
+    { speaker: 'Nick', text: 'Come with me? There is somewhere I want to be with you.', shimmer: true },
   ],
 }
 
@@ -160,7 +177,7 @@ export const AFTER_RAIN_WHISPERS: readonly string[] = [
   'It stopped raining a while ago. You can come out now.',
   'Nothing has to be fixed before sunrise.',
   'Breathe. The water is only water.',
-  'Someone left a lantern lit for you.',
-  'Tomorrow might be a softer day.',
+  'He is still awake, somewhere, thinking of you.',
+  'Maybe tomorrow will be kinder to you.',
   'Whatever was loud has gone quiet.',
 ]

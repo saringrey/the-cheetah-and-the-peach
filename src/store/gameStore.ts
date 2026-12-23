@@ -13,7 +13,7 @@ import {
 import type { DialogueLine } from '../content/dialogue'
 import {
   CHAPTER_TITLES,
-  HARBOR_PARK_INTERSTITIAL,
+  LIBERTY_PARK_INTERSTITIAL,
   SWEET_LOADING_MESSAGES,
   nextSweetLoadingMessage,
   type SweetLoadingMessage,
@@ -101,7 +101,7 @@ interface GameState {
   whisper: WhisperState | null
   /** Full-screen black card shown between chapters, or null. */
   interstitial: string | null
-  /** Structured Wren & Rowan message displayed inside the interstitial card. */
+  /** Structured Mari & Nick message displayed inside the interstitial card. */
   interstitialMessage: SweetLoadingMessage | null
   /** Ending overlay is active. */
   endingActive: boolean
@@ -606,7 +606,7 @@ export const useGame = create<GameState>((set, get) => {
   const triggerBriefSweetLoading = (chapter?: ChapterId, durationMs = QUICK_SWEET_LOAD_MS) => {
     quickLoadTimer = clearTimer(quickLoadTimer)
     const payload: string | SweetLoadingMessage =
-      chapter === 'stormRoad' ? HARBOR_PARK_INTERSTITIAL : nextSweetLoadingMessage()
+      chapter === 'stormRoad' ? LIBERTY_PARK_INTERSTITIAL : nextSweetLoadingMessage()
     get().setInterstitial(payload)
     const expectedText = typeof payload === 'string' ? payload : payload.text
     quickLoadTimer = setTimeout(() => {
@@ -1221,7 +1221,7 @@ export const useGame = create<GameState>((set, get) => {
 
     if (options.mode === 'dissolve') {
       // Used where geography is continuous: the woodland road already reveals
-      // the PEARL sign, then this brief dissolve changes only scene ownership.
+      // the JEWEL sign, then this brief dissolve changes only scene ownership.
       transitionTimers.push(
         setTimeout(() => {
           useGame.getState().setChapter(chapter, { silent: true })
@@ -1236,7 +1236,7 @@ export const useGame = create<GameState>((set, get) => {
     }
 
     const cardLine =
-      chapter === 'stormRoad' ? HARBOR_PARK_INTERSTITIAL : (line ?? nextSweetLoadingMessage())
+      chapter === 'stormRoad' ? LIBERTY_PARK_INTERSTITIAL : (line ?? nextSweetLoadingMessage())
     transitionTimers.push(
       // Hold the card.
       setTimeout(() => {
